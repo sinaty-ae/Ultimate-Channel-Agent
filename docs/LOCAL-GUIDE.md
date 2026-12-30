@@ -1,10 +1,14 @@
 # Ultimate Channel Agent · راهنمای نسخهٔ محلی
 
+[راهنمای فارسی](GUIDE.fa.md) · [English guide](GUIDE.md) · [Optional Windows tools](GUIDE.md#optional-tools) · [ابزارهای اختیاری](GUIDE.fa.md#optional-tools)
+
 ## شروع سریع
 
-در همین پروژه `Start.cmd` را اجرا کن. از نمای کلی، «دستیار کانال» را باز کن. میان‌بر `Alt + Shift + A` هم همین کار را می‌کند. در نوار بالایی دستیار، «ابزارها» را بزن و اسم پنل را جست‌وجو کن. سروری که قبلاً اجرا شده ممکن است نسخهٔ قبلی را نشان بدهد. در این صورت کارهای باز را ذخیره کن و یک بار داشبورد را ببند و دوباره اجرا کن.
+در همین پروژه `Start.cmd` را اجرا کن. از نمای کلی، «دستیار هوشمند» را باز کن. میان‌بر `Alt + Shift + A` هم همین کار را می‌کند. در نوار بالایی دستیار، «ابزارها» را بزن و اسم پنل را جست‌وجو کن. سروری که قبلاً اجرا شده ممکن است نسخهٔ قبلی را نشان بدهد. در این صورت کارهای باز را ذخیره کن و یک بار داشبورد را ببند و دوباره اجرا کن.
 
-`tools/optional/Start-Demo.cmd` یک پروفایل عکاسی موقت و مستقل می‌سازد. از این حالت برای تمرین استفاده کن. داده‌های نمونه با خروج عادی حذف می‌شوند. `tools/optional/Start-Review.cmd` همان میز تمرینی محدود قبلی است. دستیار جدید از میز اصلی و دمو باز می‌شود.
+برای تمرین روی کانال فعلی، در «میز تولید» گزینهٔ «ورود به تمرین» را بزن. تغییرهای آن برگه موقت‌اند. برای استفاده از کانال آزمایشی مستقل، [حالت‌های اختیاری](GUIDE.fa.md#optional-tools) را ببین.
+
+For normal use, open [Start.cmd](../Start.cmd). In **Production**, select **Open practice** for a temporary board with the selected channel. For an isolated sample session, see [optional tools](GUIDE.md#optional-tools).
 
 در کارگاه محتوا، زیرنویس، نظرات و تقویم می‌توانی از نوار بالای صفحه یک کپی از ورودی‌ها را به ابزار مرتبط بفرستی. این کار مقدارهای صفحهٔ اصلی را تغییر نمی‌دهد. اگر در دستیار ورودی دیگری وجود داشته باشد، جایگزینی به انتخاب خودت انجام می‌شود.
 
@@ -27,9 +31,9 @@ For optional public comment access, `UCA_YOUTUBE_PUBLIC_KEY` replaces `PYA_YOUTU
 
 ## Direct start
 
-برای استفادهٔ معمولی روی `Start.cmd` دوبار کلیک کن. اگر در یک پیام یا راهنمای قدیمی نام فایلی مثل `Start-Radar.cmd` را دیدی، از داخل پنل به «پایش رقبا» و سپس «رادار ترند» برو. برای ورود مستقیم با همان تنظیمات قبلی، دستور ردیف Radar را در PowerShell از پوشهٔ پروژه اجرا کن.
+برای استفادهٔ معمولی روی `Start.cmd` دوبار کلیک کن. برای باز کردن رادار از داخل پنل به «پایش رقبا» و سپس «رادار ترند» برو. برای ورود مستقیم با همان تنظیمات قبلی، دستور ردیف Radar را در PowerShell از پوشهٔ پروژه اجرا کن.
 
-Double-click `Start.cmd` for normal use. If an older message or guide mentions a shortcut such as `Start-Radar.cmd`, open **Competitors → Trend radar** in the app. For the same direct launch and scheduling behavior, run the matching command below in PowerShell from the project folder. Any extra arguments go after the page option.
+Double-click `Start.cmd` for normal use. For the radar, open **Competitors → Trend radar** in the app. For the same direct launch and scheduling behavior, run the matching command below in PowerShell from the project folder. Any extra arguments go after the page option.
 
 | Former shortcut | PowerShell | صفحه |
 | --- | --- | --- |
@@ -37,7 +41,7 @@ Double-click `Start.cmd` for normal use. If an older message or guide mentions a
 | Radar | `.\Start.cmd --radar-page` | رادار ترند |
 | Profiles | `.\Start.cmd --profiles-page` | پروندهٔ رقبا |
 | Strategy | `.\Start.cmd --strategy-page` | استراتژی محتوا |
-| Today | `.\Start.cmd --today-page` | تصمیم امروز |
+| Today | `.\Start.cmd --today-page` | امروز چی بسازم؟ |
 | Intelligence | `.\Start.cmd --hub-page` | مرکز داده |
 | Accuracy | `.\Start.cmd --accuracy-page` | سنجش دقت |
 | Health | `.\Start.cmd --health-page` | سلامت داده‌ها |
@@ -61,10 +65,25 @@ These options affect only the server you start. Performance and Radar use normal
 **From a report to a script**
 The report uses one saved window and one format. The app computes counts, totals, median views and the leading upload's share before selecting up to six examples. It excludes rows with duplicate IDs, missing titles or invalid views. Period counts can cover different exposure times. The local model receives title cues in rank order, language, channel style and the question. It drafts one to five ideas and develops the first, inspired by the leading title. Structural checks reject incomplete responses, invalid references, numerical claims and selected unsupported language. One retry is allowed. Only report facts remain after a second rejection. Citation checks do not verify causation or the accuracy of narration. Saved text includes references. No upload is performed.
 
-<a id="poker-cover"></a>
-## طراحی کاور پوکر
+<a id="specialized-tools"></a>
 
-۱. در «دستیار کانال» ← «کاور» ← «کاور پوکر»، یکی از دو قالب افقی ۱۲۸۰ در ۷۲۰ یا عمودی ۱۰۸۰ در ۱۹۲۰ را انتخاب کن. برای دو اندازه، هر قالب را جداگانه ذخیره کن.
+## ابزارهای تخصصی محتوا · Subject-specific tools
+
+برای موضوع دلخواه خودت در «میز تولید» گزینهٔ «پروژهٔ جدید» و سپس «طرح اولیه از موضوع خودم» را انتخاب کن. در «حافظه» می‌توانی حوزه را روی «عمومی» بگذاری. امکانات زیر برای آموزش تخصصی پوکر در دسترس‌اند.
+
+- در «پیشنهادها»، برای ۳۰ بستهٔ درسی فارسی، «متن روایت» زیر عنوان ویدیوی بلند قرار دارد. پیش‌نویس شامل سؤال، مثال، پاسخ و تمرین پایانی است. زمان خواندن با توجه به سرعت گفتار کانال تخمین زده می‌شود.
+- تحلیل عنوان‌ها در کنار عبارت‌های مشترک از واژه‌نامهٔ دوزبانهٔ پوکر هم استفاده می‌کند. پیشنهادها را با موضوع و متن واقعی ویدیو تطبیق بده.
+
+For any subject, use **Production → New project → Outline from my topic**. You can set the domain to General in Memory. The following tools are available for poker education.
+
+- In Ideas, the 30 Persian lesson packs include a narration draft for the long video, with a question, examples, an answer, a closing exercise and an estimated reading time.
+- Title analysis can use the bilingual poker glossary alongside recurring phrases. Check suggested gaps against the actual video.
+
+<a id="poker-cover"></a>
+
+### طراحی کاور پوکر
+
+۱. در «دستیار هوشمند» ← «کاور» ← «کاور پوکر»، یکی از دو قالب افقی ۱۲۸۰ در ۷۲۰ یا عمودی ۱۰۸۰ در ۱۹۲۰ را انتخاب کن. برای دو اندازه، هر قالب را جداگانه ذخیره کن.
 
 ۲. دو کارت اول دست بازیکن‌اند و بقیه کارت‌های زمین هستند. با انتخاب مرحله، جای خالی با کارت نمونه پر می‌شود. کارت‌ها را بررسی کن و با انتخاب خال و رتبه عوض کن. برای ورود مستقیم، در «ورود کد کارت‌ها» مثلاً `AH KH` و `QC 7H 2H` بنویس. حروف H، D، S و C به ترتیب دل، خشت، پیک و گشنیز هستند. کارت تکراری یا زمین ناقص مانع خروجی می‌شود. این ابزار درستی سؤال یا تعداد آوت‌ها را محاسبه نمی‌کند.
 
@@ -75,6 +94,9 @@ The report uses one saved window and one format. The app computes counts, totals
 ۵. خروجی نهایی را با «ذخیرهٔ PNG» بگیر. «ذخیره برای ادامه» فقط متن‌ها، کد کارت‌ها و جهت تصویر را نگه می‌دارد. برای استفادهٔ دوباره بعد از بستن برنامه، فایل‌های تصویری را دوباره انتخاب کن.
 
 **Poker cover in English**
+
+Open **AI assistant → Covers → Poker cover**. Choose a street, set the cards and edit the headline. Use the built-in background, your own artwork or the optional local model. Export landscape and portrait PNGs separately.
+
 Use two hole cards and zero, three, four or five board cards. Example codes are `AH KH` and `QC 7H 2H`. Click a card to change its suit and rank. Check the sample cards added when changing streets. The editor validates the deck and card counts, not the strategy or outs. Set your headline, initials and optional local logo. Artwork accepts PNG, JPG or WebP up to 12 MB and 32 megapixels. The optional SD 1.5 button sends only a background description and orientation to the local renderer. Save each format separately, 1280 × 720 or 1080 × 1920. Saved tasks exclude image files and prompts.
 
 ## یک دور تمرین
@@ -89,11 +111,13 @@ Use two hole cards and zero, three, four or five board cards. Example codes are 
 8. در «برنامهٔ رشد» هدف و زمان هفتگی بده. برنامهٔ ۳۰، ۶۰ و ۹۰روزه ظرفیت کار را نشان می‌دهد. بعد از ساخت، در «نتایج ایده‌ها» پیشنهاد اجراشده را به ویدیوی همان بازه وصل کن. حداقل سه همتای دیگر با قالب یکسان و ۵۰ بازدید برای مقایسه لازم است.
 9. «استودیو» برای ثبت دستی تعداد مخاطبان، درآمد، هزینهٔ تبلیغ‌دهنده و هدف‌های درآمدزایی است. مبلغ‌ها باید مربوط به دوره و ارز مشابه باشند. آزمایش دستی فقط وقتی نتیجهٔ قوی نشان می‌دهد که تخصیص تصادفی بوده و فاصله‌های اطمینان هم‌پوشانی نداشته باشند.
 
+<a id="engines"></a>
+
 ## استفاده از مدل‌های نصب‌شده
 
 با `tools/optional/Start-Local-Models.cmd` داشبورد اصلی را باز کن. برای امتحان با دادهٔ ساختگی از پوشهٔ پروژه در ترمینال ویندوز `.\tools/optional/Start-Local-Models.cmd --demo` را بزن. خود راه‌انداز هیچ مدلی نصب نمی‌کند و تنظیمات دستگاه را تغییر نمی‌دهد. راه‌انداز عادی هم همچنان کار می‌کند.
 
-- در «دستیار کانال» وارد «پرسش» شو و «پیدا کردن مدل محلی» را بزن. انتخاب مدل فقط برای همان جلسه است. روی دکمهٔ انتخاب‌شده دوباره بزن تا خاموش شود. مدل متن برای یک درخواست روی همین رایانه اجرا می‌شود و ممکن است بارگیری آن زمان ببرد. هر بار یک مدل را اجرا کن.
+- در «دستیار هوشمند» وارد «پرسش» شو و «پیدا کردن مدل محلی» را بزن. انتخاب مدل فقط برای همان جلسه است. روی دکمهٔ انتخاب‌شده دوباره بزن تا خاموش شود. مدل متن برای یک درخواست روی همین رایانه اجرا می‌شود و ممکن است بارگیری آن زمان ببرد. هر بار یک مدل را اجرا کن.
 - «تطبیق معنایی» برای پرسش، نظرها و بازار محتواست. BGE انگلیسی است. موضوع‌های فارسی شناخته‌شده با واژه‌نامهٔ محدود به انگلیسی نگاشت می‌شوند. اگر برای یک عبارت پوشش کافی نباشد، مقایسهٔ واژه‌ای همچنان کار می‌کند. عنوان‌های برترِ تا ۱۲۷ ویدیو یا تا ۱۲۸ درخواست مخاطب با مدل بررسی می‌شوند. مقایسهٔ واژه‌ای بر کل فهرست گزارش اجرا می‌شود.
 - در «بازار محتوا»، مدل BGE حداکثر ۳۸۳ عنوان از ۳۰۰ کانال را می‌سنجد. پیشنهادهای بدون تطبیق لفظی در «کشف معنایی» آمده‌اند. شباهت عددی احتمال رقابت نیست. تأیید و رد پیشنهاد با خودت است. این پیشنهادها در شمارش ترندها لحاظ نمی‌شوند.
 - در «پرسش»، اعداد مربوط به عملکرد از گزارش محاسبه می‌شوند. تعداد مقایسه‌ها و ارجاع به ردیف منتخب مشخص است. متن مدل تنها پیشنهاد است. کد برخی ادعاهای بدون پشتوانه و شمارهٔ ارجاع نامعتبر را رد می‌کند. درستی هر جمله را تضمین نمی‌کند.
@@ -117,7 +141,11 @@ Use two hole cards and zero, three, four or five board cards. Example codes are 
 - فایل تا یک ساعت پشتیبانی می‌شود. سقف رونویسی ۶۴۰ مگابایت و سقف بررسی بلندی صدا ۹۶ مگابایت است. برای فایل بزرگ‌تر یا کدک ناسازگار، خروجی صوتی بگیر. ضبط عمودی برای هر برش نیم تا ۹۰ ثانیه است. این ابزار تضمینی برای رعایت ضوابط پلتفرم یا مجوز محتوا صادر نمی‌کند.
 - فایل‌های مدل را جداگانه در `models/whisper-large-v3-turbo` زیر پوشهٔ خصوصی قرار بده و `tools/optional/Start-Local-Models.cmd` را اجرا کن. هنگام استفاده در پرسش، فقط نمونه‌های ابتدا، میانه و پایان برای مدل نویسندهٔ محلی انتخاب می‌شوند. مقایسه محدود به ویدیوهای هم‌قالب همان گزارش با اختلاف مدت حداکثر ۲۵ درصد است. اختلاف آمار به‌تنهایی علت را روشن نمی‌کند.
 
-## پشتیبان و انتقال
+<a id="backups"></a>
+
+## پشتیبان و انتقال · Backups and transfer
+
+On Windows, automatic encrypted backups are optional. Restoring one requires the same Windows account on the same device. Keep a separate copy of your media and studio projects. For another device, use the transfer workflow below. Protect transfer ZIP files as private data because they are unencrypted.
 
 پشتیبان خودکار پیش‌فرض خاموش است. روی ویندوز، بعد از فعال‌سازی و هنگام اجرای داشبورد عادی یا پایشگر به‌روز، حداکثر یک بار در ۲۴ ساعت و تا سقف ۳۰ فایل ساخته می‌شود. زیرپوشهٔ `protected` در پروفایل را ببین. بازیابی به حساب ویندوز همین دستگاه وابسته است. گزارش‌های فعال، پروفایل، یادداشت‌ها، ایده‌ها و اطلاعات انتخابی کاری منتقل می‌شوند. کلیدها، مجوزها، زمان‌بندی‌ها، تاریخچهٔ نظارت و رسانه‌ها در این بسته نیستند. محدودیت مجموع فایل‌های ورودی ۶۴ مگابایت است.
 
@@ -144,7 +172,7 @@ The installer does not run a package manager or download models. UTC works witho
 - Use `tools/optional/Start-Local-Models.cmd` with `UCA_MODEL_PYTHON` pointing to an existing trusted Python 3.11+ environment with NumPy, Torch, Transformers and Safetensors. Tested with Torch 2.11 and Transformers 5.7 on CUDA. Turbo chooses CPU if CUDA is unavailable.
 - Keep a local copy of `openai/whisper-large-v3-turbo` under `models/whisper-large-v3-turbo` in the private data directory or set `UCA_WHISPER_DIR` to an absolute, non-linked model folder. Copy model.safetensors, config.json, generation_config.json, preprocessor_config.json, tokenizer.json, tokenizer_config.json, vocab.json, merges.txt, special_tokens_map.json, added_tokens.json and normalizer.json from the same revision. The worker verifies the weights against SHA-256 `542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1` on startup.
 - Transcription decodes up to 640 MiB and 60 minutes using the browser, subject to codec and memory limits. Level checks accept up to 96 MiB. For larger sources, use a separate audio export. The browser sends mono 16 kHz PCM in short batches over loopback. Stop takes effect after the current batch. The app can also use a local FFmpeg Whisper filter with `models/ggml-whisper.bin` if Turbo is absent.
-- Review names, poker terms, numbers and timings near joins before export. Opening analysis covers cues starting before ten seconds. Comparison uses the same report and video format within 25% of the selected duration. Excerpts for the local writer require Use in Ask. The app does not save the selected link to the report.
+- Review names, subject-specific terms, numbers and timings near joins before export. Opening analysis covers cues starting before ten seconds. Comparison uses the same report and video format within 25% of the selected duration. Excerpts for the local writer require Use in Ask. The app does not save the selected link to the report.
 - Image backgrounds optionally use an installed Python Stable Diffusion pipeline with torch, transformers, diffusers and safetensors available in isolated Python, plus a trusted, standalone `models/cover` directory. No custom Python code, symlinks or pickle-based weights are accepted in that directory. The offline child uses only the prompt typed into the cover panel. Manual covers and previews are independent of this engine.
 - The models are not bundled. The app does not download them. For model-specific testing use local, trusted weights you have permission to use. Check storage and available RAM first.
 

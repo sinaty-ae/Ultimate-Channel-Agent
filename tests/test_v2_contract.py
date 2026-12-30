@@ -62,11 +62,13 @@ class Contracts(TestCase):
 
     def test_readme_gallery(self):
         files = dict(local_release.entries())
-        readme = files["README.md"].decode("utf8")
-        sources = re.findall(r'!\[[^\]]+\]\(([^)]+)\)|<img\b[^>]*\bsrc="([^"]+)"', readme)
-        artwork = [markdown or html for markdown, html in sources]
-        self.assertCountEqual(artwork, local_release.README_MEDIA_SHA256.keys())
-        for name in artwork:
+        for extra in ("", ".fa"):
+            self.assertIn("docs/GUIDE"+extra+".md", files)
+            readme = files["README"+extra+".md"].decode("utf8")
+            sources = re.findall(r'!\[[^\]]+\]\(([^)]+)\)|<img\b[^>]*\bsrc="([^"]+)"', readme)
+            artwork = [markdown or html for markdown, html in sources]
+            self.assertCountEqual(artwork, local_release.README_MEDIA_SHA256.keys())
+        for name in local_release.README_MEDIA_SHA256:
             data = files[name]
             if name.endswith(".webp"):
                 self.assertEqual(data[:4] + data[8:12], b"RIFFWEBP")

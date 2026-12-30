@@ -198,6 +198,8 @@ docs/CHANGELOG.fa.md
 docs/CHANGELOG.md
 tools/optional/Install-Local-OCR.cmd
 tools/optional/Install-Local.cmd
+docs/GUIDE.fa.md
+docs/GUIDE.md
 docs/LOCAL-GUIDE.md
 README.fa.md
 README.md
