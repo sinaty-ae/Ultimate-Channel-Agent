@@ -164,7 +164,7 @@ class LocalIntegration(unittest.TestCase):
     def test_refresh_command_report(self):
         import io
         from ultimate_channel_agent import cli
-        args=["agent.py","refresh","-p","lab","--online","--report","--start",INTERVAL["start"],"--end",INTERVAL["end"]]
+        args=["tools/agent.py","refresh","-p","lab","--online","--report","--start",INTERVAL["start"],"--end",INTERVAL["end"]]
         with patch.object(sys,"argv",args),patch.object(sys,"stdout",new_callable=io.StringIO) as out,patch.object(google,"consent") as oauth:
             cli.main()
             result=json.loads(out.getvalue())

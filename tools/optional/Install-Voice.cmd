@@ -1,8 +1,8 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.." || exit /b 1
 set PYTHONUTF8=1
-set PYTHONPATH=%CD%\.agents\skills\ultimate-channel-agent\scripts
+set "PYTHONPATH=%CD%\.agents\skills\ultimate-channel-agent\scripts"
 echo AI Voice Studio - seven Persian, English and Swedish voices. PyPI and Hugging Face.
 echo Voice files about 396 MB, plus Piper, ONNX and Python dependencies.
 echo No YouTube files, scripts or API keys will be sent.

@@ -228,7 +228,7 @@ A broken, missing or unreadable local profile marker no longer blocks healthy ch
 
 ## Release 1.72.0 — Rehearsal on a fresh machine
 
-Start-Review.cmd now works with no saved profiles. Try writing, queueing and scheduling on a session-only desk. Closing the server discards it. Navigation and search reflect the available tools.
+tools/optional/Start-Review.cmd now works with no saved profiles. Try writing, queueing and scheduling on a session-only desk. Closing the server discards it. Navigation and search reflect the available tools.
 
 ## Release 1.71.0 — Paired upload comparison
 
@@ -280,7 +280,7 @@ Request radar --stability --brief or open the local sensitivity check in Peer di
 
 ## Release 1.59.0 — Guided rehearsal
 
-In Start-Review.cmd the seven-step review links to matched ideas, channel history, transcript excerpts, drafting, scheduling, outcomes and readings for the active session. Choose any step or the next unchecked one. Selection uses available local evidence. Checkmarks are manual, per channel, and reset on reload. Leaving unsaved writing requires confirmation.
+In tools/optional/Start-Review.cmd the seven-step review links to matched ideas, channel history, transcript excerpts, drafting, scheduling, outcomes and readings for the active session. Choose any step or the next unchecked one. Selection uses available local evidence. Checkmarks are manual, per channel, and reset on reload. Leaving unsaved writing requires confirmation.
 
 ## Release 1.58.0 — Reconcile view totals
 
@@ -320,7 +320,7 @@ See overdue projects and conflicts first. The next step uses the full preflight�
 
 ## Release 1.49.0 — Offline rehearsal
 
-Start-Review.cmd opens a disposable server-side practice board with saved channel observations. Rehearsal projects and scratch copies are isolated in memory. Refreshing the tab keeps them until that server stops. File exports, online operations and background scheduling are disabled in rehearsal. An independent worker running elsewhere is unaffected. Use `.\Start.cmd --production-page` for lasting changes.
+tools/optional/Start-Review.cmd opens a disposable server-side practice board with saved channel observations. Rehearsal projects and scratch copies are isolated in memory. Refreshing the tab keeps them until that server stops. File exports, online operations and background scheduling are disabled in rehearsal. An independent worker running elsewhere is unaffected. Use `.\Start.cmd --production-page` for lasting changes.
 
 ## Release 1.48.0 — Read text from a backup
 
@@ -410,7 +410,7 @@ See [production workflow and evidence limits](../.agents/skills/ultimate-channel
 
 ## Release 1.19.0 — Channel growth
 
-Run `.\Start.cmd --growth-page` or choose Growth. Local reload selects the latest saved report. The optional CLI summary is `python -B agent.py growth -p SLUG --brief`. Opening Growth uses saved evidence. Existing independent workers retain their schedules.
+Run `.\Start.cmd --growth-page` or choose Growth. Local reload selects the latest saved report. The optional CLI summary is `python -B tools/agent.py growth -p SLUG --brief`. Opening Growth uses saved evidence. Existing independent workers retain their schedules.
 
 1. Today separates the latest channel observation from dated analytics. Compare matched counters, explore daily views, net gains and hours, and review three priorities with recent peer uploads. Daily journaling also generates a private morning report once the configured hour arrives while a supported dashboard or new worker is running.
 2. Acquisition separates channel net, attributed net and the remainder. Explore gross gains per thousand by format, editorial style and topic. Search titles to inspect individual evidence and limitations.
@@ -449,13 +449,13 @@ Public comment reads now use an optional YouTube Data API v3 restricted key. Con
 
 ## Release 1.15.0 — Data & intelligence
 
-Run `.\Start.cmd --hub-page` to preview public metadata and comment reads before running them. The page includes a searchable local archive, audience needs, multi-channel velocity, thumbnail comparisons, recommendation sensitivity and seven release checkpoints. Scheduled reads are off until enabled. The optional `Install-Local-OCR.cmd` fetches local Tesseract.js language packages from npm. Analysis runs on the device. Use `python -B agent.py hub -p SLUG --brief` for the offline report and `node tests/ui-center115.cjs` for a synthetic browser test. See [methods and limits](../.agents/skills/ultimate-channel-agent/references/intelligence.md).
+Run `.\Start.cmd --hub-page` to preview public metadata and comment reads before running them. The page includes a searchable local archive, audience needs, multi-channel velocity, thumbnail comparisons, recommendation sensitivity and seven release checkpoints. Scheduled reads are off until enabled. The optional `tools/optional/Install-Local-OCR.cmd` fetches local Tesseract.js language packages from npm. Analysis runs on the device. Use `python -B tools/agent.py hub -p SLUG --brief` for the offline report and `node tests/ui-center115.cjs` for a synthetic browser test. See [methods and limits](../.agents/skills/ultimate-channel-agent/references/intelligence.md).
 
 ## Release 1.14.0 — What to make today
 
 Use `.\Start.cmd --today-page` for direct access without scheduled reads in that process. The Today workspace ranks ideas for five selectable channel goals. It distinguishes opportunity from evidence quality, shows a brief, and supports a local five-day package, studio handoff and outcome tracking. Use Video evidence to correct a peer format, add a known duration in seconds, or import authorized descriptions, transcripts and comments. Audience needs aggregates matching questions, requests, difficulties and interests in Persian and English. New notes and choices stay local to the channel.
 
-Use `python -B agent.py decisions -p SLUG --brief` for a read-only summary. Optional switches include `--goal subscribers|views|watch|course|balanced`, `--scope direct|watch|reference` and `--window KEY`. See [the decision method](../.agents/skills/ultimate-channel-agent/references/decisions.md) for missing data, release comparisons and weight adjustment. The offline UI test is `node tests/ui-today114.cjs`.
+Use `python -B tools/agent.py decisions -p SLUG --brief` for a read-only summary. Optional switches include `--goal subscribers|views|watch|course|balanced`, `--scope direct|watch|reference` and `--window KEY`. See [the decision method](../.agents/skills/ultimate-channel-agent/references/decisions.md) for missing data, release comparisons and weight adjustment. The offline UI test is `node tests/ui-today114.cjs`.
 
 ## Release 1.13.0 — Content strategy
 
@@ -463,7 +463,7 @@ Run `.\Start.cmd --strategy-page` for the local strategy view with scheduled rea
 
 The ranked idea queue links examples, earlier lessons, evidence limits and a six-part score to a title, hook, outline and two cover options. Sending an idea to the studio explicitly creates a local draft with overwrite protection. Gaps describe missing title matches in the local library. The performance view exposes individual baselines. Compare common topics by relative views and inspect title and thumbnail patterns by channel or format. Browser analysis uses locally cached images only. Cover and title associations cannot establish causation or reveal competitor CTR.
 
-Run `python -B agent.py strategy -p SLUG --brief` for a summary. Omit `--brief` for the full evidence and title statistics. Optional arguments include `--scope direct|watch|reference` and `--window KEY`. Pixel analysis runs in the dashboard. See [the method](../.agents/skills/ultimate-channel-agent/references/trends.md) and run `node tests/ui-strategy113.cjs` with local Playwright and Chrome for the browser checks.
+Run `python -B tools/agent.py strategy -p SLUG --brief` for a summary. Omit `--brief` for the full evidence and title statistics. Optional arguments include `--scope direct|watch|reference` and `--window KEY`. Pixel analysis runs in the dashboard. See [the method](../.agents/skills/ultimate-channel-agent/references/trends.md) and run `node tests/ui-strategy113.cjs` with local Playwright and Chrome for the browser checks.
 
 ## Release 1.12.0 — Peer profiles
 
@@ -535,12 +535,12 @@ Close the old dashboard, run `.\Start.cmd --radar-page` and open Peer discovery.
 Close the previous dashboard with its power button and run `.\Start.cmd --radar-page`. Previously enabled schedules resume while the dashboard is open.
 
 - Inspect priority separately from similarity. Fit contributes up to 45 points, median relevant views 25, recency 20 and consistency 10. Active peers need a relevant upload within 30 days. Quiet peers remain available for previous-period comparisons.
-- Use `python -B agent.py radar -p SLUG --days 7 --market fa --brief` to see likely Persian channels. Use `global` for other languages and `all` for the combined view. The language estimate uses title and channel clues. It cannot determine viewer location.
+- Use `python -B tools/agent.py radar -p SLUG --days 7 --market fa --brief` to see likely Persian channels. Use `global` for other languages and `all` for the combined view. The language estimate uses title and channel clues. It cannot determine viewer location.
 - In peer discovery, review the search phrases and the number of search calls before choosing **Search YouTube**. Each main phrase runs three searches. Up to two optional variants per language add one search each. Public metadata reads are additional. Progress, the last saved run, repeat reviews and new direct peers are shown separately. Newness depends on retained local history. Errors leave the previous successful search visible. No automatic additions to the watchlist.
 
 ## Release 1.4.0 — Trend radar and peer discovery
 
-Stop the old dashboard once and run `.\Start.cmd --radar-page`, or open Competitors → Trend radar. Existing opt-in schedules still run while the server is open. Reading the radar uses the local snapshot. Use `python -B agent.py radar -p SLUG --days 7 --brief` for a compact report.
+Stop the old dashboard once and run `.\Start.cmd --radar-page`, or open Competitors → Trend radar. Existing opt-in schedules still run while the server is open. Reading the radar uses the local snapshot. Use `python -B tools/agent.py radar -p SLUG --days 7 --brief` for a compact report.
 
 - Compare equal 7, 14 or 30 day publication windows. Inspect matched titles, filter by format, save topics or open an original prompt in the studio.
 - Check candidate evidence, language, teaching cues and topical share independently of subscriber totals. Older lessons remain visible outside the activity score. Adding a qualified peer only changes local monitoring.
@@ -551,7 +551,7 @@ See [evidence rules and commands](../.agents/skills/ultimate-channel-agent/refer
 
 ## Release 1.3.0 — Video insights
 
-Stop the previous server and launch `.\Start.cmd --performance-page`, or open Video insights from the normal dashboard. The screen reads saved data only. Existing opt-in schedules continue as before. Use `python -B agent.py performance -p SLUG --window KEY --brief` to get the grouped subscriber-yield leaderboard. Add `--video ID` and omit `--brief` for full evidence. See [the workflow](../.agents/skills/ultimate-channel-agent/references/video-performance.md) for experiments.
+Stop the previous server and launch `.\Start.cmd --performance-page`, or open Video insights from the normal dashboard. The screen reads saved data only. Existing opt-in schedules continue as before. Use `python -B tools/agent.py performance -p SLUG --window KEY --brief` to get the grouped subscriber-yield leaderboard. Add `--video ID` and omit `--brief` for full evidence. See [the workflow](../.agents/skills/ultimate-channel-agent/references/video-performance.md) for experiments.
 
 Optional CSV/JSON release totals are first1, first24, first48 and first7d (or first168). Existing monitor and analytics reads can supply approximate lifetime counts within 10, 60, 120 and 360 minutes of those respective targets. Actual age and source are retained. The module issues no new network requests. Comparison medians and means exclude the subject. Benchmarks require three other videos of the same format, with 100 views required for subscriber-yield comparisons. Only retention curves with matching IDs and dates are shown. Experiment records and frozen results stay in the profile. No edits to YouTube.
 

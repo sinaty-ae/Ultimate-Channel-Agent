@@ -33,14 +33,17 @@ def change(p,on):
     if not dest.parent.is_dir():raise ValueError("Windows Startup folder unavailable")
     exe=Path(sys.executable)
     if exe.with_name("pythonw.exe").is_file():exe=exe.with_name("pythonw.exe")
-    args=["-B",str(base.ROOT/"agent.py"),"growth-login","-p",p["slug"],"--online"]
-    args=subprocess.list2cmdline(args)
+    def arguments(entry):
+        return subprocess.list2cmdline(["-B",str(entry),"growth-login","-p",p["slug"],"--online"])
+    args=arguments(base.ROOT/"tools"/"agent.py")
+    previous=arguments(base.ROOT/"agent.py")
     script="""
 $ErrorActionPreference='Stop'
 $link=(New-Object -ComObject WScript.Shell).CreateShortcut($env:UCA_LINK)
 if(Test-Path -LiteralPath $env:UCA_LINK){
- if($link.TargetPath -ne $env:UCA_EXE -or $link.Arguments -ne $env:UCA_ARGS){throw 'Different shortcut'}
-} elseif($env:UCA_ON -eq 'yes'){
+ if($link.TargetPath -ne $env:UCA_EXE -or $link.Arguments -notin @($env:UCA_ARGS,$env:UCA_PREVIOUS_ARGS)){throw 'Different shortcut'}
+}
+if($env:UCA_ON -eq 'yes' -and $link.Arguments -ne $env:UCA_ARGS){
  $link.TargetPath=$env:UCA_EXE
  $link.Arguments=$env:UCA_ARGS
  $link.WorkingDirectory=$env:UCA_ROOT
@@ -49,7 +52,7 @@ if(Test-Path -LiteralPath $env:UCA_LINK){
 }
 """
     result=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",script],
-        env=dict(os.environ,UCA_LINK=str(dest),UCA_ARGS=args,UCA_EXE=str(exe),UCA_ROOT=str(base.ROOT),
+        env=dict(os.environ,UCA_LINK=str(dest),UCA_ARGS=args,UCA_PREVIOUS_ARGS=previous,UCA_EXE=str(exe),UCA_ROOT=str(base.ROOT),
                  UCA_ON="yes" if on else "no"),capture_output=True,timeout=12,creationflags=subprocess.CREATE_NO_WINDOW)
     if result.returncode or not dest.is_file():raise ValueError("Could not verify the sign-in shortcut.")
     if not on:dest.unlink()

@@ -1,6 +1,6 @@
 # Growth reports and decisions
 
-Use `python -B agent.py growth -p SLUG --brief` or the full `growth` response without `--brief`. The slug must refer to a real channel with a saved analytics report. Use the complete saved key with `--window` to select a specific report. The growth engine makes no network requests. It uses the profile's saved comparison scope and prioritizes subscriber acquisition.
+Use `python -B tools/agent.py growth -p SLUG --brief` or the full `growth` response without `--brief`. The slug must refer to a real channel with a saved analytics report. Use the complete saved key with `--window` to select a specific report. The growth engine makes no network requests. It uses the profile's saved comparison scope and prioritizes subscriber acquisition.
 
 ## Read the evidence
 

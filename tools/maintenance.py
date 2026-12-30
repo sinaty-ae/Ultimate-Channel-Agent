@@ -5,7 +5,7 @@ import base64
 import sys
 import os
 
-sys.path.insert(0,str(Path(__file__).resolve().parent/".agents/skills/ultimate-channel-agent/scripts"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
 from ultimate_channel_agent import base,maintenance,monitor,vault
 
 
@@ -23,7 +23,7 @@ def main():
             print("Verified Windows backup:",result["file"])
         elif opts.mode=="export":
             path=opts.file.expanduser().resolve()
-            project=Path(__file__).resolve().parent
+            project=Path(__file__).resolve().parents[1]
             if path.suffix!=".zip" or project in path.parents or path==project or base.HOME/"channels" in path.parents:
                 parser.error("Use a new private ZIP outside the application and channel directories.")
             blob=maintenance.serialize(base.get_profile(opts.slug))

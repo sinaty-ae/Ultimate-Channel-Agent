@@ -46,7 +46,7 @@ def start(p,data,now,keep_schedule=False):
     rt.update(session=session,beat=now,started=now,workerVersion=VERSION)
     if not keep_schedule:
         rt.update(releasesNext=now,analyticsNext=now)
-    cmd=[sys.executable,"-B",str(base.ROOT/"agent.py"),"pulse-worker","--online",
+    cmd=[sys.executable,"-B",str(base.ROOT/"tools"/"agent.py"),"pulse-worker","--online",
          "-p",p["slug"],"--session-id",session]
     options=dict(close_fds=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                  cwd=str(base.ROOT),env=dict(os.environ,UCA_HOME=str(base.HOME)))

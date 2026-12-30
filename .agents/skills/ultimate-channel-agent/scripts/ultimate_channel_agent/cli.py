@@ -43,7 +43,7 @@ def comparison_args(action,p,d):
 
 
 def main():
-    parser=argparse.ArgumentParser(prog="agent.py",description="Ultimate Channel Agent · local workflows")
+    parser=argparse.ArgumentParser(prog="tools/agent.py",description="Ultimate Channel Agent · local workflows")
     parser.add_argument("--version",action="version",version=VERSION)
     parser.add_argument("action",nargs="?",default="serve",choices=["serve","production","production_review","production_pair","production_audience","production_sources","production_flow","production_retention","production_watch","production_groups","compare_revision","production_compare","production_ideas","production_lookup","ledger","growth","growth-login","pulse-worker","seed","list","hub","strategy","decisions","catalog","catalog_refresh","restore","past_analysis","create","profile","import","dashboard","period_status",
         "performance","experiment_start","experiment_finish","experiment_cancel","weekly","export","draft","check","remember","plan","audit","daily","comments","competitors","transcript","retention","sync","studio","configure","connect","refresh","status","disconnect","analyze","radar","radar_expand","radar_mark","radar_follow","radar_next","radar_recover","radar_feedback","radar_plan","radar_scout","radar_recheck","radar_lab","radar_baseline","rivals","rival_discover","rival_add","rival_scan","rival_start","rival_follow","rival_remove","rival_schedule","rival_format","rival_sources","rival_review","rival_partner_check","rival_partner_search"])

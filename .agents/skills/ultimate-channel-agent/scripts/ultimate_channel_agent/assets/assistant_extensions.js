@@ -641,7 +641,7 @@ window.assistantExtras.add("operations",["سلامت و پشتیبان","Health 
     plain(t("تعداد نسخه‌ها ","Copies ")+s.backups+" · "+fmt(m.last)+(m.lastName?" · "+m.lastName:""))+
     (r.windows?actions(btn("Backup",t("پشتیبان بگیر","Back up now"),true),btn("AutoBackup",m.enabled?t("توقف پشتیبان روزانه","Disable daily backup"):t("فعال‌سازی پشتیبان روزانه","Enable daily backup")))+
       note(t("روزانه هنگام اجرای داشبورد یا پایشگر جدید، تا ۳۰ نسخه. حذف خودکار انجام نمی‌شود.","Daily while the dashboard or updated monitor runs. Stops at 30 copies. No automatic deletion.")):note("Windows DPAPI"))+
-     `<details><summary>${t("بازیابی در پروفایل تازه","Restore to a new profile")}</summary><code dir="ltr">python -B maintenance.py restore newprofile "PATH.uca"</code></details>`);
+     `<details><summary>${t("بازیابی در پروفایل تازه","Restore to a new profile")}</summary><code dir="ltr">python -B tools/maintenance.py restore newprofile "PATH.uca"</code></details>`);
   bind("Device",async()=>{
     const dest=$("#caDeviceResult");
     const info=await request("assist_device");

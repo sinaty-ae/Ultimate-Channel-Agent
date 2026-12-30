@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile,unittest,os,zipfile,subprocess,sys
 from unittest.mock import patch
 import test_agent
-import local_release
+from tools import local_release
 from ultimate_channel_agent import channel_lab,assistant_lab,base,google,market,craft,poker_topics,radar
 
 
@@ -24,10 +24,17 @@ class Release(unittest.TestCase):
             env.pop("PYA_HOME",None)
             def run(*cmd):
                 return subprocess.run([sys.executable,"-B",*cmd],cwd=copy,capture_output=True,env=env,check=True)
-            self.assertIn(local_release.VERSION.encode(),run("agent.py","--version").stdout)
-            run("uca.py","seed")
+            self.assertEqual({p.name for p in copy.iterdir() if p.is_file()},
+                             {"Start.cmd","README.md","README.fa.md","AGENTS.md","LICENSE"})
+            if os.name=="nt":
+                result=subprocess.run([os.environ["COMSPEC"],"/d","/c","Start.cmd","--help"],
+                                      cwd=copy,env=env,capture_output=True,timeout=30,check=True)
+                self.assertIn(b"--no-browser",result.stdout)
+                self.assertFalse(home.exists())
+            self.assertIn(local_release.VERSION.encode(),run("tools/agent.py","--version").stdout)
+            run("tools/uca.py","seed")
             self.assertTrue((home/"channels"/"demo"/"profile.json").is_file())
-            self.assertIn(b"demo",run("agent.py","dashboard","-p","demo","--brief").stdout)
+            self.assertIn(b"demo",run("tools/agent.py","dashboard","-p","demo","--brief").stdout)
             self.assertEqual([p.name for p in (home/"channels").iterdir()],["demo"])
             n=local_release.package(folder/"bundle.zip")
             with zipfile.ZipFile(folder/"bundle.zip") as z:

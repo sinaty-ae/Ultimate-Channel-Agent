@@ -5,9 +5,9 @@ Run commands from the project root and replace SLUG with the selected local prof
 ## Read the evidence first
 
 ```text
-python -B agent.py radar -p SLUG --days 7 --brief
-python -B agent.py radar -p SLUG --days 14 --format all --market fa
-python -B agent.py radar -p SLUG --days 30 --format long --market global
+python -B tools/agent.py radar -p SLUG --days 7 --brief
+python -B tools/agent.py radar -p SLUG --days 14 --format all --market fa
+python -B tools/agent.py radar -p SLUG --days 30 --format long --market global
 ```
 
 All three commands use local state and leave the watchlist untouched. Read `at` as Unix seconds and state the time zone. `current` counts relevant non-live public uploads in (start, at]. The previous interval is (prior, start]. Both have the same duration in seconds. The chart goes from old to new in 1, 2 or 3 day bins. A video can illustrate more than one topic. Never sum all topic counts to estimate total uploads.
@@ -36,14 +36,14 @@ Similarity uses topical fit (40), teaching cues (25), language (20) and overlap 
 Only when the user requests public discovery, use one or both public phrases. Never send profile notes or internal analytics.
 
 ```text
-python -B agent.py radar_expand -p SLUG --online --fa "PUBLIC_FA" --en "PUBLIC_EN" --variant-fa "EXTRA_FA" --variant-en "EXTRA_EN" --brief
+python -B tools/agent.py radar_expand -p SLUG --online --fa "PUBLIC_FA" --en "PUBLIC_EN" --variant-fa "EXTRA_FA" --variant-en "EXTRA_EN" --brief
 ```
 
 Each main phrase uses three search orders with up to 20 results each, followed by public metadata reads. Optionally repeat `--variant-fa` or `--variant-en` up to twice per enabled language. Each distinct extra phrase adds one relevance search, for at most 10 search calls in total. The dashboard starts this workflow only when Search YouTube is pressed. Opening discovery and selecting phrases are local. The latest batch updates its run in history. Check its time and terms. `unique` counts distinct candidates, `checked` counts selected channels, `saved` counts successful reviews and `new` lists successful IDs absent from retained review, exploration and lead history. `newGroups` and `newFiltered` describe the outcome at the time of the run. The current list can differ as evidence expires, a channel is hidden, or it is added to monitoring. A failed search can leave the prior result visible. The first batch reviews up to 12 channels outside the regular list. Further eligible IDs and their evidence are queued locally. For each channel, up to three distinct search hits outside the recent sample are checked for public visibility and ownership in one shared batch. Relevant historical lessons may appear as examples. They never increase a recent activity score. The extra pool keeps at most 240 local reviews, independent of automatic discovery and its schedule.
 
 ## Discovery quality (1.9)
 
-Use `python -B agent.py radar -p SLUG --days 7` for full `chains`, `subscriberGrowth` and `versions`. The brief response omits per-channel and phrase detail. Preview and submission use the same commands as 1.8 below.
+Use `python -B tools/agent.py radar -p SLUG --days 7` for full `chains`, `subscriberGrowth` and `versions`. The brief response omits per-channel and phrase detail. Preview and submission use the same commands as 1.8 below.
 
 - Only smart searches with Persian as the sole language apply both Persian gates. All smart searches apply topical screening. The first gate groups public search titles by channel and requires at least one plausible match before requesting details. The second gate for Persian-only smart searches checks the retained upload sample. Prefer the last 90 days and use older titles only if no recent data exists. At least half the usable titles must have Persian evidence. Hashtags and links alone cannot qualify. Bilingual searches and classic rechecks remain available for multilingual sources.
 - Read `early`, `earlyReasons`, `known`, `late`, `new`, `newGroups` and `pending` separately. A channel can be new to the cache and still be filtered out. No profiles of early rejects are saved. The exclusion counts across terms can overlap. Use `screened[].stepIds` to identify a specific term, language and search order. Use the channel ID for unique totals.
@@ -57,17 +57,17 @@ Use `python -B agent.py radar -p SLUG --days 7` for full `chains`, `subscriberGr
 Start locally. Supply one or both public phrases. Use only a profile whose saved context is relevant to the question.
 
 ```text
-python -B agent.py radar_plan -p SLUG --fa "PUBLIC_FA" --budget 3 --brief
-python -B agent.py radar_plan -p SLUG --fa "PUBLIC_FA" --budget 3
+python -B tools/agent.py radar_plan -p SLUG --fa "PUBLIC_FA" --budget 3 --brief
+python -B tools/agent.py radar_plan -p SLUG --fa "PUBLIC_FA" --budget 3
 ```
 
 The brief output shows the recommended steps. The full preview lists available alternatives. A step identifies a language, a public phrase and a mode. A phrase may have several distinct modes. Check each selected term and the archive date. Only execute the selected IDs on an explicit public search request. Repeat `--step` for additional approved choices. Reuse exactly the same inputs and cap.
 
 ```text
-python -B agent.py radar_scout -p SLUG --fa "PUBLIC_FA" --budget 3 --plan-id PREVIEW_ID --step STEP_ID --online --brief
-python -B agent.py radar_next -p SLUG --cursor CURRENT_CURSOR --online --brief
-python -B agent.py radar_plan -p SLUG --parent COMPLETED_RUN_ID --budget 3 --brief
-python -B agent.py radar_scout -p SLUG --parent COMPLETED_RUN_ID --budget 3 --plan-id NEXT_PREVIEW_ID --step NEXT_STEP_ID --online --brief
+python -B tools/agent.py radar_scout -p SLUG --fa "PUBLIC_FA" --budget 3 --plan-id PREVIEW_ID --step STEP_ID --online --brief
+python -B tools/agent.py radar_next -p SLUG --cursor CURRENT_CURSOR --online --brief
+python -B tools/agent.py radar_plan -p SLUG --parent COMPLETED_RUN_ID --budget 3 --brief
+python -B tools/agent.py radar_scout -p SLUG --parent COMPLETED_RUN_ID --budget 3 --plan-id NEXT_PREVIEW_ID --step NEXT_STEP_ID --online --brief
 ```
 
 - The examples show separate actions. Run `radar_next` only for an outstanding queue. It reviews up to 12 additional channels without running another search. The cursor changes after each batch. Use a completed run ID as parent for an optional follow-up. Stale previews require another local preview.
@@ -93,10 +93,10 @@ The dashboard offers phrases derived from the channel's public upload titles. Bi
 For a requested next batch, use the exact current `queues[].cursor` once. Each step reads public metadata for at most 12 candidates, contacts no search endpoint and retains the original search grouping. A failed operation leaves the last successful batch intact. Never guess a cursor. When an older version has a missing count and no saved IDs, `radar_recover` submits the previous phrases again and excludes previously reviewed results. Results may differ. Use `history[].run` for that legacy action only.
 
 ```text
-python -B agent.py radar_next -p SLUG --cursor CURRENT_CURSOR --online --brief
-python -B agent.py radar_recover -p SLUG --cursor LEGACY_RUN --online --brief
-python -B agent.py radar_feedback -p SLUG --peer CHANNEL_ID --choice inspect --brief
-python -B agent.py radar_feedback -p SLUG --peer CHANNEL_ID --choice auto --brief
+python -B tools/agent.py radar_next -p SLUG --cursor CURRENT_CURSOR --online --brief
+python -B tools/agent.py radar_recover -p SLUG --cursor LEGACY_RUN --online --brief
+python -B tools/agent.py radar_feedback -p SLUG --peer CHANNEL_ID --choice inspect --brief
+python -B tools/agent.py radar_feedback -p SLUG --peer CHANNEL_ID --choice auto --brief
 ```
 
 Search receipts retain the most recent 20 runs plus any older unfinished runs. Outcomes are frozen per batch. A continued search accumulates outcomes without another search. Read `at` as search time and `lastAt` as the most recent batch time. Compare an individual run's original automatic results with `comparisons[run].groups` only if all its new IDs still have the original fresh evidence. New watchlist entries, later reviews or missing evidence can invalidate coverage. Time since upload can affect the decision. Report changes in counts, not accuracy. Older versions only have aggregate decisions. History and feedback stay in the local profile.
@@ -108,9 +108,9 @@ Only save a correction at the user's request. Choices are direct (+8), reference
 Use IDs from the current result. Pass the same days, format and market to change an item in a filtered view. Topic pins are shared. Read status is specific to the market. Use --no-enabled to undo a mark. Follow only a qualified channel when requested. This adds it to the local watchlist with a 12-channel limit. It does not subscribe on YouTube. Sampling starts at the next scan.
 
 ```text
-python -B agent.py radar_mark -p SLUG --days 7 --mark pins --item TOPIC_ID --enabled
-python -B agent.py radar_mark -p SLUG --days 7 --mark read --item ALERT_ID --enabled
-python -B agent.py radar_follow -p SLUG --peer CHANNEL_ID
+python -B tools/agent.py radar_mark -p SLUG --days 7 --mark pins --item TOPIC_ID --enabled
+python -B tools/agent.py radar_mark -p SLUG --days 7 --mark read --item ALERT_ID --enabled
+python -B tools/agent.py radar_follow -p SLUG --peer CHANNEL_ID
 ```
 
 Pins sort current matches first. A topic absent from the current window does not appear solely because it was pinned. Alerts are recalculated locally. New evidence may create a new alert. Each profile retains up to 400 identifiers per mark type.
@@ -121,19 +121,19 @@ Pins sort current matches first. A topic absent from the current window does not
 
 The reference pass reads up to four public peer profiles, twelve verified public uploads, twenty linked video IDs and four YouTube handle resolutions. It admits up to twelve distinct linked channel candidates. It never navigates the supplied URLs. Descriptions remain in memory. Confirm upload language and topic before promoting a lead. Small instructors have fewer than 1,000 known subscribers, an explicit educational match within 90 days and a relevant upload within 30 days. Read counts include successful stage and queue operations, separate from Google quota units. Earlier missing names cannot be recovered. The local 20-run retention and pending-queue exceptions apply.
 
-To build a new profile's optional fixed reference, independently label recent reviewed channel IDs in a private JSON object mapping each UC ID to a boolean for active direct competition. Include both classes. Run `python -B agent.py radar_baseline -p SLUG -i LABELS.json --fa PUBLIC_TOPIC` once locally. Use --en for an English cohort. The frozen file lives beside the profile's rivals.json. Inputs must be available from the past day. The command refuses to overwrite a cohort. `radar` scores the frozen evidence with the current classifier at the original timestamp. Inspect errors and use matching cohort keys when comparing releases. Precision is TP/(TP+FP) and recall is TP/(TP+FN). Undefined ratios are null. This checks retained-sample classification only. It cannot assess unobserved creators, unseen search results or overall discovery recall.
+To build a new profile's optional fixed reference, independently label recent reviewed channel IDs in a private JSON object mapping each UC ID to a boolean for active direct competition. Include both classes. Run `python -B tools/agent.py radar_baseline -p SLUG -i LABELS.json --fa PUBLIC_TOPIC` once locally. Use --en for an English cohort. The frozen file lives beside the profile's rivals.json. Inputs must be available from the past day. The command refuses to overwrite a cohort. `radar` scores the frozen evidence with the current classifier at the original timestamp. Inspect errors and use matching cohort keys when comparing releases. Precision is TP/(TP+FP) and recall is TP/(TP+FN). Undefined ratios are null. This checks retained-sample classification only. It cannot assess unobserved creators, unseen search results or overall discovery recall.
 
 ## Discovery health in 1.11
 
-- `python -B agent.py radar -p SLUG --brief` returns the local health view. Per-route post-screen counts are recorded at search time. Different steps can overlap. Use run totals for unique channels. Older receipts are estimated from stored per-route counts. Do not assign new results to an older run.
-- Inspect `python -B agent.py radar_plan -p SLUG --fa "PUBLIC TOPIC" --budget 6 --brief` locally. Compare the selected terms and listed reserves. A release window with time zero means available now. Other times are Unix seconds. The 24-attempt rolling day is a local limit shared by smart searches on a profile.
+- `python -B tools/agent.py radar -p SLUG --brief` returns the local health view. Per-route post-screen counts are recorded at search time. Different steps can overlap. Use run totals for unique channels. Older receipts are estimated from stored per-route counts. Do not assign new results to an older run.
+- Inspect `python -B tools/agent.py radar_plan -p SLUG --fa "PUBLIC TOPIC" --budget 6 --brief` locally. Compare the selected terms and listed reserves. A release window with time zero means available now. Other times are Unix seconds. The 24-attempt rolling day is a local limit shared by smart searches on a profile.
 - For an explicitly requested online `radar_scout`, pass the original topic, budget, plan ID and selected step IDs. CLI options are opt-in. `--adaptive` redirects a later regular slot after a repeat, zero passes or at most one in five passes with at least five new IDs. `--deep` permits one page-two request from a productive route with two or more passes and a continuation, using a remaining same-language slot. No continuation is saved. Neither option expands the user's cap. Turn both off for exact execution.
 - `--read-links` reads public descriptions from up to four qualified peers and three public uploads each. Add `--extend-links` to allow up to eight uploads per seed and a second hop from up to three relevant channel descriptions. At most 20 linked videos, six handles or usernames in extended mode, and 12 candidate channel IDs are looked up. Only recognized YouTube IDs are resolved through the read-only reader. No third-party URLs are opened. Only public source attribution is retained from the descriptions.
-- Compound poker names are hints. Check for topic drift, advertising, relevant public uploads and evidence of Persian titles before reporting. Only a currently flagged early exclusion is eligible for explicit online review. Use `python -B agent.py radar_recheck -p SLUG --cursor RUN --peer UC_ID --online` with the exact IDs in `health.leads`. This uses channel, playlist and video detail reads, never a search. New evidence is stored separately without changing the historical outcome, adding a watch or publishing anything.
+- Compound poker names are hints. Check for topic drift, advertising, relevant public uploads and evidence of Persian titles before reporting. Only a currently flagged early exclusion is eligible for explicit online review. Use `python -B tools/agent.py radar_recheck -p SLUG --cursor RUN --peer UC_ID --online` with the exact IDs in `health.leads`. This uses channel, playlist and video detail reads, never a search. New evidence is stored separately without changing the historical outcome, adding a watch or publishing anything.
 
 ## Peer profiles and testing in 1.12
 
-Run `python -B agent.py radar -p SLUG --brief` locally. Read `insight.cards`, `insight.own`, `insight.weights` and `insight.lab`. Dossiers include UC IDs, names, source terms, earliest retained observations, separate previous and automatic classifications, decisions, selected public uploads and counters. Up to 48 events and 90 points per channel are retained in the private journal on ordinary writes. It is bounded to 800 IDs. Reading the radar does not rewrite receipts. Available old records can be reconstructed at read time. Missing historical facts stay unknown. Removed channels stay hidden.
+Run `python -B tools/agent.py radar -p SLUG --brief` locally. Read `insight.cards`, `insight.own`, `insight.weights` and `insight.lab`. Dossiers include UC IDs, names, source terms, earliest retained observations, separate previous and automatic classifications, decisions, selected public uploads and counters. Up to 48 events and 90 points per channel are retained in the private journal on ordinary writes. It is bounded to 800 IDs. Reading the radar does not rewrite receipts. Available old records can be reconstructed at read time. Missing historical facts stay unknown. Removed channels stay hidden.
 
 ### Score and momentum
 
@@ -148,7 +148,7 @@ Manual direct and ignored decisions can re-rank candidates within the same group
 
 ### Fixed post-review test
 
-Use an explicitly prepared JSON map of saved UC IDs to true or false. Label direct peers by independent review before testing. With the appropriate query language and saved evidence less than a day old run `python -B agent.py radar_lab -p SLUG --fa "PUBLIC TOPIC" -i labels.json --brief` once locally. A maximum of 100 labels is supported. A separate immutable `peer-lab.json` holds the evidence, reference labels and prior outputs. The original `discovery-benchmark.json` remains independent. The lab tests classification using retained uploads and the configured language gate after retrieval. It cannot measure search coverage, recover missing results or prove general accuracy. Compare runs only with the same evidence key. Do not copy labels, private observations or images into project sources.
+Use an explicitly prepared JSON map of saved UC IDs to true or false. Label direct peers by independent review before testing. With the appropriate query language and saved evidence less than a day old run `python -B tools/agent.py radar_lab -p SLUG --fa "PUBLIC TOPIC" -i labels.json --brief` once locally. A maximum of 100 labels is supported. A separate immutable `peer-lab.json` holds the evidence, reference labels and prior outputs. The original `discovery-benchmark.json` remains independent. The lab tests classification using retained uploads and the configured language gate after retrieval. It cannot measure search coverage, recover missing results or prove general accuracy. Compare runs only with the same evidence key. Do not copy labels, private observations or images into project sources.
 
 ### Public reads and images
 

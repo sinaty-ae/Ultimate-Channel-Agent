@@ -17,10 +17,10 @@ Inspect registered targets with production_review. Report registration time, def
 Run from the project folder. Use a configured local slug, keeping the channel ID the same for each check.
 
 ```text
-python -B agent.py production -p SLUG --brief
-python -B agent.py production_ideas -p SLUG --goal subscribers --brief
-python -B agent.py production_review -p SLUG --brief
-python -B agent.py ledger -p SLUG --span 0 --brief
+python -B tools/agent.py production -p SLUG --brief
+python -B tools/agent.py production_ideas -p SLUG --goal subscribers --brief
+python -B tools/agent.py production_review -p SLUG --brief
+python -B tools/agent.py ledger -p SLUG --span 0 --brief
 ```
 
 Remove `--brief` to see the details locally. Board data can contain private text. Keep private folders separate from code. The CLI deliberately exposes inspection actions. Use the dashboard for edits and exports.
@@ -54,7 +54,7 @@ The new evidence view retains the source strategy ranking. The four contribution
 
 Selected pieces use the original order. Completing a partial bundle creates a separate group. A prior active project with the same plan and offset is protected from duplicate creation. Recommendation context records the source IDs and scores on the device. It preserves any existing prediction or registered experiment.
 
-Use `python -B agent.py production_lookup -p SLUG --topic "phrase" --brief` to count transcript matches. Omit the topic for openings. Optionally select `--video ID` or `--format long`. The search matches normalized whole words, including across two adjacent timestamped lines no more than eight seconds apart. Counts represent matching starting cues. The initial display shows up to 60 videos and three matches each. A single upload can show 40 matches. A cue start is not a cut boundary. The opening includes cues that begin before 15 seconds. The question mark is a text marker, not a measure of viewer response.
+Use `python -B tools/agent.py production_lookup -p SLUG --topic "phrase" --brief` to count transcript matches. Omit the topic for openings. Optionally select `--video ID` or `--format long`. The search matches normalized whole words, including across two adjacent timestamped lines no more than eight seconds apart. Counts represent matching starting cues. The initial display shows up to 60 videos and three matches each. A single upload can show 40 matches. A cue start is not a cut boundary. The opening includes cues that begin before 15 seconds. The question mark is a text marker, not a measure of viewer response.
 
 Subtitle import accepts basic UTF-8 SRT and WebVTT, at most 250,000 characters, 4,000 cues and one day. A uniform signed shift of up to 60,000 milliseconds is optional. Validate after the shift. Overlap blocks attachment. Word comparison uses the overlap of normalized consecutive trigrams, or shorter word groups for short scripts, including counts. It cannot verify the recording. A difference requires acknowledgement. Check the first 20 readability warnings and inspect the original file. Formatting, comments and WebVTT placement are omitted from text exports. Edited narration makes the attached timestamps stale until reviewed again. Detaching preserves previous revisions. Source files never change. The board backup includes any attached text.
 
@@ -93,7 +93,7 @@ For an editing handoff, the private ZIP preview excludes sources, revisions and 
 
 production_review returns suggestions for new uploads alongside measured results. Check the publication timestamp, format and video ID, especially when multiple matches exist. An alternate title can yield a suggestion but does not pass the exact primary-title check for a registered target. Never report a match as an actual link until the user saves it.
 
-Compare two distinct saved ideas with `python -B agent.py production_compare -p SLUG --scope direct --goal subscribers --format short --left KEY --right OTHER_KEY`. Use keys from production_ideas with the same scope, window and goal. Only direct videos with eligible baselines that share a channel, age band and format appear side by side. Shared uploads count on neither side. Treat views as observations, never a forecast of subscriber gains.
+Compare two distinct saved ideas with `python -B tools/agent.py production_compare -p SLUG --scope direct --goal subscribers --format short --left KEY --right OTHER_KEY`. Use keys from production_ideas with the same scope, window and goal. Only direct videos with eligible baselines that share a channel, age band and format appear side by side. Shared uploads count on neither side. Treat views as observations, never a forecast of subscriber gains.
 
 In production_ideas use history[key] to separate title or substantial speech matches, passing mentions, and pre-registered trials originating from the same key. An exact first-day mark uses other nonmatching entries from the same source and format. The absence of text matches is limited by incomplete transcripts. This section never adjusts the score and a trial can also appear in observed history.
 
@@ -131,7 +131,7 @@ Use `production_ideas --brief` to see ownCoverage. A single upload can explain s
 
 ## Comparing saved Studio and API sources
 
-Use `python -B agent.py production_sources -p SLUG --brief` to find the newest matching pair, optionally with `--window WINDOW_KEY` for a specific period. Check that the selected dates are the ones requested. Compare channel totals separately from rows with the same unique content ID. Delta is API minus Studio. A missing value is never zero. Exclude duplicate and unkeyed rows, and do not sum percentages. No online requests or writes are needed.
+Use `python -B tools/agent.py production_sources -p SLUG --brief` to find the newest matching pair, optionally with `--window WINDOW_KEY` for a specific period. Check that the selected dates are the ones requested. Compare channel totals separately from rows with the same unique content ID. Delta is API minus Studio. A missing value is never zero. Exclude duplicate and unkeyed rows, and do not sum percentages. No online requests or writes are needed.
 
 ## Subscriber flow
 

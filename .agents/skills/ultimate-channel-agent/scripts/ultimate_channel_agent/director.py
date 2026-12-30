@@ -219,7 +219,7 @@ def attach(spec,data):
 
 def direct(p,d):
     if d.get("online") or "model" in d or not status():
-        raise ValueError("برنامه را با Start-Local-Models.cmd باز کن. / Check local Qwen and motion runtime.")
+        raise ValueError("برنامه را با tools/optional/Start-Local-Models.cmd باز کن. / Check local Qwen and motion runtime.")
     data=brief(d.get("brief"))
     image=d.get("image","")
     if image!="":

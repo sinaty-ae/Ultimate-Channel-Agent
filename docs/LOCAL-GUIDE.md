@@ -4,11 +4,16 @@
 
 در همین پروژه `Start.cmd` را اجرا کن. از نمای کلی، «دستیار کانال» را باز کن. میان‌بر `Alt + Shift + A` هم همین کار را می‌کند. در نوار بالایی دستیار، «ابزارها» را بزن و اسم پنل را جست‌وجو کن. سروری که قبلاً اجرا شده ممکن است نسخهٔ قبلی را نشان بدهد. در این صورت کارهای باز را ذخیره کن و یک بار داشبورد را ببند و دوباره اجرا کن.
 
-`Start-Demo.cmd` یک پروفایل عکاسی موقت و مستقل می‌سازد. از این حالت برای تمرین استفاده کن. داده‌های نمونه با خروج عادی حذف می‌شوند. `Start-Review.cmd` همان میز تمرینی محدود قبلی است. دستیار جدید از میز اصلی و دمو باز می‌شود.
+`tools/optional/Start-Demo.cmd` یک پروفایل عکاسی موقت و مستقل می‌سازد. از این حالت برای تمرین استفاده کن. داده‌های نمونه با خروج عادی حذف می‌شوند. `tools/optional/Start-Review.cmd` همان میز تمرینی محدود قبلی است. دستیار جدید از میز اصلی و دمو باز می‌شود.
 
 در کارگاه محتوا، زیرنویس، نظرات و تقویم می‌توانی از نوار بالای صفحه یک کپی از ورودی‌ها را به ابزار مرتبط بفرستی. این کار مقدارهای صفحهٔ اصلی را تغییر نمی‌دهد. اگر در دستیار ورودی دیگری وجود داشته باشد، جایگزینی به انتخاب خودت انجام می‌شود.
 
 ## Upgrading
+
+بعد از استخراج کل پوشه، روی `Start.cmd` دوبار کلیک کن. ابزارهای اختیاری ویندوز در `tools/optional` هستند. اگر از اجرای خودکار پایش هنگام ورود به ویندوز استفاده می‌کنی، قبل از جابه‌جایی پروژه آن را در نسخهٔ قبلی خاموش و در نسخهٔ جدید دوباره فعال کن.
+
+Double-click `Start.cmd` in the extracted folder. Optional Windows launchers and installers are in `tools/optional`. Run terminal commands from the project root. Update custom shortcuts and scripts to use `tools/agent.py`, `tools/uca.py`, `tools/maintenance.py` and `tools/local_release.py`. If you enabled a Windows sign-in monitor, turn it off in the previous copy before moving the folder, then enable it again in the new copy.
+
 
 برای استفاده در دستیار، شناسهٔ `$ultimate-channel-agent` را انتخاب کن. اگر اسکریپت سفارشی داری، پوشهٔ `.agents/skills/ultimate-channel-agent/scripts` و بستهٔ پایتون `ultimate_channel_agent` را در آن به‌روز کن. اجرای عادی با `Start.cmd` تغییری نکرده است.
 
@@ -86,7 +91,7 @@ Use two hole cards and zero, three, four or five board cards. Example codes are 
 
 ## استفاده از مدل‌های نصب‌شده
 
-با `Start-Local-Models.cmd` داشبورد اصلی را باز کن. برای امتحان با دادهٔ ساختگی از پوشهٔ پروژه در ترمینال ویندوز `.\Start-Local-Models.cmd --demo` را بزن. خود راه‌انداز هیچ مدلی نصب نمی‌کند و تنظیمات دستگاه را تغییر نمی‌دهد. راه‌انداز عادی هم همچنان کار می‌کند.
+با `tools/optional/Start-Local-Models.cmd` داشبورد اصلی را باز کن. برای امتحان با دادهٔ ساختگی از پوشهٔ پروژه در ترمینال ویندوز `.\tools/optional/Start-Local-Models.cmd --demo` را بزن. خود راه‌انداز هیچ مدلی نصب نمی‌کند و تنظیمات دستگاه را تغییر نمی‌دهد. راه‌انداز عادی هم همچنان کار می‌کند.
 
 - در «دستیار کانال» وارد «پرسش» شو و «پیدا کردن مدل محلی» را بزن. انتخاب مدل فقط برای همان جلسه است. روی دکمهٔ انتخاب‌شده دوباره بزن تا خاموش شود. مدل متن برای یک درخواست روی همین رایانه اجرا می‌شود و ممکن است بارگیری آن زمان ببرد. هر بار یک مدل را اجرا کن.
 - «تطبیق معنایی» برای پرسش، نظرها و بازار محتواست. BGE انگلیسی است. موضوع‌های فارسی شناخته‌شده با واژه‌نامهٔ محدود به انگلیسی نگاشت می‌شوند. اگر برای یک عبارت پوشش کافی نباشد، مقایسهٔ واژه‌ای همچنان کار می‌کند. عنوان‌های برترِ تا ۱۲۷ ویدیو یا تا ۱۲۸ درخواست مخاطب با مدل بررسی می‌شوند. مقایسهٔ واژه‌ای بر کل فهرست گزارش اجرا می‌شود.
@@ -97,7 +102,7 @@ Use two hole cards and zero, three, four or five board cards. Example codes are 
 
 ## بررسی نصب و دسترس‌پذیری
 
-در ویندوز دستور `.\Start-Local-Models.cmd --self-test` و در محیط دارای Python 3.11 یا جدیدتر دستور `python3 -B tests/check_portable.py` خود برنامه و گزارش نمونه را در پوشهٔ موقت می‌آزمایند. در macOS یا Linux می‌توانی از `sh start-local.sh --check` برای همین آزمون و از `sh start-local.sh --demo` برای دمو استفاده کنی. نتیجه متعلق به سیستم‌عامل اجراکننده است. آزمون ویندوز سازگاری سیستم‌های دیگر را ثابت نمی‌کند.
+در ویندوز دستور `.\tools/optional/Start-Local-Models.cmd --self-test` و در محیط دارای Python 3.11 یا جدیدتر دستور `python3 -B tests/check_portable.py` خود برنامه و گزارش نمونه را در پوشهٔ موقت می‌آزمایند. در macOS یا Linux می‌توانی از `sh tools/start-local.sh --check` برای همین آزمون و از `sh tools/start-local.sh --demo` برای دمو استفاده کنی. نتیجه متعلق به سیستم‌عامل اجراکننده است. آزمون ویندوز سازگاری سیستم‌های دیگر را ثابت نمی‌کند.
 
 در دستیار با Tab وارد گروه ابزارها شو. با فلش‌ها روی ابزارها حرکت کن. Home و End به اولین یا آخرین ابزار می‌روند. با Enter ابزار را باز کن و با Tab وارد محتوایش شو. Escape ابتدا فهرست باز و سپس پنجرهٔ دستیار را می‌بندد.
 
@@ -110,33 +115,33 @@ Use two hole cards and zero, three, four or five board cards. Example codes are 
 - درخواست‌ها از مسیرهای خواندنی قبلی انجام می‌شوند. محدودیت اختیاری تعداد درخواست از زمان فعال‌سازی روی همهٔ پروفایل‌های این پوشه اعمال می‌شود. شمارش، برآورد مصرف رسمی سرویس نیست. سرور و پایشگر قدیمی این محدودیت جدید را نمی‌شناسند. بازیابی دریافت ناتمام، همان تنظیمات را از ابتدای گزارش و پس از تأیید کاربر اجرا می‌کند. در بازهٔ شناور تاریخ‌ها ممکن است تغییر کنند.
 - «سلامت و پشتیبان» وضعیت پایشگر را می‌خواند. اعلان مرورگر فقط با اجازه و تا زمان حضور در پنل فعال است. مجوز سیستم ممکن است جلوی نمایش را بگیرد. گزارش‌ها ۱، ۷ و ۳۰ روز منتهی به تاریخ گزارش هستند. فاصله‌های ناقص به صفر تبدیل نمی‌شوند.
 - فایل تا یک ساعت پشتیبانی می‌شود. سقف رونویسی ۶۴۰ مگابایت و سقف بررسی بلندی صدا ۹۶ مگابایت است. برای فایل بزرگ‌تر یا کدک ناسازگار، خروجی صوتی بگیر. ضبط عمودی برای هر برش نیم تا ۹۰ ثانیه است. این ابزار تضمینی برای رعایت ضوابط پلتفرم یا مجوز محتوا صادر نمی‌کند.
-- فایل‌های مدل را جداگانه در `models/whisper-large-v3-turbo` زیر پوشهٔ خصوصی قرار بده و `Start-Local-Models.cmd` را اجرا کن. هنگام استفاده در پرسش، فقط نمونه‌های ابتدا، میانه و پایان برای مدل نویسندهٔ محلی انتخاب می‌شوند. مقایسه محدود به ویدیوهای هم‌قالب همان گزارش با اختلاف مدت حداکثر ۲۵ درصد است. اختلاف آمار به‌تنهایی علت را روشن نمی‌کند.
+- فایل‌های مدل را جداگانه در `models/whisper-large-v3-turbo` زیر پوشهٔ خصوصی قرار بده و `tools/optional/Start-Local-Models.cmd` را اجرا کن. هنگام استفاده در پرسش، فقط نمونه‌های ابتدا، میانه و پایان برای مدل نویسندهٔ محلی انتخاب می‌شوند. مقایسه محدود به ویدیوهای هم‌قالب همان گزارش با اختلاف مدت حداکثر ۲۵ درصد است. اختلاف آمار به‌تنهایی علت را روشن نمی‌کند.
 
 ## پشتیبان و انتقال
 
 پشتیبان خودکار پیش‌فرض خاموش است. روی ویندوز، بعد از فعال‌سازی و هنگام اجرای داشبورد عادی یا پایشگر به‌روز، حداکثر یک بار در ۲۴ ساعت و تا سقف ۳۰ فایل ساخته می‌شود. زیرپوشهٔ `protected` در پروفایل را ببین. بازیابی به حساب ویندوز همین دستگاه وابسته است. گزارش‌های فعال، پروفایل، یادداشت‌ها، ایده‌ها و اطلاعات انتخابی کاری منتقل می‌شوند. کلیدها، مجوزها، زمان‌بندی‌ها، تاریخچهٔ نظارت و رسانه‌ها در این بسته نیستند. محدودیت مجموع فایل‌های ورودی ۶۴ مگابایت است.
 
 ```text
-python -B maintenance.py backup channel-slug
-python -B maintenance.py restore fresh-slug "path-to-backup.uca"
-python -B maintenance.py export channel-slug "../private-export.zip"
-python -B maintenance.py import fresh-slug "../private-export.zip"
+python -B tools/maintenance.py backup channel-slug
+python -B tools/maintenance.py restore fresh-slug "path-to-backup.uca"
+python -B tools/maintenance.py export channel-slug "../private-export.zip"
+python -B tools/maintenance.py import fresh-slug "../private-export.zip"
 ```
 
 برای انتقال فقط از فایل ساخته‌شده توسط خودت استفاده کن. ZIP انتقال بین دستگاه‌ها **رمزگذاری نشده** و شامل گزارش‌های خصوصی است. خارج از پوشهٔ پروژه در محل امن نگهش دار. مقصد باید پروفایل تازه باشد. برنامه روی پروفایل قبلی نمی‌نویسد.
 
 ## Installation and optional engines
 
-Use Python 3.11 or newer. Run `python -B uca.py --version`, `python -B uca.py demo` or `python -B uca.py serve`. The earlier `agent.py` entry stays available. `Install-Local.cmd` and `python -B local_release.py install DESTINATION` install a separate version directory without changing the existing version, account or data. Point `UCA_HOME` at the previous private directory when moving between prefixes. Close running writers first. Switching back means starting the older folder with the same data location after testing a separate restore.
+Use Python 3.11 or newer. Run `python -B tools/uca.py --version`, `python -B tools/uca.py demo` or `python -B tools/uca.py serve`. From the project root, use `python -B tools/agent.py --help` for the full CLI. `tools/optional/Install-Local.cmd` and `python -B tools/local_release.py install DESTINATION` install a separate version directory without changing the existing version, account or data. Point `UCA_HOME` at the previous private directory when moving between prefixes. Close running writers first. Switching back means starting the older folder with the same data location after testing a separate restore.
 
-No package manager, weights or model downloads are run by the installer. On Windows, time zone data must be available to Python. On other platforms `sh start-local.sh` is an experimental launcher. Windows DPAPI credential storage and protected backups require Windows. Local analysis works without linking a Google account.
+The installer does not run a package manager or download models. UTC works without additional packages. For other time zones on Windows, run `python -m pip install -r tools/requirements.txt` from the project root if needed. On other platforms `sh tools/start-local.sh` is an experimental launcher. Windows DPAPI credential storage and protected backups require Windows. Local analysis works without linking a Google account.
 
 - Ollama is optional and limited to installed models on `127.0.0.1:11434`. The app requests no downloads. Open-ended suggestions are drafts. It checks citation IDs, unsupported numerals and selected claim patterns. Metric comparisons use the report and surface the first six examples after ranking.
-- The opt-in Windows launcher sets process-only defaults for existing trusted installations of Stability Matrix and the LM Studio llama.cpp backend. Only run this launcher if you trust these local installations. Paths can be specified by the operator in the launch environment. No browser-supplied executable paths are accepted. Start with `Start-Local-Models.cmd --check` to see detected assets. Detection does not verify inference.
+- The opt-in Windows launcher sets process-only defaults for existing trusted installations of Stability Matrix and the LM Studio llama.cpp backend. Only run this launcher if you trust these local installations. Paths can be specified by the operator in the launch environment. No browser-supplied executable paths are accepted. Start with `tools/optional/Start-Local-Models.cmd --check` to see detected assets. Detection does not verify inference.
 - `UCA_MODEL_PYTHON` should point to a Python with torch, safetensors, transformers and Pillow. BGE small EN v1.5 uses config, vocabulary and safetensors in `models/bge-small-en-v1.5` under the private directory or an existing unsloth or BAAI Hugging Face snapshot. A separate `--benchmark` launcher mode compares sixteen fixed test cases. The Persian bridge maps selected words to English. It is not a Persian language model. Results on this small sample do not estimate general accuracy.
 - `UCA_LLAMA_SERVER`, `UCA_LLAMA_VENDOR` and `UCA_QWEN` identify a trusted offline llama.cpp server, its optional binary directory and Qwen3.6-27B-Q4_K_M.gguf. A fresh loopback process handles one text request. It uses a temporary in-memory key, no UI, no tools, an 8192-token context and an automatic shutdown on success or error. Large prompts can exceed the context. Model loading is memory-intensive.
 - `UCA_COMFY_ROOT` selects the local ComfyUI core with no server or custom nodes. `UCA_CHECKPOINT` selects local SD 1.5 safetensors. The isolated renderer uses a CUDA GPU with at least 5 GiB free and returns a 768 × 448 or 448 × 768 background in memory. The optional CLI check accepts `--comfy` when these environment variables are set.
-- Use `Start-Local-Models.cmd` with `UCA_MODEL_PYTHON` pointing to an existing trusted Python 3.11+ environment with NumPy, Torch, Transformers and Safetensors. Tested with Torch 2.11 and Transformers 5.7 on CUDA. Turbo chooses CPU if CUDA is unavailable.
+- Use `tools/optional/Start-Local-Models.cmd` with `UCA_MODEL_PYTHON` pointing to an existing trusted Python 3.11+ environment with NumPy, Torch, Transformers and Safetensors. Tested with Torch 2.11 and Transformers 5.7 on CUDA. Turbo chooses CPU if CUDA is unavailable.
 - Keep a local copy of `openai/whisper-large-v3-turbo` under `models/whisper-large-v3-turbo` in the private data directory or set `UCA_WHISPER_DIR` to an absolute, non-linked model folder. Copy model.safetensors, config.json, generation_config.json, preprocessor_config.json, tokenizer.json, tokenizer_config.json, vocab.json, merges.txt, special_tokens_map.json, added_tokens.json and normalizer.json from the same revision. The worker verifies the weights against SHA-256 `542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1` on startup.
 - Transcription decodes up to 640 MiB and 60 minutes using the browser, subject to codec and memory limits. Level checks accept up to 96 MiB. For larger sources, use a separate audio export. The browser sends mono 16 kHz PCM in short batches over loopback. Stop takes effect after the current batch. The app can also use a local FFmpeg Whisper filter with `models/ggml-whisper.bin` if Turbo is absent.
 - Review names, poker terms, numbers and timings near joins before export. Opening analysis covers cues starting before ten seconds. Comparison uses the same report and video format within 25% of the selected duration. Excerpts for the local writer require Use in Ask. The app does not save the selected link to the report.
@@ -164,7 +169,7 @@ No package manager, weights or model downloads are run by the installer. On Wind
 
 ## Local development
 
-The entry point imports `ultimate_channel_agent.cli.main` from the skill’s `scripts` directory. Assistant operations are handled by `assistant_lab.py`. `channel_lab.py` handles reporting, `market.py` compares stored public samples, `craft.py` generates scripts, `quality.py` handles measurements, and `maintenance.py` handles local controls. Main-mode UI modules are in `assets/assistant*.js` and `assets/assistant.css`. Never load a third-party script in the dashboard. Use the existing local request helper, channel guard and revision checks. Do not mount writable features in rehearsal.
+The entry point imports `ultimate_channel_agent.cli.main` from the skill’s `scripts` directory. Assistant operations are handled by `assistant_lab.py`. `channel_lab.py` handles reporting, `market.py` compares stored public samples, `craft.py` generates scripts, `quality.py` handles measurements, and the package module `maintenance.py` handles local controls. Main-mode UI modules are in `assets/assistant*.js` and `assets/assistant.css`. Never load a third-party script in the dashboard. Use the existing local request helper, channel guard and revision checks. Do not mount writable features in rehearsal.
 
 An optional `topics-v1.json` alongside the profile can add single-concept aliases to the market and cover checks. Use the actual channel ID in the private file.
 
@@ -182,9 +187,9 @@ python -B tests/check_local_profile.py channel-slug topic
 node tests/ui-assistant.cjs
 node tests/ui-poker-cover.cjs
 node tests/ui-release.cjs
-python -B local_release.py verify
+python -B tools/local_release.py verify
 ```
 
 The optional engine checker reports local availability only by default. Choose a local Ollama name with `--text` or `--embeddings` for sample inference. Choose `--cover` to validate image dimensions. A separate `--voice sample.wav --expected "known phrase" --lang en` checks a known mono 16 kHz, 16-bit local sample. Test prompts are independent of channel data.
 
-Browser tests require Playwright, a local Chromium browser, FFmpeg and ffprobe. The profile smoke check uses existing local reports and rejects writes and API calls. Only add reviewed source paths to `release-files.txt`. `python -B local_release.py bundle ../local-code.zip` creates an offline code archive at a new path. No upload or publication step is provided.
+Browser tests require Playwright, a local Chromium browser, FFmpeg and ffprobe. The profile smoke check uses existing local reports and rejects writes and API calls. Only add reviewed source paths to `tools/release-files.txt`. `python -B tools/local_release.py bundle ../local-code.zip` creates an offline code archive at a new path. No upload or publication step is provided.

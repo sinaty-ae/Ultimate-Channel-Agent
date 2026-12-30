@@ -8,11 +8,11 @@ import sys
 import tempfile
 import zipfile
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 PROJECT="Ultimate-Channel-Agent"
 SRC=ROOT/".agents/skills/ultimate-channel-agent/scripts/ultimate_channel_agent"
 VERSION=re.search(r'^VERSION = "([\d.]+)"', (SRC/"__init__.py").read_text(encoding="utf-8"),re.M)[1]
-MANIFEST="release-files.txt"
+MANIFEST="tools/release-files.txt"
 OCR_HELPER=SRC/"vision-ocr.cjs"
 # Only the reviewed demonstration artwork may travel with the offline README.
 README_MEDIA_SHA256 = {
@@ -98,7 +98,7 @@ def main():
         prefix=q.destination or (Path(os.environ.get("LOCALAPPDATA",Path.home()/".local/share"))/PROJECT)
         folder=install(prefix)
         print("Verified version",VERSION,"at",folder)
-        print("Open Start.cmd or run sh start-local.sh. Existing data was not copied.")
+        print("Open Start.cmd or run sh tools/start-local.sh. Existing data was not copied.")
     elif q.destination:print("Verified package:",package(q.destination),"items.")
     else:parser.error("Specify an unused ZIP file.")
 

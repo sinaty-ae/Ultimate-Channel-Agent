@@ -9,7 +9,7 @@ from unittest.mock import patch
 from urllib.parse import urlsplit,parse_qs
 import zipfile
 import test_v2_assistant as helper
-import local_release
+from tools import local_release
 from ultimate_channel_agent import google,maintenance,base,metrics,assistant_lab as lab
 
 

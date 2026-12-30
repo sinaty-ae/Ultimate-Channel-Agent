@@ -67,7 +67,7 @@ def takes(work,spec):
     for s in spec["scenes"]:
         name=s.get("speaker") or spec["voice"]
         if name not in voices:
-            raise ValueError("صدای انتخابی نصب نیست. / Run Install-Voice.cmd.")
+            raise ValueError("صدای انتخابی نصب نیست. / Run tools/optional/Install-Voice.cmd.")
         if not any(c.isalnum() for c in s["text"]):
             raise ValueError("متن گفتار خالی است. / Enter spoken words.")
         lines.append(dict(voice=name,text=s["text"],wait=3 if countdown(spec,s) else 0))
@@ -83,7 +83,7 @@ def takes(work,spec):
                 return items
     except (OSError,ValueError,subprocess.TimeoutExpired):
         pass
-    raise ValueError("متن و نصب صدا را بررسی کن. / Check speech length and Install-Voice.cmd.")
+    raise ValueError("متن و نصب صدا را بررسی کن. / Check speech length and tools/optional/Install-Voice.cmd.")
 
 
 def narration(work,path,spec):

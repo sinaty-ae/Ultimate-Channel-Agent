@@ -148,7 +148,7 @@ function noProfiles(){
  $(".channelBar").hidden=true;
  menuUtilities();navigation.clear();
  $("#content").innerHTML=`<div id="view">${card(f("کانال قابل‌استفاده‌ای پیدا نشد","No accessible profiles"),
-  note(f("اگر فقط می‌خواهی نوشتن را امتحان کنی، Start-Review.cmd را اجرا کن.","Use Start-Review.cmd to practice writing without saving a profile."))+
+  note(f("اگر فقط می‌خواهی نوشتن را امتحان کنی، tools/optional/Start-Review.cmd را اجرا کن.","Use tools/optional/Start-Review.cmd to practice writing without saving a profile."))+
   '<div class="tags">'+button("relist",f("بررسی دوباره","Check again"),true)+button("newProfile",f("ساخت کانال با شناسهٔ تازه","Create with a new ID"))+'</div>')}</div>`;
  on("relist",()=>load());
  on("newProfile",()=>{settings(true);choices.mount();on("new",()=>{if(leaveSettings())noProfiles()})});

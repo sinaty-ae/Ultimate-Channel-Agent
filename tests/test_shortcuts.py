@@ -80,7 +80,7 @@ class Shortcuts(TestCase):
             self.assertFalse(path.exists())
 
     def invoke(self,args,reply):
-        with patch.object(sys,"argv",["agent.py",*args]),patch.object(sys,"stdout",new_callable=io.StringIO) as out,\
+        with patch.object(sys,"argv",["tools/agent.py",*args]),patch.object(sys,"stdout",new_callable=io.StringIO) as out,\
                 patch.object(cli,"run",return_value=reply) as run,patch.object(sys,"stderr",new_callable=io.StringIO):
             cli.main()
             return run.call_args.args[2],json.loads(out.getvalue())
@@ -108,7 +108,7 @@ class Shortcuts(TestCase):
             self.assertIn("docs/CHANGELOG"+extra+".md",text)
             links=re.findall(r"\]\(([^ )]+\.cmd)\)",text)
             self.assertEqual(links[0],"Start.cmd")
-            self.assertTrue({"Start-Demo.cmd","Start-Review.cmd","Start-Local-Models.cmd"} <= set(links))
+            self.assertTrue({"tools/optional/Start-Demo.cmd","tools/optional/Start-Review.cmd","tools/optional/Start-Local-Models.cmd"} <= set(links))
             for path in links:self.assertTrue((root/path).is_file(),path)
         self.assertIn("1.19.0",WORKER_COMPATIBLE)
         self.assertIn("1.114.0",WORKER_COMPATIBLE)

@@ -8,10 +8,10 @@
 
 ## به‌روزرسانی
 
-کار خود را ذخیره کن و اجرای قبلی را ببند. برای نصب جداگانه، بسته را از حالت فشرده خارج کن و Install-Local.cmd را اجرا کن. پوشهٔ داده و تنظیمات اجرای قبلی خود را حفظ کن. فایل‌های خصوصی کانال خارج از بسته می‌مانند. راهنمای [نسخهٔ قبل](RELEASE-2.1.0.md) و [اجرای محلی](../../README.fa.md) را ببین.
+کار خود را ذخیره کن و اجرای قبلی را ببند. برای نصب جداگانه، بسته را از حالت فشرده خارج کن و tools/optional/Install-Local.cmd را اجرا کن. پوشهٔ داده و تنظیمات اجرای قبلی خود را حفظ کن. فایل‌های خصوصی کانال خارج از بسته می‌مانند. راهنمای [نسخهٔ قبل](RELEASE-2.1.0.md) و [اجرای محلی](../../README.fa.md) را ببین.
 
 ## English
 
 The home view reads the active profile’s production queue even before a report is imported or a YouTube ID is set. Persian search handles common navigation phrases. On phones, expand Goal & source to adjust the recommendation filters.
 
-Save work and stop the previous local session. For a separate install, extract the package and run Install-Local.cmd. Keep using the same private data directory. No channel data is bundled.
+Save work and stop the previous local session. For a separate install, extract the package and run tools/optional/Install-Local.cmd. Keep using the same private data directory. No channel data is bundled.

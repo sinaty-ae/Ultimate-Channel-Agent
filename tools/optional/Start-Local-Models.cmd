@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set PYTHONUTF8=1
-cd /d "%~dp0"
+cd /d "%~dp0..\.." || exit /b 1
 rem Only use this launcher with your own trusted offline installations.
 rem All overrides are process-local. No installers, downloads, settings writes or autostart.
 for %%D in (C D) do (
@@ -17,7 +17,7 @@ if /i "%~1"=="--self-test" (
   exit /b
 )
 if /i "%~1"=="--demo" (
-  python -B uca.py demo
+  python -B tools\uca.py demo
   exit /b
 )
 if /i "%~1"=="--benchmark" (
@@ -29,5 +29,5 @@ if /i "%~1"=="--check" (
   exit /b
 )
 echo Offline model support enabled. Models load only when selected and used.
-call "%~dp0Start.cmd" %*
+call "%~dp0..\..\Start.cmd" %*
 exit /b %errorlevel%

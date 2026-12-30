@@ -7,7 +7,7 @@ const path=require("node:path"),fs=require("node:fs"),os=require("node:os");
  try{
   const cwd=process.env.UCA_TEST_APP||path.join(__dirname,"..");
   const env={...process.env,UCA_HOME:path.join(root,"not-used"),PYTHONUTF8:"1",PYTHONUNBUFFERED:"1",TEMP:root,TMP:root,TMPDIR:root};
-  child=cp.spawn("python",["-B","uca.py","demo","--no-browser"],{cwd,env,windowsHide:true,stdio:["ignore","pipe","inherit"]});
+  child=cp.spawn("python",["-B","tools/uca.py","demo","--no-browser"],{cwd,env,windowsHide:true,stdio:["ignore","pipe","inherit"]});
   const exit=new Promise(ok=>child.on("exit",ok));
   const address=await new Promise((ok,fail)=>{
     const deadline=setTimeout(()=>fail(Error("No local demo server")),20000);

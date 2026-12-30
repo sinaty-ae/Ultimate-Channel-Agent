@@ -20,7 +20,7 @@ class SavedReports(TestCase):
 
     def run_local(self,action,*args):
         buf=StringIO()
-        with patch.object(sys,"argv",["agent.py",action,"-p","lab","--brief",*args]),redirect_stdout(buf),redirect_stderr(StringIO()),patch.object(base,"save",side_effect=AssertionError):
+        with patch.object(sys,"argv",["tools/agent.py",action,"-p","lab","--brief",*args]),redirect_stdout(buf),redirect_stderr(StringIO()),patch.object(base,"save",side_effect=AssertionError):
             cli.main()
         return json.loads(buf.getvalue())
 

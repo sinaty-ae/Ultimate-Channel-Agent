@@ -173,7 +173,7 @@ window.pokerCover=(()=>{
     '<div id="caPcSource" role="status"></div>'+btn("PcClearImage",t("بازگشت به زمینهٔ داخلی","Use built-in background"))+
     notes("PcPrompt",t("توضیح پس‌زمینه برای مدل محلی","Local background prompt"),bgPrompt,3)+
     btn("PcGenerate",t("ساخت پس‌زمینه با SD 1.5","Generate background with SD 1.5"))+
-    '<small>'+t("برای مدل محلی از Start-Local-Models.cmd استفاده کن. فقط توضیح زمینه به مدل داده می‌شود.","Use Start-Local-Models.cmd. Only the background prompt goes to the local model.")+'</small></details>'+
+    '<small>'+t("برای مدل محلی از tools/optional/Start-Local-Models.cmd استفاده کن. فقط توضیح زمینه به مدل داده می‌شود.","Use tools/optional/Start-Local-Models.cmd. Only the background prompt goes to the local model.")+'</small></details>'+
     '<small class="pcHint">'+t("کارت‌ها و تیتر نمونه‌اند. قبل از ذخیره با ویدیو تطبیق بده.","The starting hand and copy are examples. Check them against the video before saving.")+'</small></div></section>';
   function connect(){
    const studio=get("PcStudio"),mode=get("CoverMode"),art=get("PcArt"),error=get("PcError"),save=get("PcPNG");

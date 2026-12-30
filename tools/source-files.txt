@@ -1,8 +1,8 @@
 .gitattributes
 .github/workflows/offline.yml
 .gitignore
-release-files.txt
-source-files.txt
+tools/release-files.txt
+tools/source-files.txt
 tests/check_browser_notification.cjs
 tests/check_local_profile.py
 tests/check_public_channels.py

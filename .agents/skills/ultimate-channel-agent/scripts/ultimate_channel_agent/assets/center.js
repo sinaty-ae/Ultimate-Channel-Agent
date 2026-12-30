@@ -291,7 +291,7 @@ async function dataCenter(){
     <div class="icRow">${hd("eye",nf(analyzed.length)+f(" تصویر تحلیل‌شده"," analyzed covers"))}${act("icInspect","pulse",f("تحلیل محلی تصاویر","Analyze local covers"),"primary")}</div>
     ${note(f("چهره و متن به‌صورت تخمینی شناسایی می‌شوند. کنتراست کلی و تراکم لبه‌ها فقط نشانه‌هایی از خوانایی‌اند.","Face and text detection are estimates. Contrast and edge density are indirect readability cues."))}
     ${pill(f("تصویر با OCR فارسی ","Persian OCR coverage ")+nf(persian)+f(" از "," of ")+nf(analyzed.length),persian?"ok":"warn")}
-    ${!persian?note(f("برای خواندن متن فارسی، یک‌بار Install-Local-OCR.cmd را اجرا و دوباره تحلیل کن. شمارش واژه‌ها فقط برای زبان‌های فعال است.","For Persian, run Install-Local-OCR.cmd once, then analyze again. Counts reflect available languages only.")):""}
+    ${!persian?note(f("برای خواندن متن فارسی، یک‌بار tools/optional/Install-Local-OCR.cmd را اجرا و دوباره تحلیل کن. شمارش واژه‌ها فقط برای زبان‌های فعال است.","For Persian, run tools/optional/Install-Local-OCR.cmd once, then analyze again. Counts reflect available languages only.")):""}
     ${r.comparison.length?`<div class="icCompare">${r.comparison.map(c=>`<div><small>${groups[c.source==="own"?"own":"peers"]} · ${format(c.format)}</small><strong>${fields[c.metric]}</strong>
     <div class="icRow"><span>${f("برتر","Above")} (${nf(c.nHigh)})</span><b>${nf(c.high)}</b></div>
     <div class="icRow"><span>${f("معمولی","Typical")} (${nf(c.nTypical)})</span><b>${nf(c.typical)}</b></div></div>`).join("")}</div>

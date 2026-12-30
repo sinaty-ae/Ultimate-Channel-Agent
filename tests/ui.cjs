@@ -4,7 +4,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict")
  let url=process.env.TEST_URL, service=null
  if(!url){
     const home=require("node:fs").mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"uca-ui-"))
-    service=require("node:child_process").spawn("python",["-B","agent.py","serve","--no-browser"],{env:{...process.env,UCA_HOME:home},windowsHide:true,stdio:["ignore","pipe","inherit"]})
+    service=require("node:child_process").spawn("python",["-B","tools/agent.py","serve","--no-browser"],{env:{...process.env,UCA_HOME:home},windowsHide:true,stdio:["ignore","pipe","inherit"]})
     url=await new Promise((resolve,reject)=>{
        service.stdout.on("data",b=>{const m=b.toString().match(/http:\/\/127\.0\.0\.1:\d+/);if(m)resolve(m[0])})
        service.on("exit",()=>reject(Error("Local test server stopped")))

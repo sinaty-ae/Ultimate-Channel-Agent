@@ -1,6 +1,6 @@
 # Video analysis and experiments
 
-Run `python -B agent.py` from the local project. All commands here are offline. Use the actual profile slug and exact saved window key including its source suffix. No channel-specific vocabulary or topic is required.
+Run `python -B tools/agent.py` from the local project. All commands here are offline. Use the actual profile slug and exact saved window key including its source suffix. No channel-specific vocabulary or topic is required.
 
 ## Review a video
 
@@ -22,4 +22,4 @@ experiment_finish -p SLUG --window KEY --expected REV --trial TRIAL_ID
 experiment_cancel -p SLUG --window KEY --expected REV --trial TRIAL_ID
 ```
 
-Prefix commands with `python -B agent.py`. Do not run example values. Check the baseline and ensure the requested change and target are clear. The first possible follow-up starts the day after logging in the channel's time zone. Collect an equally long, completed, fully covered period from the same source, API version, channel, video and format. Pending means no suitable window yet. Show the candidate, absolute difference and target before recording a result. A comparison can reflect seasonality or audience changes. Saving a result freezes its values. Cancellation preserves the record. Reload the evidence on stale revision errors. Never auto-apply a stale request.
+Prefix commands with `python -B tools/agent.py`. Do not run example values. Check the baseline and ensure the requested change and target are clear. The first possible follow-up starts the day after logging in the channel's time zone. Collect an equally long, completed, fully covered period from the same source, API version, channel, video and format. Pending means no suitable window yet. Show the candidate, absolute difference and target before recording a result. A comparison can reflect seasonality or audience changes. Saving a result freezes its values. Cancellation preserves the record. Reload the evidence on stale revision errors. Never auto-apply a stale request.

@@ -205,7 +205,7 @@ window.contentStudio=(()=>{
    </section>`
   }
   function directorControls(){
-   if(!settings.director)return `<small>${t("برای کارگردان محلی Qwen برنامه را با Start-Local-Models.cmd باز کن.","Open Start-Local-Models.cmd for the offline Qwen director.")}</small>`;
+   if(!settings.director)return `<small>${t("برای کارگردان محلی Qwen برنامه را با tools/optional/Start-Local-Models.cmd باز کن.","Open tools/optional/Start-Local-Models.cmd for the offline Qwen director.")}</small>`;
    return `<div class="csDirector"><div class="csWrap"><h3>${t("کارگردان هوشمند","AI Director")}</h3><span dir="ltr">Qwen 3.6 · 27B</span></div>
     <small>${t("فقط موضوع کافی است. سناریو، انیمیشن و صدا روی دستگاه ساخته می‌شوند. چیزی منتشر نمی‌شود.","Only a topic is required. Script, motion and sound run locally. Nothing is published.")}</small>
     ${p.language==="fa"&&!settings.persian?`<small>${t("فعلاً با متن، موسیقی و افکت. صدای فارسی روی دستگاه نصب نیست.","Persian voice unavailable. The video will have captions, music and effects.")}</small>`:""}
@@ -228,7 +228,7 @@ window.contentStudio=(()=>{
   }
   async function direct(){
    if(!p.topic.trim())throw Error(t("موضوع ویدیو را بنویس.","Enter a topic."));
-   if(!settings.director)throw Error("Start-Local-Models.cmd");
+   if(!settings.director)throw Error("tools/optional/Start-Local-Models.cmd");
    if(p.scenes.length&&!confirm(t("صحنه‌های فعلی را با طرح جدید جایگزین کنم؟","Replace the current storyboard?")))return;
    const reviewFirst=q("[data-dir-review]").checked,blob=q("[data-dirphoto]").files[0];
    return job(t("Qwen روی دستگاه مشغول طراحی و بازبینی صحنه‌هاست…","Qwen is directing and checking shots on this device…"),async()=>{
@@ -302,7 +302,7 @@ window.contentStudio=(()=>{
    ${motionUI.mode()}
    ${motionUI.active()?motionUI.controls():select("style",t("طرح گرافیکی ویدیو","Video illustration"),p.style,{studio:t("استودیو","Studio"),poker:t("کارت‌ها","Cards"),product:t("کفش","Sneaker"),dialog:t("گفت‌وگو","Conversation")})}
    <div class="csWrap">${file("image",t("عکس این صحنه","Scene photo"))}${settings.art?btn("illustrate",t("ساخت تصویر از راهنمای نما","Generate from shot notes")):""}${sc.image?btn("noimage",t("بازگشت به طرح","Use illustration")):""}</div>
-   <small>${settings.art?t("ساخت تصویر با مدل روی دستگاه انجام می‌شود. برای جزئیات بهتر راهنمای نما را انگلیسی بنویس.","Image generation runs locally. English prompts work best."):t("برای ساخت عکس از متن با مدل نصب‌شده، برنامه را با Start-Local-Models.cmd باز کن.","Open Start-Local-Models.cmd to enable a compatible installed image model.")}</small>
+   <small>${settings.art?t("ساخت تصویر با مدل روی دستگاه انجام می‌شود. برای جزئیات بهتر راهنمای نما را انگلیسی بنویس.","Image generation runs locally. English prompts work best."):t("برای ساخت عکس از متن با مدل نصب‌شده، برنامه را با tools/optional/Start-Local-Models.cmd باز کن.","Open tools/optional/Start-Local-Models.cmd to enable a compatible installed image model.")}</small>
    </section>${motionUI.active()?motionUI.preview():preview()}</div>`
   }
   function finish(){
@@ -319,7 +319,7 @@ window.contentStudio=(()=>{
    ${field("tags",t("برچسب‌ها · با ویرگول جدا کن","Tags · comma separated"),p.tags,450)}
    ${p.voice==="recorded"?file("audio",p.pcm?t("صدا آماده است · تعویض","Track ready · replace"):t("فایل صوتی تا ۱۲۰ ثانیه","Audio up to 120 seconds"),"audio/*"):""}
    ${p.voice==="recorded"?`<small>${t("زمان صحنه‌ها متناسب با طول فایل تنظیم می‌شود.","Scene times are scaled to fit your recording.")}</small>`:""}
-   ${p.language==="fa"&&!settings.persian?"<small>"+t("برای صدای فارسی آفلاین، یک بار Install-Voice.cmd را از پوشهٔ برنامه اجرا کن.","For offline Persian speech run Install-Voice.cmd once.")+"</small>":""}
+   ${p.language==="fa"&&!settings.persian?"<small>"+t("برای صدای فارسی آفلاین، یک بار tools/optional/Install-Voice.cmd را از پوشهٔ برنامه اجرا کن.","For offline Persian speech run tools/optional/Install-Voice.cmd once.")+"</small>":""}
    ${!settings.ffmpeg?"<strong>FFmpeg "+t("نصب نیست","is required")+"</strong>":""}
    </section><aside><section class="saPanel">${soundUI.controls()}</section>${preview(true)}<section>${file("photo",t("عکس پس‌زمینهٔ کاور","Thumbnail background"))}${p.photo?btn("nophoto",t("بازگشت به طرح","Use illustration")):""}
    ${settings.art?field("artPrompt",t("توصیف عکس کاور · ترجیحاً انگلیسی","Cover prompt · preferably English"),p.artPrompt||"",500,2)+btn("illustrate",t("ساخت عکس کاور با مدل محلی","Generate cover locally")):""}

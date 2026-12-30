@@ -12,7 +12,7 @@
 
 ## کارگردان هوشمند محلی
 
-برنامه را با Start-Local-Models.cmd باز کن. در «استودیوی محتوا» یک موضوع بنویس و «ساخت ویدیو با Qwen» را بزن. برای بازبینی سناریو قبل از رندر، تیک بازبینی را فعال کن. انتخاب نویسندهٔ بخش دستی روی کارگردان اثر ندارد. می‌توانی زبان و قاب را انتخاب کنی، برای معرفی محصول تصویر خودت را وارد کنی یا جزئیات واقعی موضوع را در دو فیلد نکته بنویسی.
+برنامه را با tools/optional/Start-Local-Models.cmd باز کن. در «استودیوی محتوا» یک موضوع بنویس و «ساخت ویدیو با Qwen» را بزن. برای بازبینی سناریو قبل از رندر، تیک بازبینی را فعال کن. انتخاب نویسندهٔ بخش دستی روی کارگردان اثر ندارد. می‌توانی زبان و قاب را انتخاب کنی، برای معرفی محصول تصویر خودت را وارد کنی یا جزئیات واقعی موضوع را در دو فیلد نکته بنویسی.
 
 مدل محلی Qwen متن و فهرست نماها را پیشنهاد و بازنویسی می‌کند. استودیو از تصویرهای برداری، چیدمان متن، نمودارها و عکس اختیاری کاربر استفاده می‌کند. کارت‌های پوکر برای مثال چهار دلِ دیده‌شده و کفش سفید برای نمایش مدل بند نمونه‌های مشخص هستند. تصویر محصول واقعی را با تصویر نمونه تطبیق بده. قبل از رندر، طول متن و زمان، تکرار زیرنویس، ساختار لایه‌ها و حدود فایل بررسی می‌شوند. درستی ادعاها و جزئیات تصویر را خودت بازبینی کن.
 
@@ -46,9 +46,9 @@
 
 ## صدای فارسی روی ویندوز
 
-برای استفاده از مدل‌های محلی اختیاری، می‌توانی به جای اجرای عادی، برنامه را با Start-Local-Models.cmd باز کنی. با شناسایی مدل سازگار، گزینهٔ ساخت عکس محلی در بخش‌های صحنه و کاور فعال می‌شود. برای ساخت پس‌زمینه، راهنمای نما یا توصیف کاور را ترجیحاً انگلیسی بنویس و دکمهٔ ساخت تصویر را بزن. نتیجه را پیش از ساخت ویدیو بررسی کن. بارگذاری مدل ممکن است چند دقیقه طول بکشد. این اجراکننده برای نصب‌های مورد اعتماد خودت است.
+برای استفاده از مدل‌های محلی اختیاری، می‌توانی به جای اجرای عادی، برنامه را با tools/optional/Start-Local-Models.cmd باز کنی. با شناسایی مدل سازگار، گزینهٔ ساخت عکس محلی در بخش‌های صحنه و کاور فعال می‌شود. برای ساخت پس‌زمینه، راهنمای نما یا توصیف کاور را ترجیحاً انگلیسی بنویس و دکمهٔ ساخت تصویر را بزن. نتیجه را پیش از ساخت ویدیو بررسی کن. بارگذاری مدل ممکن است چند دقیقه طول بکشد. این اجراکننده برای نصب‌های مورد اعتماد خودت است.
 
-نصب اولیهٔ اختیاری با Install-Voice.cmd ابزارها را از PyPI و حدود ۳۹۶ مگابایت مدل را از Hugging Face دریافت می‌کند. مدل‌ها در پوشهٔ خصوصی studio-voice هستند و داخل بستهٔ ویندوز قرار نمی‌گیرند. فایل متفاوت موجود بازنویسی نمی‌شود. پس از نصب، استودیو را دوباره باز کن. هیچ متن یا دادهٔ کانالی برای ساخت صدا از دستگاه خارج نمی‌شود.
+نصب اولیهٔ اختیاری با tools/optional/Install-Voice.cmd ابزارها را از PyPI و حدود ۳۹۶ مگابایت مدل را از Hugging Face دریافت می‌کند. مدل‌ها در پوشهٔ خصوصی studio-voice هستند و داخل بستهٔ ویندوز قرار نمی‌گیرند. فایل متفاوت موجود بازنویسی نمی‌شود. پس از نصب، استودیو را دوباره باز کن. هیچ متن یا دادهٔ کانالی برای ساخت صدا از دستگاه خارج نمی‌شود.
 
 ### منابع صدا
 
@@ -69,7 +69,7 @@
 
 ### Local AI Director
 
-Use Start-Local-Models.cmd with existing trusted Qwen 3.6 27B and llama.cpp files, the local motion runtime, Node and FFmpeg. Enter a topic and choose Create with Qwen. Optionally add verified details, a subject photo or check Review shots before rendering. The director always uses the private loopback runner, regardless of the manual writer selection. It runs two Qwen passes and assembles editable graphics and per-scene audio cues. The built-in shoe, flush draw and conversation illustrations are examples. Other subjects can use text, numbers, comparison and photo layouts. Automatic checks cover structure, duration and some copy problems. Verify claims and visuals before publication. Without a local voice for the selected language the render uses captions, effects and music. No publication is triggered.
+Use tools/optional/Start-Local-Models.cmd with existing trusted Qwen 3.6 27B and llama.cpp files, the local motion runtime, Node and FFmpeg. Enter a topic and choose Create with Qwen. Optionally add verified details, a subject photo or check Review shots before rendering. The director always uses the private loopback runner, regardless of the manual writer selection. It runs two Qwen passes and assembles editable graphics and per-scene audio cues. The built-in shoe, flush draw and conversation illustrations are examples. Other subjects can use text, numbers, comparison and photo layouts. Automatic checks cover structure, duration and some copy problems. Verify claims and visuals before publication. Without a local voice for the selected language the render uses captions, effects and music. No publication is triggered.
 
 ### Music and effects
 
@@ -83,7 +83,7 @@ In Storyboard choose Local motion. Pick Spotlight, Steps, Comparison, Statistic,
 
 Offline setup for another installation requires FFmpeg and Node.js on PATH. The tested configuration uses Node 22, @napi-rs/canvas 0.1.100 and its matching native package. Copy the trusted, platform-matched runtime into `<UCA_HOME>/runtime/motion` with `node_modules/@napi-rs/canvas` and its native sibling (on Windows x64, `canvas-win32-x64-msvc`). An optional licensed `Bold.ttf` at the runtime root sets the render font. An absolute local `UCA_MOTION_RUNTIME` can override this directory. Restart the dashboard. The renderer makes no downloads. Runtime packages, fonts and private projects stay outside the code archive.
 
-Open **Production → Content studio**. Choose a saved project, local suggestion or sample. Supply two details. Use the offline template, a local model, or a separately approved Gemini request. Edit each scene, choose a graphic or photo, add voice, review metadata and render locally. This creates a graphic video with animated framing. The renderer does not synthesize footage from shot notes. FFmpeg is required. Install-Voice.cmd optionally downloads Piper and seven voice profiles into private storage. In Voice & cover, choose a narrator, tone and speed. Preview one scene, or assign a different speaker per scene. Neural narration can highlight the current word and export words.srt alongside sentence captions. Word intervals are derived from phoneme durations, with approximate groups marked aligned=false. The four styles are prosody settings. Speech inference and mixing stay local. Save each draft explicitly. Downloads include video, cover, storyboard, scene images, captions and optional audio. The private studio folder is separate from Production backups.
+Open **Production → Content studio**. Choose a saved project, local suggestion or sample. Supply two details. Use the offline template, a local model, or a separately approved Gemini request. Edit each scene, choose a graphic or photo, add voice, review metadata and render locally. This creates a graphic video with animated framing. The renderer does not synthesize footage from shot notes. FFmpeg is required. tools/optional/Install-Voice.cmd optionally downloads Piper and seven voice profiles into private storage. In Voice & cover, choose a narrator, tone and speed. Preview one scene, or assign a different speaker per scene. Neural narration can highlight the current word and export words.srt alongside sentence captions. Word intervals are derived from phoneme durations, with approximate groups marked aligned=false. The four styles are prosody settings. Speech inference and mixing stay local. Save each draft explicitly. Downloads include video, cover, storyboard, scene images, captions and optional audio. The private studio folder is separate from Production backups.
 
 Review the channel ID, audience, disclosure and visibility before upload. The default is private. Upload requires a separate interactive Google consent and a matching channel. The read-only analytics connection remains separate. Processing, thumbnail eligibility and actual scheduled visibility depend on YouTube. Check YouTube Studio before any retry.
 

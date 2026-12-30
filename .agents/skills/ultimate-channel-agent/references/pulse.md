@@ -2,7 +2,7 @@
 
 ## Using the local journal
 
-Run `python -B agent.py hub -p SLUG --goal subscribers --scope direct --brief` with the selected profile, goal and comparison group. Use the complete hub response's `pulse` object for pick dates, review state, flags and counts. Keep individual notes and titles private. Always state when the source is cached. The independent manual forecasts in Accuracy can overlap with journal entries and must never be added to them to inflate the sample.
+Run `python -B tools/agent.py hub -p SLUG --goal subscribers --scope direct --brief` with the selected profile, goal and comparison group. Use the complete hub response's `pulse` object for pick dates, review state, flags and counts. Keep individual notes and titles private. Always state when the source is cached. The independent manual forecasts in Accuracy can overlap with journal entries and must never be added to them to inflate the sample.
 
 A saved day records the first five available picks in rank order, the exact source window, capture time, source version, known video IDs, comparable launch baselines, evidence and the existing score offset. Each profile has a private `pulse.json` in its channel directory under UCA_HOME. A date is unique within goal and scope. The first record wins. No backdating. A daily job that cannot find valid picks retries after 30 minutes. Manual snapshots can use the selected window. The daily job uses the default latest window available to the decision engine.
 

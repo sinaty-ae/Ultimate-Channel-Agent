@@ -1,4 +1,4 @@
-"""Ultimate Channel Agent desktop entry. The existing agent.py CLI remains supported."""
+"""Ultimate Channel Agent desktop entry. Run tools/agent.py for the full CLI."""
 from pathlib import Path
 import os
 import runpy

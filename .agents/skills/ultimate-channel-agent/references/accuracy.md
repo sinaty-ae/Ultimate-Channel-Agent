@@ -1,6 +1,6 @@
 # Recommendation evaluation
 
-Use `.\Start.cmd --accuracy-page` to open the local scorecard or run `python -B agent.py hub -p SLUG --brief` with the selected goal, scope and window. The accuracy page does not initiate a search. Release tracking runs only if enabled. Keep one server open per profile.
+Use `.\Start.cmd --accuracy-page` to open the local scorecard or run `python -B tools/agent.py hub -p SLUG --brief` with the selected goal, scope and window. The accuracy page does not initiate a search. Release tracking runs only if enabled. Keep one server open per profile.
 
 ## Topic evidence
 

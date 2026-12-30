@@ -9,7 +9,7 @@ Use Python 3.11 or newer. Keep the hidden `.agents` folder. Install the requirem
 Run the following from the source checkout.
 
 ```sh
-python -B local_release.py verify
+python -B tools/local_release.py verify
 python -B tests/check_portable.py
 python -B -m unittest discover -s tests -v
 python -B tools/check_source.py
@@ -19,8 +19,8 @@ With Playwright installed for Node and a local Chrome executable in `CHROME`, ru
 
 ## Packaging
 
-The desktop bundle uses `release-files.txt` and its own manifest. Extra repository files, including the complete test suite, are listed in `source-files.txt`. Add new files to the appropriate list only after review. Keep personal configurations, model weights, outputs and runtime folders outside both lists.
+The desktop bundle uses `tools/release-files.txt` and its own manifest. Extra repository files, including the complete test suite, are listed in `tools/source-files.txt`. Add new files to the appropriate list only after review. Keep personal configurations, model weights, outputs and runtime folders outside both lists.
 
-Use `python -B tools/check_source.py --index` after staging. It checks the staged files, including the manifests, for packaging mistakes. Recheck a fresh checkout before publishing. For a local desktop archive, use `python -B local_release.py bundle ../Ultimate-Channel-Agent-desktop.zip` with an unused path outside the project. This command creates the archive locally.
+Use `python -B tools/check_source.py --index` after staging. It checks the staged files, including the manifests, for packaging mistakes. Recheck a fresh checkout before publishing. For a local desktop archive, use `python -B tools/local_release.py bundle ../Ultimate-Channel-Agent-desktop.zip` with an unused path outside the project. This command creates the archive locally.
 
 Describe changes, test results and any limitations in your pull request. Never publish personal data. Use [private reporting guidance](SECURITY.md) for sensitive reports.

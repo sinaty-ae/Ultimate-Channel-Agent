@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.." || exit /b 1
 set "PYTHONUTF8=1"
 set "PYTHONPATH=%CD%\.agents\skills\ultimate-channel-agent\scripts"
 if not exist "%PYTHONPATH%\ultimate_channel_agent\vision-ocr.cjs" goto fail

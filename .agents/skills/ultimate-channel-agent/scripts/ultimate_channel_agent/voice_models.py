@@ -1,4 +1,4 @@
-"""The offline voice bank. Only Install-Voice.cmd calls install()."""
+"""The offline voice bank. Only tools/optional/Install-Voice.cmd calls install()."""
 from pathlib import Path
 import hashlib
 
@@ -66,5 +66,5 @@ def install(home):
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] != ["--install"] or Path(sys.prefix).name != "studio-voice":
-        raise SystemExit("Use Install-Voice.cmd")
+        raise SystemExit("Use tools/optional/Install-Voice.cmd")
     install(Path(sys.prefix))
