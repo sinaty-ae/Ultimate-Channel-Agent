@@ -6,15 +6,15 @@ import tempfile
 from pathlib import Path
 
 with tempfile.TemporaryDirectory() as tmp:
-    os.environ["PYA_HOME"] = str(Path(tmp).resolve())
+    os.environ["UCA_HOME"] = str(Path(tmp).resolve())
     import test_connection as t
-    from pya import server, thumbnails, local_models
+    from ultimate_channel_agent import server, thumbnails, local_models
     t.app.seed()
     mode = sys.argv[1]
     if mode in ("existing", "ai-hub"):
         lab = t.base.set_profile("lab", {"name":"My existing workspace", "lang":"fa"}, True)
     if mode == "studio-upload":
-        from pya import studio_upload
+        from ultimate_channel_agent import studio_upload
         lab = t.base.set_profile("lab", {"name":"Offline channel", "lang":"fa","channel_id":t.CID}, True)
         t.vault.path = lambda *a: Path(__file__)
         t.vault.unprotect = lambda: {"client_id":"test"}
@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as tmp:
             return dict(id=t.VID,status={"privacyStatus":"private","publishAt":"2099-01-01T14:00:00Z"})
         studio_upload.post=fake_post
     if mode == "ai-hub":
-        from pya import ai_providers
+        from ultimate_channel_agent import ai_providers
         from test_ai_hub import response, KEY
         t.metrics.archive(lab, t.metrics.videos(json.dumps([dict(id=t.VID,title="Test light",views=120,
             format="short",published="2026-03-16T17:00:00Z")])), "2026-03-16", "2026-03-17", "demo")

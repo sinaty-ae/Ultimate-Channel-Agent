@@ -4,7 +4,7 @@ from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from copy import deepcopy
 import test_pulse118 as fixture
-from pya import (base, metrics, pulse, performance, app, growth, growth_log, monitor,
+from ultimate_channel_agent import (base, metrics, pulse, performance, app, growth, growth_log, monitor,
                  connection, google, login, evidence, VERSION)
 DAY=86400
 

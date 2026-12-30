@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 import test_pulse118 as fixture
 from test_growth119 import period
-from pya import agenda,app,base,growth_log,ledger,production,release_kit as kit,revisions,metrics
+from ultimate_channel_agent import agenda,app,base,growth_log,ledger,production,release_kit as kit,revisions,metrics
 
 class Work(TestCase):
     def setUp(self):
@@ -158,6 +158,7 @@ class Work(TestCase):
         from pathlib import Path
         raw=Path(digest["path"]).read_bytes()
         self.assertEqual(raw.count(b"BEGIN:VEVENT\r\n"),5)
+        self.assertEqual(raw.count(b"@ultimate-channel-agent.local"),5)
         self.assertIn(b"DTSTART:",raw)
         self.assertNotIn(b"ATTENDEE",raw)
         with self.assertRaises(ValueError):self.update("slot",zone="UTC",day=future,clock="10:00",batch=True)
@@ -229,7 +230,7 @@ class Work(TestCase):
 
     def test_draft_shot_sheet_and_srt(self):
         from pathlib import Path
-        from pya import storyboard
+        from ultimate_channel_agent import storyboard
         narration=("آیا این کارت پنجم است؟\n"+("حالا کارت‌ها رو کنار هم بذار و مقایسه کن. "*16)+"\n۳ حالت ممکن داریم.")
         saved=self.update("new",fields=dict(self.fields,script=narration))
         self.assertGreater(saved["focus"]["story"]["total"],1)
@@ -270,7 +271,7 @@ class Work(TestCase):
         self.assertEqual(c["stage"],"writing")
 
     def test_persian_lesson_briefs_and_single_idea(self):
-        from pya import lesson_briefs
+        from ultimate_channel_agent import lesson_briefs
         def idea(k):
             return dict(key=k,topic=k,title="Original",hook="Opening",thumb="A",thumbB="B",notes="Test",
                 pack=[dict(format=fmt,title="Lesson "+str(i),offset=i) for i,fmt in enumerate(["long","short","short","short","post"])],
@@ -297,7 +298,7 @@ class Work(TestCase):
         self.assertFalse(self.lab.calls)
 
     def test_calendar_bridge_keeps_untimed_packages_separate(self):
-        from pya import decisions
+        from ultimate_channel_agent import decisions
         from pathlib import Path
         from datetime import date
         channel_day=str(date.today()+timedelta(days=19))

@@ -1,7 +1,7 @@
 from unittest import TestCase
 from random import Random
 from test_radar import radar
-from pya import strategy
+from ultimate_channel_agent import strategy
 
 
 class PhraseIndex(TestCase):

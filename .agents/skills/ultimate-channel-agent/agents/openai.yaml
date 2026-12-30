@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ultimate Channel Agent"
+  icon_small: "./assets/ultimate.svg"
+  icon_large: "./assets/ultimate.svg"
+  brand_color: "#9320C1"
+  short_description: "AI-Analytics for YouTube"
+  default_prompt: "Use $ultimate-channel-agent to turn my local channel data into a weekly report and content plan."

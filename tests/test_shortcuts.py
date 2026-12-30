@@ -6,14 +6,69 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 import test_production
-from pya import cli
+from ultimate_channel_agent import cli
 
 
 class Shortcuts(TestCase):
+    def test_skill_entry_and_import_path(self):
+        root=Path(__file__).resolve().parents[1]
+        skill=root/".agents"/"skills"/"ultimate-channel-agent"
+        self.assertIn("name: "+skill.name,(skill/"SKILL.md").read_text("utf8").splitlines())
+        self.assertIn("$"+skill.name,(skill/"agents"/"openai.yaml").read_text("utf8"))
+        self.assertEqual(Path(cli.__file__).resolve(),skill/"scripts"/"ultimate_channel_agent"/"cli.py")
+
+    def test_private_home_upgrade_is_read_only(self):
+        from tempfile import TemporaryDirectory
+        from ultimate_channel_agent import base
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp).resolve()
+            root=folder/"app"
+            current=folder/"ultimate-channel-agent-private"
+            legacy=folder/"pya-private"
+            self.assertEqual(base.data_home(root,{}),current)
+            self.assertFalse(current.exists())
+            legacy.mkdir()
+            (legacy/"sentinel").write_bytes(b"keep")
+            self.assertEqual(base.data_home(root,{}),legacy)
+            current.mkdir()
+            self.assertEqual(base.data_home(root,{}),current)
+            env={"PYA_HOME":str(legacy)}
+            self.assertEqual(base.data_home(root,env),legacy)
+            self.assertEqual(base.data_home(root,dict(env,UCA_HOME=str(current))),current)
+            for key in ("UCA_HOME","PYA_HOME"):
+                with self.assertRaises(ValueError):base.data_home(root,{key:str(root/"nested")})
+            self.assertEqual((legacy/"sentinel").read_bytes(),b"keep")
+            self.assertFalse(list(current.iterdir()))
+
+    def test_legacy_comment_settings_remain_readable(self):
+        import base64, os
+        from tempfile import TemporaryDirectory
+        from ultimate_channel_agent import base,comment_access
+        with TemporaryDirectory() as tmp, patch.object(base,"HOME",Path(tmp).resolve()), \
+                patch.dict(os.environ,{"PYA_YOUTUBE_PUBLIC_KEY":"","UCA_YOUTUBE_PUBLIC_KEY":""}):
+            sample="x"*24
+            comment_access.path().write_bytes(base64.b64encode(b"fixture"))
+            for prefix in ("pya-public-comments:",comment_access.PREFIX):
+                with patch.object(comment_access.vault,"transform",return_value=(prefix+sample).encode()):
+                    self.assertEqual(comment_access.load(),sample)
+            os.environ["PYA_YOUTUBE_PUBLIC_KEY"]="y"*24
+            self.assertEqual(comment_access.load(),"y"*24)
+            os.environ["UCA_YOUTUBE_PUBLIC_KEY"]="z"*24
+            self.assertEqual(comment_access.load(),"z"*24)
+
+    def test_existing_calendar_uids_stay_stable(self):
+        from ultimate_channel_agent import agenda
+        card=dict(id="a"*32,title="Draft",format="long",stage="idea",slot={"at":2000000000})
+        cards=[card,dict(card,id="b"*32,calendar_uid_version=2)]
+        events=agenda.agenda(cards,"UTC","UTC",1900000000)
+        body=agenda.calendar(events,1900000000,1)
+        self.assertIn("UID:"+card["id"]+"@pya.local",body)
+        self.assertIn("UID:"+cards[1]["id"]+"@ultimate-channel-agent.local",body)
+
     def test_existing_sign_in_shortcut_survives_rename(self):
         import os
         from tempfile import TemporaryDirectory
-        from pya import login
+        from ultimate_channel_agent import login
         channel={"slug":"sample"}
         with TemporaryDirectory() as tmp, patch.dict(os.environ, APPDATA=tmp):
             path=login.shortcut(channel)
@@ -44,15 +99,16 @@ class Shortcuts(TestCase):
 
     def test_bilingual_guide_links_and_versions(self):
         import re
-        from pya import VERSION,WORKER_COMPATIBLE
+        from ultimate_channel_agent import VERSION,WORKER_COMPATIBLE
         root=Path(__file__).resolve().parents[1]
         for extra in ("",".fa"):
             text=(root/("README"+extra+".md")).read_text(encoding="utf-8")
-            releases=(root/("CHANGELOG"+extra+".md")).read_text(encoding="utf-8")
+            releases=(root/"docs"/("CHANGELOG"+extra+".md")).read_text(encoding="utf-8")
             self.assertIn(VERSION,releases[:250].translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹","0123456789")))
-            self.assertIn("CHANGELOG"+extra+".md",text)
+            self.assertIn("docs/CHANGELOG"+extra+".md",text)
             links=re.findall(r"\]\(([^ )]+\.cmd)\)",text)
-            self.assertGreaterEqual(len(links),6)
+            self.assertEqual(links[0],"Start.cmd")
+            self.assertTrue({"Start-Demo.cmd","Start-Review.cmd","Start-Local-Models.cmd"} <= set(links))
             for path in links:self.assertTrue((root/path).is_file(),path)
         self.assertIn("1.19.0",WORKER_COMPATIBLE)
         self.assertIn("1.114.0",WORKER_COMPATIBLE)

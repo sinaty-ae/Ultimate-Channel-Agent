@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 import test_discovery16 as fixture
-from pya import app, base, strategy as st, rivals
+from ultimate_channel_agent import app, base, strategy as st, rivals
 
 
 def row(i, value, *, cid="a", fmt="unknown", age=12, title="آموزش بلوف پوکر", own=False):

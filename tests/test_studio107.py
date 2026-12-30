@@ -3,7 +3,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from copy import deepcopy
 import test_production as fixtures
-from pya import app,base,creator_brief,editorial,lesson_briefs,narration,production,revisions,rehearsal,server
+from ultimate_channel_agent import app,base,creator_brief,editorial,lesson_briefs,narration,production,revisions,rehearsal,server
 
 
 def example(key="counting outs"):

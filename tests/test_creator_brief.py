@@ -1,6 +1,6 @@
 from unittest import TestCase
 import test_production as fixtures
-from pya import app,creator_brief,production,base
+from ultimate_channel_agent import app,creator_brief,production,base
 
 
 class Creator(TestCase):

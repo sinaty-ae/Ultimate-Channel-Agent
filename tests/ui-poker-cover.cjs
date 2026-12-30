@@ -2,7 +2,7 @@ const fs=require("node:fs"),path=require("node:path"),{chromium}=require("playwr
 const program=String.raw`import sys
 sys.path.insert(0,"tests")
 import test_v2_assistant as fixtures
-from pya import app,base,server,connection,local_models,thumbnails
+from ultimate_channel_agent import app,base,server,connection,local_models,thumbnails
 lab=fixtures.Assistant()
 lab.setUp()
 base.set_profile("lab",dict(name="CardStudio",brand="لوگوی CS و نشان استودیو روی میز"))

@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 from test_radar import fixture, candidate, ME, NOW, DAY
-from pya import app, base, google, rivals, peer_stability, peer_review
+from ultimate_channel_agent import app, base, google, rivals, peer_stability, peer_review
 
 
 class Stability(unittest.TestCase):

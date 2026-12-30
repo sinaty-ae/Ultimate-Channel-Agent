@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 import test_discovery16 as v16
-from pya import precision as iq, rivals, intent, peer_review, pathways
+from ultimate_channel_agent import precision as iq, rivals, intent, peer_review, pathways
 
 DAY=iq.DAY
 

@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import app,base,production,rehearsal,server
+from ultimate_channel_agent import app,base,production,rehearsal,server
 
 
 class Practice(TestCase):

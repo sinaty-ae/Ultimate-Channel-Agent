@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest import TestCase
 from zipfile import ZipFile
 import test_production as fixtures
-from pya import production,base
+from ultimate_channel_agent import production,base
 from test_media_review import DATA
 
 

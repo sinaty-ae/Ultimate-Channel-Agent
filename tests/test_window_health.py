@@ -2,7 +2,7 @@ from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import metrics,base,revisions,connection
+from ultimate_channel_agent import metrics,base,revisions,connection
 
 
 class PeriodInventory(TestCase):

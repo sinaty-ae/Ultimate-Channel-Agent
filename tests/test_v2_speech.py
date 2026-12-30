@@ -6,7 +6,7 @@ from unittest.mock import patch
 from copy import deepcopy
 import test_agent
 from test_v2_brief import valid,PROMPT
-from pya import quality,speech,speech_review as sr,assistant_lab as lab,local_models,sources,base,google
+from ultimate_channel_agent import quality,speech,speech_review as sr,assistant_lab as lab,local_models,sources,base,google
 
 CAPTIONS="""1
 00:00:00,800 --> 00:00:03,000
@@ -77,7 +77,7 @@ class TestSpeech(TestCase):
         cap={"lines":[[1,"نور پنجره"],[3,"دوباره نور پنجره"]]}
         stored=dict(items={"1":dict(cid="lab",caption=cap),"2":dict(cid="different",caption=cap),
                            "0":dict(cid="lab",caption=cap),"3":dict(cid="lab",caption=cap)})
-        with patch.object(sources,"book",return_value=stored),patch("pya.peer_review.choose_domain",return_value=False):
+        with patch.object(sources,"book",return_value=stored),patch("ultimate_channel_agent.peer_review.choose_domain",return_value=False):
             result=sr.analyze(dict(self.p,slug="demo"),self.w,self.d)
         self.assertEqual(result["coverage"],1)
         self.assertEqual([r["title"] for r in result["repeats"]],["Example 1"])

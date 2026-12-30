@@ -1,7 +1,7 @@
 """Format gaps may suggest public queries but never schedule or submit them."""
 import unittest
 import test_production
-from pya import research_plan as research
+from ultimate_channel_agent import research_plan as research
 
 
 class Plans(unittest.TestCase):

@@ -4,8 +4,8 @@ from unittest import TestCase
 from unittest.mock import patch
 from tempfile import TemporaryDirectory
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import app,base,rehearsal
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import app,base,rehearsal
 
 
 class Inventory(TestCase):

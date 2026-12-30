@@ -2,7 +2,7 @@
 import itertools
 from unittest import TestCase
 import test_production
-from pya import base,intent
+from ultimate_channel_agent import base,intent
 
 
 class Isolation(TestCase):

@@ -3,7 +3,7 @@ from unittest.mock import patch
 import json
 import unittest
 import test_connection
-from pya import content_studio, director, director_stage
+from ultimate_channel_agent import content_studio, director, director_stage
 
 
 class Director(unittest.TestCase):

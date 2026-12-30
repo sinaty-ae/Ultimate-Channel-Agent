@@ -5,7 +5,7 @@ import sys,time,tempfile
 from pathlib import Path
 sys.path.insert(0,"tests")
 from test_radar import fixture,candidate,ME
-from pya import app,base,google,connection,server,rivals
+from ultimate_channel_agent import app,base,google,connection,server,rivals
 def deny(*a,**kw):raise AssertionError("offline")
 google.request=deny
 from test_rivals import Network,EMPTY
@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
     s=fixture(p,now)
     candidate(s,now,"UC"+"d"*22)
     rivals.save(p,s)
-    from pya import sources
+    from ultimate_channel_agent import sources
     base.save(sources.path(p),dict(channel=ME,revision=1,history=[],items={
         "z"*11:dict(cid=ME,caption=dict(mode="srt",lines=[[2,"یک بلوف آزمایشی"]]))}))
     with server.build(0) as srv:

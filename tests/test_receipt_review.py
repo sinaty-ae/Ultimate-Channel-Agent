@@ -3,7 +3,7 @@ import time
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import base,connection,growth_log,ledger,pulse,receipt_review
+from ultimate_channel_agent import base,connection,growth_log,ledger,pulse,receipt_review
 
 
 class MonitorHistory(TestCase):

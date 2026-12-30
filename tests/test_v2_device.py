@@ -7,7 +7,7 @@ import threading
 import subprocess
 import test_agent
 import check_public_channels as public
-from pya import quality,device_status,local_models,offline_engines,loopback_text,base,google
+from ultimate_channel_agent import quality,device_status,local_models,offline_engines,loopback_text,base,google
 
 
 class Device(TestCase):

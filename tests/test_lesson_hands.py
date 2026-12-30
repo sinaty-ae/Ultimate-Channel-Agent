@@ -2,7 +2,7 @@
 import unittest
 from itertools import permutations
 import test_production
-from pya import lesson_hands as h
+from ultimate_channel_agent import lesson_hands as h
 
 
 class Hands(unittest.TestCase):

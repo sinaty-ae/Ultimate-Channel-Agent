@@ -4,7 +4,7 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 import test_agent
-from pya import assistant_lab as lab, assistant_brief as brief, semantic, local_models
+from ultimate_channel_agent import assistant_lab as lab, assistant_brief as brief, semantic, local_models
 
 PROMPT="آمار شورت‌هام رو بررسی کن و سه موضوع، عنوان، سناریو، کپشن، هشتگ و ایده تامبنیل بده."
 

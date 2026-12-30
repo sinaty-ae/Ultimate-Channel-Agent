@@ -3,10 +3,10 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const program=String.raw`import sys
 sys.path.insert(0,"tests")
 import test_v2_assistant as fixtures
-from pya import app,base,google,server,connection,local_models,thumbnails
+from ultimate_channel_agent import app,base,google,server,connection,local_models,thumbnails
 lab=fixtures.Assistant()
 lab.setUp()
-from pya import revisions,metrics
+from ultimate_channel_agent import revisions,metrics
 from datetime import date,timedelta
 w=metrics.history(lab.p)[0]
 w["daily"]=[dict(day=str(date.fromisoformat(w["start"])+timedelta(days=i)),views=40*(i+1),subscribersGained=7-i,subscribersLost=1) for i in [0,1,3,4,5,6]]

@@ -4,7 +4,7 @@ const program=String.raw`
 import sys
 sys.path.insert(0,"tests")
 from test_discovery16 import Search16
-from pya import app,base,rivals,server,connection
+from ultimate_channel_agent import app,base,rivals,server,connection
 lab=Search16()
 lab.setUp()
 app.HOME=base.HOME

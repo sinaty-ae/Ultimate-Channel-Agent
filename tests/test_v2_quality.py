@@ -4,7 +4,7 @@ import tempfile
 import base64
 from pathlib import Path
 import test_agent
-from pya import quality,base,channel_lab
+from ultimate_channel_agent import quality,base,channel_lab
 
 
 class Quality(TestCase):

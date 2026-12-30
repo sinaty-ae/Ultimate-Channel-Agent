@@ -6,8 +6,8 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import app,base,studio
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import app,base,studio
 
 TABLE="""Content,Video title,Views,Subscribers gained,Subscribers lost,Subscribers,Watch time (hours),Thumbnail impressions,Thumbnail click-through rate (%)
 Total,,103,25,10,15,2.1,150,4.0

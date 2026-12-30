@@ -3,7 +3,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const program=String.raw`import sys,time
 sys.path.insert(0,"tests")
 import test_production as fixtures
-from pya import app,base,google,production,server,connection,thumbnails,rehearsal,rivals
+from ultimate_channel_agent import app,base,google,production,server,connection,thumbnails,rehearsal,rivals
 def deny(*args,**kw):raise AssertionError("offline")
 google.request=deny
 thumbnails.download=lambda v:None

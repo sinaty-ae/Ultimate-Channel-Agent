@@ -10,8 +10,8 @@ from unittest.mock import patch
 from urllib.request import build_opener, ProxyHandler, Request
 from urllib.error import HTTPError
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import app,base,metrics,media,editor,google,server
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import app,base,metrics,media,editor,google,server
 
 SRT="\n\n".join(f"{i+1}\n00:00:{i*6:02d},000 --> 00:00:{i*6+5:02d},000\n{t}" for i,t in enumerate(
  ["اگه نور کم باشه چی کار می‌کنی؟","رو به پنجره بایست.","بیا با هم آزمایش کنیم.","سایه را ببین.","کادر دوربین عوض شد.","همین کافیه."]))

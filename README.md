@@ -7,9 +7,9 @@
   <a href="README.fa.md" lang="fa" dir="rtl">فارسی</a>
 </p>
 
-**Ultimate Channel Agent** helps you decide what to film next. Explore a YouTube Studio report, write a script and turn it into a narrated video in [Content Studio](CONTENT-STUDIO.md). Try it locally with a topic or sample data. No account or API key is needed to start.
+**Ultimate Channel Agent** helps you decide what to film next. Explore a YouTube Studio report, write a script and turn it into a narrated video in [Content Studio](docs/CONTENT-STUDIO.md). Try it locally with a topic or sample data. No account or API key is needed to start.
 
-**2.7.0** · Windows · Python 3.11+ · [13 languages](LANGUAGES.md) · [Source-available license](LICENSE)
+**2.7.0** · Windows · Python 3.11+ · [13 languages](docs/LANGUAGES.md) · [Source-available license](LICENSE)
 
 ![A 15-second tour of the channel report, video rankings, storyboard and locally rendered northern lights video](docs/showcase/tour.gif)
 
@@ -23,11 +23,11 @@
 
 Want to try the app with sample data? [Start-Demo.cmd](Start-Demo.cmd) opens an optional offline session. Work from the demo is discarded when it ends.
 
-The default private data folder is `pya-private` beside the project. Copies sharing a parent directory can share this data. To isolate a copy, set `PYA_HOME` to a separate absolute directory outside the source before launch.
+New installations store private data in `ultimate-channel-agent-private` beside the project. Upgrades reuse the existing private folder. See [storage and upgrades](docs/LOCAL-GUIDE.md#upgrading). Copies sharing a parent directory can share this data. To isolate a copy, set `UCA_HOME` to a separate absolute directory outside the source before launch.
 
-**Personal use.** Individuals can use the app free of charge for their own channels, including monetized channels. Companies, agencies, client work, resale and hosted services require prior written permission. Read the [license](LICENSE) and [terms](TERMS.md) before use. Optional services and models have their own terms and may cost money.
+**Personal use.** Individuals can use the app free of charge for their own channels, including monetized channels. Companies, agencies, client work, resale and hosted services require prior written permission. Read the [license](LICENSE) and [terms](docs/TERMS.md) before use. Optional services and models have their own terms and may cost money.
 
-**Optional connections.** Live YouTube access requires your own Google Cloud project and desktop OAuth client. Upload requires a separate review and consent. No shared credentials or Google approval are included. Review [privacy and data deletion](PRIVACY.md), [dependencies](DEPENDENCIES.md) and [security](SECURITY.md) before connecting. For source checks and changes see [contributing](CONTRIBUTING.md).
+**Optional connections.** Live YouTube access requires your own Google Cloud project and desktop OAuth client. Upload requires a separate review and consent. No shared credentials or Google approval are included. Review [privacy and data deletion](docs/PRIVACY.md), [dependencies](docs/DEPENDENCIES.md) and [security](docs/SECURITY.md) before connecting. For source checks and changes see [contributing](docs/CONTRIBUTING.md).
 
 ## Feature gallery
 
@@ -49,7 +49,7 @@ Which upload drew the most views? The northern lights tutorial led Frame Atlas w
 
 ### Choose the next topic
 
-The six channels in Trend radar posted **18 videos about night photography**, up from six in the previous period. Save the topic, then use [AI Hub](AI-HUB.md) to compare ideas from different models.
+The six channels in Trend radar posted **18 videos about night photography**, up from six in the previous period. Save the topic, then use [AI Hub](docs/AI-HUB.md) to compare ideas from different models.
 
 <p align="center">
   <a href="docs/showcase/competitors.webp"><img width="404" src="docs/showcase/competitors.webp" alt="Trend radar compares night photography across two periods and six channels"></a> &ensp;
@@ -65,7 +65,7 @@ The six channels in Trend radar posted **18 videos about night photography**, up
 
 ### Make the follow-up
 
-How long should you expose a shot of the northern lights? Follow the two-second tip from the brief to the finished scene. Adjust narration and music in [AI Voice Studio](CONTENT-STUDIO.md) before rendering on your computer.
+How long should you expose a shot of the northern lights? Follow the two-second tip from the brief to the finished scene. Adjust narration and music in [AI Voice Studio](docs/CONTENT-STUDIO.md) before rendering on your computer.
 
 <p align="center">
   <a href="docs/showcase/studio.webp"><img width="404" src="docs/showcase/studio.webp" alt="Northern lights storyboard, scene preview and video thumbnail in Content Studio"></a> &ensp;
@@ -81,7 +81,7 @@ How long should you expose a shot of the northern lights? Follow the two-second 
 
 ### Set up your workspace
 
-Choose the [interface language](LANGUAGES.md) independently of your script. Keep profiles on your device and make an [encrypted Windows backup](LOCAL-GUIDE.md).
+Choose the [interface language](docs/LANGUAGES.md) independently of your script. Keep profiles on your device and make an [encrypted Windows backup](docs/LOCAL-GUIDE.md).
 
 <p align="center">
   <a href="docs/showcase/languages.webp"><img width="404" src="docs/showcase/languages.webp" alt="Language picker with 13 interface languages and examples of right-to-left and left-to-right layouts"></a> &ensp;
@@ -96,7 +96,7 @@ Choose the [interface language](LANGUAGES.md) independently of your script. Keep
 
 Use the globe in Guided start or the sidebar to select a language. The first launch follows your browser. The main workspace remembers your selection on this device. The interface and your content can use different languages.
 
-**AI Voice Studio** supports offline Persian, English and Swedish narration, scene casting, four styles and word highlighting. See [voice setup and credits](CONTENT-STUDIO.md).
+**AI Voice Studio** supports offline Persian, English and Swedish narration, scene casting, four styles and word highlighting. See [voice setup and credits](docs/CONTENT-STUDIO.md).
 
 ## AI Hub
 
@@ -104,7 +104,7 @@ Open **AI Hub** on the main dashboard or under **Writing method** in Guided star
 
 Choose **Connect** for GPT, Claude or Gemini and save that provider’s API key. Keep chat passwords and YouTube credentials out of this form. Saving is local. **Test saved connection** sends a short request after review and may incur charges. Use **Routing** to choose a default or a different model for Guided start, Scripts, Report Q&A and Comment replies. The original setup prioritizes local Qwen in the guide and manual selection in the assistant.
 
-**Compare** uses three public examples, one topic per run. Review the outgoing prompts and destinations before sending. Results last until the dialog closes. **Usage** reports returned token counts and estimates based on optional rates per million tokens. Unpriced responses are marked. Settings apply to every channel under this Windows account. See [AI Hub](AI-HUB.md) for providers and data flow.
+**Compare** uses three public examples, one topic per run. Review the outgoing prompts and destinations before sending. Results last until the dialog closes. **Usage** reports returned token counts and estimates based on optional rates per million tokens. Unpriced responses are marked. Settings apply to every channel under this Windows account. See [AI Hub](docs/AI-HUB.md) for providers and data flow.
 
 ## Guided start
 
@@ -120,23 +120,23 @@ Verify facts and claims before recording. Choose **Save on device** to keep the 
 
 ## Local assistant
 
-Open AI assistant → Memory to search topics and compare Shorts or long videos. Choose **Draft in channel style**, select a trusted local text model and submit your question. In Media check, review vocabulary suggestions, undo changes and add a checked transcript to private channel memory. See [local setup and evidence limits](LOCAL-GUIDE.md).
+Open AI assistant → Memory to search topics and compare Shorts or long videos. Choose **Draft in channel style**, select a trusted local text model and submit your question. In Media check, review vocabulary suggestions, undo changes and add a checked transcript to private channel memory. See [local setup and evidence limits](docs/LOCAL-GUIDE.md).
 
-For speech, open [Start-Local-Models.cmd](Start-Local-Models.cmd) and choose AI assistant → Media check. Select local media and click **Transcribe with Whisper**. Edit and export SRT or plain text. The model stays separate from the application. See [local setup](LOCAL-GUIDE.md) for the runtime and files.
+For speech, open [Start-Local-Models.cmd](Start-Local-Models.cmd) and choose AI assistant → Media check. Select local media and click **Transcribe with Whisper**. Edit and export SRT or plain text. The model stays separate from the application. See [local setup](docs/LOCAL-GUIDE.md) for the runtime and files.
 
 Select the exact upload in the current report to compare its opening with similar videos. **Use in Ask** attaches a sample for a report-based creative brief with an optional local writer. Check recognition, timing and speaker intent before reusing a passage.
 
-Open [Start.cmd](Start.cmd), then AI assistant or Alt + Shift + A. [Start-Demo.cmd](Start-Demo.cmd) opens a disposable, offline sample. Read the [setup, backup and development guide](LOCAL-GUIDE.md).
+Open [Start.cmd](Start.cmd), then AI assistant or Alt + Shift + A. [Start-Demo.cmd](Start-Demo.cmd) opens a disposable, offline sample. Read the [setup, backup and development guide](docs/LOCAL-GUIDE.md).
 
-[Start-Local-Models.cmd](Start-Local-Models.cmd) enables optional, already installed offline engines. Launch with `--demo` for temporary sample data. Use Alt + J to search sections on the current page. [Engine setup and limits](LOCAL-GUIDE.md).
+[Start-Local-Models.cmd](Start-Local-Models.cmd) enables optional, already installed offline engines. Launch with `--demo` for temporary sample data. Use Alt + J to search sections on the current page. [Engine setup and limits](docs/LOCAL-GUIDE.md).
 
 ### From a report to a script
 
-In AI assistant → Ask, choose the sample question, specify Shorts or long videos, and select a local text model. The report summary works without a model. Ask for one to five ideas, review the draft, and save a text copy with evidence. [Method and limits](LOCAL-GUIDE.md#assistant-brief)
+In AI assistant → Ask, choose the sample question, specify Shorts or long videos, and select a local text model. The report summary works without a model. Ask for one to five ideas, review the draft, and save a text copy with evidence. [Method and limits](docs/LOCAL-GUIDE.md#assistant-brief)
 
 ### Poker cover
 
-Open AI assistant → Covers → Poker cover. Select a street, click a card to choose a suit and rank, then edit the headline. Use the built-in background, choose local artwork or generate a background with the optional offline model. Switch between landscape and portrait before saving the PNG. [Card notation and export details](LOCAL-GUIDE.md#poker-cover)
+Open AI assistant → Covers → Poker cover. Select a street, click a card to choose a suit and rank, then edit the headline. Use the built-in background, choose local artwork or generate a background with the optional offline model. Switch between landscape and portrait before saving the PNG. [Card notation and export details](docs/LOCAL-GUIDE.md#poker-cover)
 
 ## Navigation
 
@@ -146,7 +146,7 @@ Collapse the desktop sidebar with the button by the logo. Hover or tab to a comp
 
 The mobile bar offers Home, Create, Insights, Assistant and More. Open More for the other sections. Rehearsal shows only the tools available for practice.
 
-Ultimate Channel Agent keeps the original internal skill name and folder for compatibility.
+The optional agent skill is `$ultimate-channel-agent`. See the [upgrade notes](docs/LOCAL-GUIDE.md#upgrading) if you use custom scripts.
 
 ## Choose where to start
 
@@ -158,7 +158,7 @@ Use **[Start.cmd](Start.cmd)** for everyday work. Your saved projects stay on th
 | [Start-Review.cmd](Start-Review.cmd) | Practice with saved observations on a separate board. Changes last only until the review server stops. |
 | [Start-Local-Models.cmd](Start-Local-Models.cmd) | Use compatible models already installed on this computer with session-specific paths. |
 
-If you used a shortcut to open a specific page, see [direct startup commands](LOCAL-GUIDE.md#direct-start).
+If you used a shortcut to open a specific page, see [direct startup commands](docs/LOCAL-GUIDE.md#direct-start).
 
 ## Production with a practice tab
 
@@ -181,7 +181,7 @@ Guided review offers Overview, Practice writing, Analyze results and Check total
 
 On the regular board, preview titles and changes before a complete restore. To reuse just a few fields, compare and copy text from the older revision. Working copies are separate from board backups.
 
-[Release history](CHANGELOG.md) · [Project workflow](.agents/skills/persian-youtube-agent/SKILL.md)
+[Release history](docs/CHANGELOG.md) · [Project workflow](.agents/skills/ultimate-channel-agent/SKILL.md)
 
 ## Appearance and thumbnails
 
@@ -234,7 +234,7 @@ If you cannot install the IANA time zone database on Windows, select UTC. A loca
 
 ## Local agent and scripts
 
-Open this project as the working folder in a compatible coding assistant. Use the project instructions in [.agents/skills/persian-youtube-agent/SKILL.md](.agents/skills/persian-youtube-agent/SKILL.md) if discovery is unavailable. The dashboard is deterministic and has no built-in language model. The agent instructions guide the host assistant through evidence-based narration, editing and review. For strict offline use run only the local dashboard or CLI, without sharing inputs with a hosted assistant.
+Open this project as the working folder in a compatible coding assistant. Use the project instructions in [.agents/skills/ultimate-channel-agent/SKILL.md](.agents/skills/ultimate-channel-agent/SKILL.md) if discovery is unavailable. The dashboard is deterministic and has no built-in language model. The agent instructions guide the host assistant through evidence-based narration, editing and review. For strict offline use run only the local dashboard or CLI, without sharing inputs with a hosted assistant.
 
 Run from the root of this project. The following examples use the synthetic profile.
 
@@ -311,9 +311,9 @@ See [channel reports](https://developers.google.com/youtube/analytics/channel_re
 
 ## Storage and QA
 
-The default data path is a **sibling** folder named pya-private. Override PYA_HOME before starting to use another private folder. Each profile has its own profile.json, ideas.json, windows, imports and reports as needed. Reports and analytics are ordinary local files. Local Windows credentials are DPAPI-protected. Protect and back up that directory separately. The project is distributed as a unit, including its hidden .agents folder. It contains no account configuration. Never include pya-private in a shared copy.
+New installations use a **sibling** folder named `ultimate-channel-agent-private`. Set `UCA_HOME` before starting to use another private folder. Each profile has its own profile.json, ideas.json, windows, imports and reports as needed. Reports and analytics are ordinary local files. Local Windows credentials are DPAPI-protected. Protect and back up that directory separately. The project is distributed as a unit, including its hidden .agents folder. It contains no account configuration. Never include your private data folder in a shared copy.
 
-Run `python -B -m unittest discover -s tests -v`. The optional UI test uses Node, Playwright and Chromium via `node tests/ui.cjs`. Set CHROME to use an existing browser binary. The test starts an isolated temporary server and profile. Run `node tests/ui-sync.cjs` on Windows for a fully simulated connection workflow. See [upstream attribution](THIRD_PARTY_NOTICES.md).
+Run `python -B -m unittest discover -s tests -v`. The optional UI test uses Node, Playwright and Chromium via `node tests/ui.cjs`. Set CHROME to use an existing browser binary. The test starts an isolated temporary server and profile. Run `node tests/ui-sync.cjs` on Windows for a fully simulated connection workflow. See [upstream attribution](docs/THIRD_PARTY_NOTICES.md).
 
 ## Competitor monitor
 

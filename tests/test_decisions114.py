@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 import test_discovery16 as fixture
-from pya import app,base,catalog,decisions as d,metrics,peer_review,performance,rivals
+from ultimate_channel_agent import app,base,catalog,decisions as d,metrics,peer_review,performance,rivals
 
 
 class Logic(unittest.TestCase):

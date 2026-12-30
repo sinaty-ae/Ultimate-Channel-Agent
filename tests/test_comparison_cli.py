@@ -5,7 +5,7 @@ import sys
 from unittest import TestCase
 from unittest.mock import patch
 import test_phase12 as fixtures
-from pya import cli,base
+from ultimate_channel_agent import cli,base
 
 
 class SavedReports(TestCase):

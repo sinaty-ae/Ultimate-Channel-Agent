@@ -8,8 +8,8 @@ import unittest
 from unittest.mock import patch
 from urllib.request import build_opener, ProxyHandler, Request
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import base, server, thumbnails
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import base, server, thumbnails
 
 CID = "UC" + "t"*22
 VID = "Aaaabbbc-01"
@@ -37,14 +37,14 @@ class AppearanceTests(unittest.TestCase):
         self.assertEqual(thumbnails.read(self.profile,VID)[0],IMAGE)
 
     def test_cache_worker(self):
-        with patch("pya.connection.status",return_value={"connected":True}), patch.object(thumbnails,"download",return_value=IMAGE) as fetch:
+        with patch("ultimate_channel_agent.connection.status",return_value={"connected":True}), patch.object(thumbnails,"download",return_value=IMAGE) as fetch:
             for _ in range(2):
                 thumbnails.enqueue(self.profile,[VID,VID])
                 worker=thumbnails._worker
                 if worker:worker.join(timeout=3)
             fetch.assert_called_once_with(VID)
         self.assertEqual(thumbnails.read(self.profile,VID)[0],IMAGE)
-        with patch("pya.connection.status",return_value={"connected":False}), patch.object(thumbnails,"download") as fetch:
+        with patch("ultimate_channel_agent.connection.status",return_value={"connected":False}), patch.object(thumbnails,"download") as fetch:
             thumbnails.enqueue(self.profile,[VID.lower()])
             worker=thumbnails._worker
             if worker:worker.join(timeout=3)

@@ -5,8 +5,8 @@ import base64
 import sys
 import os
 
-sys.path.insert(0,str(Path(__file__).resolve().parent/".agents/skills/persian-youtube-agent/scripts"))
-from pya import base,maintenance,monitor,vault
+sys.path.insert(0,str(Path(__file__).resolve().parent/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import base,maintenance,monitor,vault
 
 
 def main():

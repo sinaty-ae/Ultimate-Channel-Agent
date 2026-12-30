@@ -2,7 +2,7 @@
 from copy import deepcopy
 from unittest import TestCase
 import test_production as fixtures
-from pya import production
+from ultimate_channel_agent import production
 
 class Schedule(TestCase):
     def setUp(self):

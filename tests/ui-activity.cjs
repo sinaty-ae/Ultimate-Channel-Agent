@@ -3,8 +3,8 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const program=String.raw`import sys
 import tempfile
 from pathlib import Path
-sys.path.insert(0,".agents/skills/persian-youtube-agent/scripts")
-from pya import app,base,google,production,server,connection,thumbnails
+sys.path.insert(0,".agents/skills/ultimate-channel-agent/scripts")
+from ultimate_channel_agent import app,base,google,production,server,connection,thumbnails
 lab=tempfile.TemporaryDirectory()
 app.HOME=base.HOME=Path(lab.name)
 def deny(*a,**kw):raise AssertionError("offline")

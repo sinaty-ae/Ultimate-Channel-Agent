@@ -7,8 +7,8 @@ from statistics import median
 import sys
 import argparse
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import base,rivals,peer_intel,market,metrics,assistant_lab as lab,google,vault,local_models
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import base,rivals,peer_intel,market,metrics,assistant_lab as lab,google,vault,local_models
 
 
 def verify(cid,proof):

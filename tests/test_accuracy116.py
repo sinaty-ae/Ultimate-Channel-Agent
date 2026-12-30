@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import test_hub115 as fixtures
-from pya import base,comment_access,decisions,evidence,forecast,google,hub,intelligence,relevance,rivals
+from ultimate_channel_agent import base,comment_access,decisions,evidence,forecast,google,hub,intelligence,relevance,rivals
 
 class Checks(unittest.TestCase):
     def test_blind_format_separation(self):
@@ -45,17 +45,17 @@ class Checks(unittest.TestCase):
         self.assertNotIn("visual",row)
 
     def test_key_unconfigured_no_http(self):
-        with patch("pya.comment_access.load",return_value=None),patch.object(google,"build_opener") as client:
+        with patch("ultimate_channel_agent.comment_access.load",return_value=None),patch.object(google,"build_opener") as client:
             with self.assertRaises(google.GoogleError) as fail:
                 google.request(google.DATA+"commentThreads",dict(videoId="a"*11),"test")
             self.assertEqual(fail.exception.reason,"publicKeyRequired")
             client.assert_not_called()
 
     def test_public_key_storage_and_forget(self):
-        with tempfile.TemporaryDirectory() as tmp,patch.object(base,"HOME",Path(tmp).resolve()),patch.dict("os.environ",{"PYA_YOUTUBE_PUBLIC_KEY":""}):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(base,"HOME",Path(tmp).resolve()),patch.dict("os.environ",{"UCA_YOUTUBE_PUBLIC_KEY":""}):
             p=dict(slug="test",channel_id="abc")
             secret="unit_test_key_"+"a"*32
-            with patch("pya.vault.transform",side_effect=lambda x,*args:bytes(b^123 for b in x)):
+            with patch("ultimate_channel_agent.vault.transform",side_effect=lambda x,*args:bytes(b^123 for b in x)):
                 out=comment_access.configure(p,dict(channel_id="abc",value=secret))
                 self.assertEqual(out,{"access":"local"})
                 self.assertNotIn(secret,comment_access.path().read_text())

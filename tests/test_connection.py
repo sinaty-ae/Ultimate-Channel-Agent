@@ -9,8 +9,8 @@ from unittest.mock import patch
 import threading
 from urllib.parse import parse_qs,urlsplit,urlencode
 from urllib.request import build_opener,ProxyHandler
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import app,base,google,metrics,connection as auth,sync_service as service,vault
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import app,base,google,metrics,connection as auth,sync_service as service,vault
 
 CID="UC"+"a"*22
 VID="abcdefghijk"
@@ -163,7 +163,7 @@ class LocalIntegration(unittest.TestCase):
         self.assertIsNone(auth.status(self.p)["detail"])
     def test_refresh_command_report(self):
         import io
-        from pya import cli
+        from ultimate_channel_agent import cli
         args=["agent.py","refresh","-p","lab","--online","--report","--start",INTERVAL["start"],"--end",INTERVAL["end"]]
         with patch.object(sys,"argv",args),patch.object(sys,"stdout",new_callable=io.StringIO) as out,patch.object(google,"consent") as oauth:
             cli.main()
@@ -245,7 +245,7 @@ class Contract(unittest.TestCase):
             def __enter__(self):return self
             def __exit__(self,*args):pass
             def read(self):return b"{}"
-        with patch.object(google,"build_opener") as client, patch("pya.comment_access.load",return_value="fixture"):
+        with patch.object(google,"build_opener") as client, patch("ultimate_channel_agent.comment_access.load",return_value="fixture"):
             client.return_value.open.return_value=Reply()
             for url in (google.ANALYTICS,google.DATA+"videos",google.DATA+"channels",google.DATA+"commentThreads"):
                 public=url.endswith("commentThreads")

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 import test_connection as t
-from pya import app, base, google, local_models, vault
+from ultimate_channel_agent import app, base, google, local_models, vault
 
 
 class FirstDraft(unittest.TestCase):

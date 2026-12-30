@@ -3,7 +3,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const program=String.raw`import sys,time
 sys.path.insert(0,"tests")
 import test_production as fixtures
-from pya import app,base,google,production,server,connection,thumbnails,rehearsal,rivals
+from ultimate_channel_agent import app,base,google,production,server,connection,thumbnails,rehearsal,rivals
 def deny(*args,**kw):raise AssertionError("offline")
 google.request=deny
 thumbnails.download=lambda v:None
@@ -35,7 +35,7 @@ with server.build() as srv:
   const url=await new Promise((ok,fail)=>{svc.stdout.on("data",d=>ok(d.toString().trim()));svc.on("exit",()=>fail(Error("end")))});
   const origin=new URL(url).origin;
   browser=await chromium.launch({executablePath:process.env.CHROME||undefined,headless:true});
-  const context=await browser.newContext({hasTouch:true,viewport:{width:1440,height:940}});
+  const context=await browser.newContext({locale:"fa-IR",hasTouch:true,viewport:{width:1440,height:940}});
   context.setDefaultTimeout(20000);
   const errors=[],actions=[];
   context.on("page",tab=>tab.on("pageerror",err=>{errors.push(String(err));console.error(err)}));
@@ -45,7 +45,7 @@ with server.build() as srv:
    if(request.method()==="POST"){
     const input=request.postDataJSON(),target=new URL(request.url()).pathname;
     actions.push([target,input.action]);
-    if(input.action==="appearance")return route.fulfill({json:true});
+    if(["interface_language","appearance"].includes(input.action))return route.fulfill({json:true});
     if(input.data?.online||target==="/api"&&["production_update","production_scratch","review_guide","stop"].includes(input.action)){
       errors.push("unexpected "+input.action);return route.abort()
     }
@@ -73,7 +73,7 @@ with server.build() as srv:
   assert.equal(await loc(".brandNote").innerText(),"AI-Analytics for YouTube");
   const iconHref=await loc("link[rel=icon]").getAttribute("href");
   assert.match(iconHref,/^data:image\/svg\+xml/);
-  const mark=require("node:fs").readFileSync(".agents/skills/persian-youtube-agent/assets/ultimate.svg","utf8");
+  const mark=require("node:fs").readFileSync(".agents/skills/ultimate-channel-agent/assets/ultimate.svg","utf8");
   const normalize=svg=>new DOMParser().parseFromString(svg,"image/svg+xml").documentElement.outerHTML;
   assert.equal(await page.evaluate(normalize,mark),await page.evaluate(normalize,decodeURIComponent(iconHref.split(",")[1])));
   assert.equal(await loc("#ultimateMark image, #ultimateMark filter, #ultimateMark text").count(),0);
@@ -191,7 +191,8 @@ with server.build() as srv:
   await click("moreClose");
   await viewport(568,320);await click("navMore");await click("moreClose");
   await click("navMore");await page.mouse.click(14,12);await page.waitForSelector("#morePanel",{state:"hidden"});
-  await viewport(390,844);await click("lang");await page.waitForSelector('html[dir="ltr"] #navMore');
+  await viewport(390,844);await click("lang");await page.click('#languagePicker [data-locale="en"]');
+  await page.waitForSelector('html[lang="en"][dir="ltr"] #navMore');
   await click("theme");await page.waitForSelector('html[data-theme="light"]');
   await viewport(320,680);await click("navMore");await fit();await capture("en");
   await viewport(1440,980);assert(!await loc("#morePanel").isVisible());

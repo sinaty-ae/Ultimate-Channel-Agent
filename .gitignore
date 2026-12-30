@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .env*
 .local/
+ultimate-channel-agent-private/
 pya-private/
 .venv/
 *client_secret*
@@ -71,7 +72,7 @@ __pypackages__/
 *.bak
 *.json
 !examples/channel.json
-!.agents/skills/persian-youtube-agent/scripts/pya/assets/i18n/*.json
+!.agents/skills/ultimate-channel-agent/scripts/ultimate_channel_agent/assets/i18n/*.json
 channels/
 ai-hub/
 vision-runtime/

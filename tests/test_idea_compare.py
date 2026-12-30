@@ -1,6 +1,6 @@
 from unittest import TestCase
 import test_production
-from pya import idea_compare as compare
+from ultimate_channel_agent import idea_compare as compare
 
 
 def video(vid,views=5,cid="a",band="8-30",fmt="short",match="title",reason="ok"):

@@ -6,8 +6,8 @@ import tempfile
 import sys
 import unittest
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import app, base, connection, google, rivals, rival_analysis as analysis
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import app, base, connection, google, rivals, rival_analysis as analysis
 
 NOW=1798300800
 ME="UC"+"a"*22

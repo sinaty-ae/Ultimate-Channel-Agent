@@ -4,10 +4,10 @@ const program=String.raw`
 import sys
 sys.path.insert(0,"tests")
 from test_discovery16 import Search16
-from pya import app,base,rivals,server,connection,google
+from ultimate_channel_agent import app,base,rivals,server,connection,google
 lab=Search16()
 lab.setUp()
-from pya import benchmark
+from ultimate_channel_agent import benchmark
 app.HOME=base.HOME
 app.seed()
 connection.status=lambda p:dict(connected=True,interval=0,days=28,window="")

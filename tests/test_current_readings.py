@@ -3,7 +3,7 @@ from datetime import datetime,timezone
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import base,connection,growth_log
+from ultimate_channel_agent import base,connection,growth_log
 
 
 def stamp(t):

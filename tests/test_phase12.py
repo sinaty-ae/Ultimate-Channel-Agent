@@ -7,7 +7,7 @@ import datetime as dt
 import tempfile
 import unittest
 from test_connection import CID,VID,Fixture,INTERVAL
-from pya import app,base,catalog,connection,editor,google,media,metrics,peer_review,revisions,rivals,sync_service,workspace
+from ultimate_channel_agent import app,base,catalog,connection,editor,google,media,metrics,peer_review,revisions,rivals,sync_service,workspace
 
 class Release(unittest.TestCase):
     def setUp(self):

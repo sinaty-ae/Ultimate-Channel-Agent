@@ -2,14 +2,14 @@ const fs=require("node:fs"),{chromium}=require("playwright"),assert=require("nod
 const program=String.raw`import sys
 sys.path.insert(0,"tests")
 import test_v2_assistant as fixtures
-from pya import app,base,server,connection,local_models,thumbnails
+from ultimate_channel_agent import app,base,server,connection,local_models,thumbnails
 lab=fixtures.Assistant()
 lab.setUp()
 app.HOME=base.HOME
 thumbnails.download=lambda v:None
 thumbnails.avatar=lambda url:None
 connection.status=lambda p:dict(connected=False,interval=0,days=28,window="")
-from pya import revisions,metrics
+from ultimate_channel_agent import revisions,metrics
 from test_v2_brief import valid
 import json
 w=metrics.history(lab.p)[0]

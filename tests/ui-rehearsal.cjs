@@ -3,7 +3,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const program=String.raw`import sys
 sys.path.insert(0,"tests")
 import test_production as fixtures
-from pya import app,base,google,production,server,connection,thumbnails
+from ultimate_channel_agent import app,base,google,production,server,connection,thumbnails
 lab=fixtures.Work()
 lab.setUp()
 p=lab.p
@@ -15,18 +15,18 @@ def deny(*a,**kw):raise AssertionError("offline")
 google.request=deny
 thumbnails.download=lambda v:None
 thumbnails.avatar=lambda url:None
-from pya import rivals
+from ultimate_channel_agent import rivals
 from test_radar import fixture
 import time
 rivals.save(p,fixture(p,int(time.time())))
-from pya import sources
+from ultimate_channel_agent import sources
 for item in lab.w["items"]:item["duration_iso"]="PT1M"
 base.save(base.profile_dir("lab")/"windows"/"period.json",lab.w)
 docs=sources.book(p)
 docs["items"]["1"*11]=dict(cid=p["channel_id"],caption=dict(mode="srt",lines=[[0,"چطور تصمیم بگیری؟"],[3,"دست اول"]]))
 base.save(sources.path(p),docs)
 lab.update("new",fields=lab.fields)
-from pya import rehearsal
+from ultimate_channel_agent import rehearsal
 def guard(path,data):
  assert rehearsal.ACTIVE.get() is not None
  return save(path,data)

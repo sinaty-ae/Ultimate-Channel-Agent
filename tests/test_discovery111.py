@@ -3,7 +3,7 @@ from unittest.mock import patch
 import unittest
 from copy import deepcopy
 import test_horizons110 as prior
-from pya import discovery_health as dh, pathways, horizons, rivals, base, google, connection
+from ultimate_channel_agent import discovery_health as dh, pathways, horizons, rivals, base, google, connection
 
 
 read_public=rivals.get_reader

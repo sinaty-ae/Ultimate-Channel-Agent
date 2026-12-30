@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import production,scratchpad,base
+from ultimate_channel_agent import production,scratchpad,base
 
 
 class Scratch(TestCase):
@@ -104,7 +104,7 @@ class Scratch(TestCase):
             self.assertNotIn("preview",scratch)
             with self.assertRaises(ValueError):self.request()
         file.write_bytes(raw)
-        from pya import rehearsal
+        from ultimate_channel_agent import rehearsal
         token=rehearsal.ACTIVE.set({})
         try:
             with self.assertRaises(ValueError):scratchpad.recover(self.p)

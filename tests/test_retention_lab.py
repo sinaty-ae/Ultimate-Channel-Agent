@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import retention_lab as watch,base,sources
+from ultimate_channel_agent import retention_lab as watch,base,sources
 
 class Viewer(TestCase):
     def setUp(self):

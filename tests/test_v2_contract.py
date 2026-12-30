@@ -10,7 +10,7 @@ from urllib.parse import urlsplit,parse_qs
 import zipfile
 import test_v2_assistant as helper
 import local_release
-from pya import google,maintenance,base,metrics,assistant_lab as lab
+from ultimate_channel_agent import google,maintenance,base,metrics,assistant_lab as lab
 
 
 class Contracts(TestCase):
@@ -26,7 +26,7 @@ class Contracts(TestCase):
             requests.append(req)
             return io.BytesIO(b"{}")
         # Use the bound original method only for this direct, fully intercepted client test.
-        with patch.object(google,"build_opener") as client,patch("pya.comment_access.load",return_value="test-header-only"),\
+        with patch.object(google,"build_opener") as client,patch("ultimate_channel_agent.comment_access.load",return_value="test-header-only"),\
              patch.object(maintenance,"reserve") as reserve:
             client.return_value.open.side_effect=local
             for name in ("channels","videos","playlistItems","search","commentThreads","comments","reports"):
@@ -53,7 +53,7 @@ class Contracts(TestCase):
 
     def test_approved_artwork(self):
         files=dict(local_release.entries())
-        svg=files[".agents/skills/persian-youtube-agent/assets/ultimate.svg"]
+        svg=files[".agents/skills/ultimate-channel-agent/assets/ultimate.svg"]
         self.assertEqual(hashlib.sha256(svg).hexdigest(),"8188876ff67eb6887926e5f5e6351c4a0c0593293c286e91cf7832c23f3c3a30")
         for key in ["README.md","README.fa.md","Start.cmd"]:
             self.assertIn(b"Ultimate Channel Agent",files[key])

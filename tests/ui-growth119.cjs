@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0,"tests")
 from test_pulse118 import Lifecycle as DataCenter
 from test_growth119 import period
-from pya import app,base,rivals,server,connection,google
+from ultimate_channel_agent import app,base,rivals,server,connection,google
 lab=DataCenter()
 lab.setUp()
 w=period(lab.p)
@@ -14,7 +14,7 @@ base.save(base.profile_dir("lab")/"windows"/"0.json",w)
 app.HOME=base.HOME
 app.seed()
 connection.status=lambda p:dict(connected=True,interval=0,days=28,window="")
-from pya import thumbnails
+from ultimate_channel_agent import thumbnails
 google.request=lambda *args,**kw:lab.fail("Unexpected network access")
 
 thumbnails.download=lambda v:None

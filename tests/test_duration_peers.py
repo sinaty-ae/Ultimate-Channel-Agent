@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import duration_peers as peers,base,metrics
+from ultimate_channel_agent import duration_peers as peers,base,metrics
 
 
 class Duration(TestCase):

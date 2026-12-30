@@ -4,7 +4,7 @@ from unittest.mock import patch
 from pathlib import Path
 import tempfile
 from test_rivals import ME, DIRECT, OTHER, NOW, Network
-from pya import app, base, google, connection, rivals, radar
+from ultimate_channel_agent import app, base, google, connection, rivals, radar
 
 DAY = 86400
 

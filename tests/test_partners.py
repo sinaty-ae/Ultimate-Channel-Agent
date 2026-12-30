@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from datetime import datetime, timezone
 import test_rivals as fake
-from pya import app, base, partners, rivals, google
+from ultimate_channel_agent import app, base, partners, rivals, google
 
 
 class CollaborationTest(unittest.TestCase):

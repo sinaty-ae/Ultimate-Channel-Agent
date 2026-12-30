@@ -10,7 +10,7 @@ def main():
     sys.dont_write_bytecode=True
     if len(sys.argv)>1 and sys.argv[1]=="demo":
         with tempfile.TemporaryDirectory(prefix="uca-demo-") as home:
-            os.environ["PYA_HOME"]=home
+            os.environ["UCA_HOME"]=home
             os.environ["UCA_TEMPORARY_DEMO"]="1"
             sys.argv=[str(entry),"serve"]+sys.argv[2:]
             runpy.run_path(str(entry),run_name="__main__")

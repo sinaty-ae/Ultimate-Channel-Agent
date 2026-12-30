@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 from test_production import kit
-from pya import milestones,performance
+from ultimate_channel_agent import milestones,performance
 
 
 class Milestones(TestCase):

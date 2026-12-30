@@ -4,7 +4,7 @@ from datetime import datetime,timezone,timedelta
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import pilot,production
+from ultimate_channel_agent import pilot,production
 
 DAY=86400
 

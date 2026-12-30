@@ -11,8 +11,8 @@ from unittest.mock import patch
 from urllib.request import build_opener, ProxyHandler, Request
 from urllib.error import HTTPError
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import base, languages, server
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import base, languages, server
 
 
 class InterfaceLanguages(unittest.TestCase):

@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 import test_v2_assistant as fixture
-from pya import ai_hub as hub, ai_providers as api, app, base, local_models, rehearsal, vault
+from ultimate_channel_agent import ai_hub as hub, ai_providers as api, app, base, local_models, rehearsal, vault
 
 
 KEY = "offline-placeholder-key"
@@ -196,7 +196,7 @@ class Hub(unittest.TestCase):
         self.client.assert_not_called()
 
     def test_demo_without_channel_field_is_not_a_linked_channel(self):
-        from pya import channel_lab, metrics
+        from ultimate_channel_agent import channel_lab, metrics
         legacy = dict(start="2026-12-14", end="2026-12-20", source="demo")
         key = metrics.window_key(legacy)
         with patch.object(metrics, "history", return_value=[legacy]):

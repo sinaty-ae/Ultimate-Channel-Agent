@@ -5,7 +5,7 @@ import tempfile,sys,json
 from pathlib import Path
 sys.path.insert(0,"tests")
 from test_performance import Clock, CID, VID
-from pya import app,base,google,metrics,performance,server,rivals
+from ultimate_channel_agent import app,base,google,metrics,performance,server,rivals
 def deny(*a,**kw):raise AssertionError("offline")
 google.request=rivals.get_reader=deny
 performance.datetime=Clock

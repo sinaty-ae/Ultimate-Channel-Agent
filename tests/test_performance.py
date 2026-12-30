@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from test_connection import CID, VID
-from pya import app, base, google, metrics, performance as perf, revisions
+from ultimate_channel_agent import app, base, google, metrics, performance as perf, revisions
 
 
 class Clock(datetime):
@@ -166,7 +166,7 @@ class Performance(unittest.TestCase):
         self.assertEqual(set(self.run_app()["leaderboard"]),{"long","short"})
 
     def test_monitor_new_checkpoint_without_extra_requests(self):
-        from pya import rivals
+        from ultimate_channel_agent import rivals
         from test_rivals import Network, ME, DIRECT, NOW
         net=Network()
         state=dict(watched={DIRECT:dict(items=[],history=[])},own={},formats={},interval=0)

@@ -2,7 +2,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const setup=String.raw`import sys
 sys.path.insert(0,"tests")
 import test_production as fixtures
-from pya import app,base,google,production,server,connection,thumbnails
+from ultimate_channel_agent import app,base,google,production,server,connection,thumbnails
 lab=fixtures.Work()
 lab.setUp()
 p=lab.p
@@ -87,7 +87,7 @@ await page.click("#pdGuide summary");await pick("pd-format","پست");await clic
 await page.setViewportSize({width:320,height:780});await fit();await page.fill("#pd-topic","بررسی نور");assert.equal(await page.locator("#pdBriefUse").count(),0);
 assert(!actions.includes("production_update"));
 });
-await check("early editor",String.raw`from pya import rivals
+await check("early editor",String.raw`from ultimate_channel_agent import rivals
 from test_radar import fixture
 import time
 rivals.save(p,fixture(p,int(time.time())))

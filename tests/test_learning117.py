@@ -4,7 +4,7 @@ from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import test_hub115 as fixtures
-from pya import app,base,decisions,evidence,google,learning,sources
+from ultimate_channel_agent import app,base,decisions,evidence,google,learning,sources
 
 VID="a"*11
 SRT="1\n00:00:01,000 --> 00:00:03,000\nبلوف چیست؟\n\n2\n00:00:05,000 --> 00:00:07,000\nبلوف با دست ضعیف\n\n3\n00:00:09,000 --> 00:00:11,000\nاین بلوف خوب بود؟"
@@ -160,7 +160,7 @@ class Store(unittest.TestCase):
         self.call("hub_sync",**self.params)
         self.save("comments",text="چرا بلوف؟")
         before=sources.path(self.p).read_bytes()
-        with patch("pya.comment_access.status",return_value="missing"):
+        with patch("ultimate_channel_agent.comment_access.status",return_value="missing"):
             with self.assertRaises(ValueError):self.save("api")
         with patch.object(google,"request",side_effect=google.GoogleError(403,"comments","quotaExceeded")):
             with self.assertRaises(ValueError):self.save("api")

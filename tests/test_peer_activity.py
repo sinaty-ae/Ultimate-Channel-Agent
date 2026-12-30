@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from test_radar import ME, NOW, DAY, candidate, fixture
-from pya import app, base, google, rivals, peer_activity
+from ultimate_channel_agent import app, base, google, rivals, peer_activity
 
 
 class Activity(unittest.TestCase):
@@ -76,7 +76,7 @@ class Activity(unittest.TestCase):
 
     def test_profile_uploads_and_unavailable(self):
         self.s["uploads"][self.one["rows"][0]["id"]]="owned"
-        from pya import evidence
+        from ultimate_channel_agent import evidence
         with patch.object(evidence,"book",return_value=dict(items={self.two["rows"][0]["id"]:dict(unavailable=True)})):
             a=self.read()["periods"][0]
         self.assertEqual(a["current"],8)

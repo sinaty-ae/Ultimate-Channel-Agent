@@ -1,7 +1,7 @@
 // Run with Node and the local studio runtime. No network or channel required.
 const assert=require("node:assert/strict"),path=require("node:path");
 const cv=require(process.env.UCA_MOTION_RUNTIME?path.join(process.env.UCA_MOTION_RUNTIME,"node_modules","@napi-rs","canvas"):"@napi-rs/canvas");
-const motion=require("../.agents/skills/persian-youtube-agent/scripts/pya/assets/motion");
+const motion=require("../.agents/skills/ultimate-channel-agent/scripts/ultimate_channel_agent/assets/motion");
 const factory=(w,h)=>cv.createCanvas(w,h);
 const tile=factory(120,126),ctx=tile.getContext("2d");
 ctx.fillStyle="#aaa";ctx.fillRect(0,0,120,126);

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import test_connection as t
-from pya import content_studio as studio,studio_upload as upload,studio_media as media,rehearsal
+from ultimate_channel_agent import content_studio as studio,studio_upload as upload,studio_media as media,rehearsal
 
 
 class Consent(unittest.TestCase):

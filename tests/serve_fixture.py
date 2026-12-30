@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 import test_connection as t
-from pya import server
+from ultimate_channel_agent import server
 # Refuse to use the user's home even if this script is called manually.
 with tempfile.TemporaryDirectory() as tmp, patch.object(t.base,"HOME",Path(tmp).resolve()):
     t.app.seed()

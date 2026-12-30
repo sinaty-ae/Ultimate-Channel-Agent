@@ -6,7 +6,7 @@ import tempfile
 import os
 import json
 import test_agent
-from pya import (assistant_lab as assistant,semantic,offline_engines as eng,local_models,
+from ultimate_channel_agent import (assistant_lab as assistant,semantic,offline_engines as eng,local_models,
                  local_art,loopback_text as llm,audience_lab,base,google)
 
 

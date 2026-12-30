@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from datetime import date,timedelta
 import test_agent as fixture
-from pya import app,base,metrics,channel_lab as lab,assistant_lab as assistant,experiments,local_models,audience_lab
+from ultimate_channel_agent import app,base,metrics,channel_lab as lab,assistant_lab as assistant,experiments,local_models,audience_lab
 
 
 class Assistant(TestCase):
@@ -19,7 +19,7 @@ class Assistant(TestCase):
             r.update(id=str(i)*11,title=["نورپردازی با پنجره","درس دوم درباره دیافراگم"][i])
         self.window=metrics.archive(self.p,rows,*fixture.DATES)
         self.key=metrics.window_key(self.window)
-        self.enterContext(patch("pya.google.request",side_effect=AssertionError("network")))
+        self.enterContext(patch("ultimate_channel_agent.google.request",side_effect=AssertionError("network")))
     def run_lab(self,action,**kw):
         return app.run("lab","assist_"+action,{"channel_id":self.p["channel_id"],"window":self.key,**kw})
     def test_isolated_state(self):

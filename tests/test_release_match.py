@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import release_match,release_kit,production
+from ultimate_channel_agent import release_match,release_kit,production
 
 class Hints(TestCase):
     def setUp(self):

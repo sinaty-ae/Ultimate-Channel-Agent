@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import audience_plan as plan,base,decisions,production
+from ultimate_channel_agent import audience_plan as plan,base,decisions,production
 
 
 class AudiencePlan(TestCase):

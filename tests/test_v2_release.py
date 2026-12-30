@@ -5,7 +5,7 @@ import tempfile,unittest,os,zipfile,subprocess,sys
 from unittest.mock import patch
 import test_agent
 import local_release
-from pya import channel_lab,assistant_lab,base,google,market,craft,poker_topics,radar
+from ultimate_channel_agent import channel_lab,assistant_lab,base,google,market,craft,poker_topics,radar
 
 
 class Release(unittest.TestCase):
@@ -32,7 +32,7 @@ class Release(unittest.TestCase):
             n=local_release.package(folder/"bundle.zip")
             with zipfile.ZipFile(folder/"bundle.zip") as z:
                 self.assertEqual(n,len(z.namelist()))
-                self.assertFalse(any("pya-private" in s or "/windows/" in s or s.endswith(".uca") for s in z.namelist()))
+                self.assertFalse(any("ultimate-channel-agent-private" in s or "pya-private" in s or "/windows/" in s or s.endswith(".uca") for s in z.namelist()))
                 self.assertTrue(any(s.endswith("assistant.js") for s in z.namelist()))
                 self.assertTrue(any(s.endswith("/assets/poker_cover.js") for s in z.namelist()))
                 self.assertEqual([Path(s).name for s in z.namelist() if s.endswith(".cjs")],["vision-ocr.cjs"])

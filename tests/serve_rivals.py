@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 import test_rivals as t
-from pya import server
+from ultimate_channel_agent import server
 
 class Demo(t.Network):
     def request(self, url, q, token):

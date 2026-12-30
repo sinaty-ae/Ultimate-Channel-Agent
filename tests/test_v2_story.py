@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from copy import deepcopy
 import test_agent
 from test_v2_brief import valid,PROMPT
-from pya import (base,metrics,sources,google,assistant_lab as lab,speech_review as sr,
+from ultimate_channel_agent import (base,metrics,sources,google,assistant_lab as lab,speech_review as sr,
                  story_memory as mem,story_patterns as patterns,poker_terms as terms,local_models)
 
 TEXT="""1

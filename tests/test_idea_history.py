@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production
-from pya import idea_history as history,pilot
+from ultimate_channel_agent import idea_history as history,pilot
 
 
 class History(TestCase):

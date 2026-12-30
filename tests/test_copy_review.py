@@ -1,7 +1,7 @@
 """Protocol-independent editorial checks."""
 import unittest
 import test_production
-from pya import copy_review,caption_track
+from ultimate_channel_agent import copy_review,caption_track
 
 class Check(unittest.TestCase):
     def draft(self,**kw):

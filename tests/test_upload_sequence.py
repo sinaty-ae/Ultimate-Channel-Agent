@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 from test_production import kit
-from pya import performance,upload_sequence as seq
+from ultimate_channel_agent import performance,upload_sequence as seq
 
 
 def sample(i,n,kind="short",src="studio",state="exact"):

@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import sys
 import wave
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import quality,local_models,local_art,base
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import quality,local_models,local_art,base
 
 def benchmark():
     samples={

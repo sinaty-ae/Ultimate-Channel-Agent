@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_v2_assistant as helper
-from pya import craft,local_models,assistant_lab as assistant
+from ultimate_channel_agent import craft,local_models,assistant_lab as assistant
 
 class Creator(TestCase):
     def setUp(self):
@@ -39,7 +39,7 @@ class Creator(TestCase):
         self.assertFalse(assistant.update(self.p,dict(r,revision=1,remove=True),rec)["plans"])
 
     def test_offline_image_adapter(self):
-        from pya import local_art,base
+        from ultimate_channel_agent import local_art,base
         from io import BytesIO
         root=base.HOME/"models"/"cover"
         root.mkdir(parents=True)

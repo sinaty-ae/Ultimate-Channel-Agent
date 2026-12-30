@@ -2,10 +2,10 @@
 setlocal
 cd /d "%~dp0"
 set "PYTHONUTF8=1"
-set "PYTHONPATH=%CD%\.agents\skills\persian-youtube-agent\scripts"
-if not exist "%PYTHONPATH%\pya\vision-ocr.cjs" goto fail
+set "PYTHONPATH=%CD%\.agents\skills\ultimate-channel-agent\scripts"
+if not exist "%PYTHONPATH%\ultimate_channel_agent\vision-ocr.cjs" goto fail
 set "OCRDIR="
-for /f "usebackq delims=" %%D in ( `python -B -c "from pya.base import HOME; print(HOME / 'vision-runtime')"` ) do set "OCRDIR=%%D"
+for /f "usebackq delims=" %%D in ( `python -B -c "from ultimate_channel_agent.base import HOME; print(HOME / 'vision-runtime')"` ) do set "OCRDIR=%%D"
 if not defined OCRDIR goto fail
 where node >nul 2>nul || goto fail
 where npm.cmd >nul 2>nul || goto fail
@@ -16,7 +16,7 @@ if errorlevel 2 exit /b 0
 if not exist "%OCRDIR%" mkdir "%OCRDIR%" || goto fail
 call npm.cmd install --prefix "%OCRDIR%" --ignore-scripts --no-audit --no-fund tesseract.js@6.0.1 @tesseract.js-data/fas@1.0.0 @tesseract.js-data/eng@1.0.0
 if errorlevel 1 goto fail
-echo []|node "%PYTHONPATH%\pya\vision-ocr.cjs" "%OCRDIR%"
+echo []|node "%PYTHONPATH%\ultimate_channel_agent\vision-ocr.cjs" "%OCRDIR%"
 if errorlevel 1 goto fail
 echo Installed.
 pause

@@ -4,7 +4,7 @@ from unittest.mock import patch
 from datetime import datetime,timezone
 from copy import deepcopy
 import test_hub115 as fixtures
-from pya import app,base,decisions,evidence,forecast,google,monitor,performance,pulse,rivals
+from ultimate_channel_agent import app,base,decisions,evidence,forecast,google,monitor,performance,pulse,rivals
 DAY=86400
 VID="x"*11
 
@@ -139,7 +139,7 @@ class Lifecycle(unittest.TestCase):
         self.assertFalse(evidence.book(self.p)["tracking"].get("enabled"))
 
     def test_worker_stops_and_reserves_slots(self):
-        with patch("pya.connection.status",return_value=dict(connected=True)),patch("pya.monitor.subprocess.Popen") as proc:
+        with patch("ultimate_channel_agent.connection.status",return_value=dict(connected=True)),patch("ultimate_channel_agent.monitor.subprocess.Popen") as proc:
             reply=self.command("start",online=True,**self.config)
             self.assertEqual(reply["status"],"running")
             self.assertNotIn("session",reply["runtime"])
@@ -172,7 +172,7 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(view["runtime"]["asOf"],"2026-01-03")
 
     def test_disconnect_also_stops_worker(self):
-        from pya import connection
+        from ultimate_channel_agent import connection
         data=pulse.book(self.p)
         data["runtime"].update(session="worker",beat=self.clock)
         pulse.save(self.p,data)

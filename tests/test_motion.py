@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 import test_connection
-from pya import content_studio, motion
+from ultimate_channel_agent import content_studio, motion
 
 class Motion(unittest.TestCase):
     def setUp(self):

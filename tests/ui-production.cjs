@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0,"tests")
 from test_pulse118 import Lifecycle as DataCenter
 from test_growth119 import period
-from pya import app,base,rivals,server,connection,google
+from ultimate_channel_agent import app,base,rivals,server,connection,google
 lab=DataCenter()
 lab.setUp()
 w=period(lab.p)
@@ -14,22 +14,22 @@ end=datetime.fromtimestamp(lab.clock,timezone.utc).date()-timedelta(days=1)
 w.update(end=str(end),start=str(end-timedelta(days=27)))
 w.pop("channel_stats")
 base.save(base.profile_dir("lab")/"windows"/"0.json",w)
-from pya import growth_log, pulse
+from ultimate_channel_agent import growth_log, pulse
 import time
 now=int(time.time())
 title=w["items"][0]["id"]
-from pya import sources
+from ultimate_channel_agent import sources
 base.save(sources.path(lab.p),dict(channel=lab.cid,items={title:dict(cid=lab.cid,caption=dict(mode="youtube",lines=[[0,"First line?"],[2.3,"کیکر در پوکر"]]))},revision=1,history=[]))
 base.save(growth_log.path(lab.p),dict(channel=lab.cid,runs=[dict(at=now-t,manual=False,requests=dict(data=3,analytics=0),errors={},stages=["releases"],current=dict(views=5000+n,subscribers=100+n,videos=1,at=now-t),points={title:1500+n}) for t,n in ((7200,-3),(5400,-2),(3600,-1),(1800,0),(0,5))]))
 app.HOME=base.HOME
 app.seed()
 connection.status=lambda p:dict(connected=True,interval=0,days=28,window="")
-from pya import thumbnails
+from ultimate_channel_agent import thumbnails
 google.request=lambda *args,**kw:lab.fail("Unexpected network access")
 
 thumbnails.download=lambda v:None
 thumbnails.avatar=lambda url:None
-from pya import production
+from ultimate_channel_agent import production
 # Lab is a disposable fake channel under TemporaryDirectory.
 assert lab.p["slug"]=="lab"
 production.snapshot(lab.p,production.book(lab.p),now-60,"manual")

@@ -2,7 +2,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from collections import Counter
 import test_v2_assistant as helper
-from pya import market,base,rivals,peer_intel,assistant_lab as assistant
+from ultimate_channel_agent import market,base,rivals,peer_intel,assistant_lab as assistant
 
 
 class Market(TestCase):
@@ -56,7 +56,7 @@ class Market(TestCase):
         self.assertEqual(market.extensions(self.p)["optics"],"lens")
 
     def test_domain_override(self):
-        from pya import strategy,peer_review
+        from ultimate_channel_agent import strategy,peer_review
         lib=[dict(title="poker") for _ in range(5)]
         self.assertTrue(strategy.poker_domain(self.p,self.s,lib))
         def switch(prev,new):
@@ -70,7 +70,7 @@ class Market(TestCase):
         self.assertFalse(peer_review.context(self.p,self.s)["poker"])
 
     def test_demo_never_mixes(self):
-        from pya import app
+        from ultimate_channel_agent import app
         app.seed()
         p=base.get_profile("demo")
         r=market.report(p,None,assistant.memory(p),dict(topic="نور"),self.now)

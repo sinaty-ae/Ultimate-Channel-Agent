@@ -4,7 +4,7 @@ import base64
 import unittest
 from unittest.mock import patch
 import test_discovery16 as fixture
-from pya import base,decisions,evidence,google,hub,intelligence,performance,rivals,thumbnails,vision
+from ultimate_channel_agent import base,decisions,evidence,google,hub,intelligence,performance,rivals,thumbnails,vision
 
 
 def comment(text):
@@ -19,7 +19,7 @@ class DataCenter(unittest.TestCase):
     def setUp(self):
         fixture.Search16.setUp(self)
         self.start()
-        self.enterContext(patch("pya.comment_access.status",return_value="local"))
+        self.enterContext(patch("ultimate_channel_agent.comment_access.status",return_value="local"))
         self.calls.clear()
         self.cid=self.p["channel_id"]
         self.initial=self.call("hub",images=False)

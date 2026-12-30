@@ -15,15 +15,15 @@ def require(ok,stage):
 
 
 def check():
-    if "pya" in sys.modules:raise RuntimeError("Start this check in a fresh process.")
+    if "ultimate_channel_agent" in sys.modules:raise RuntimeError("Start this check in a fresh process.")
     result={"platform":platform.system(),"python":platform.python_version(),"checks":[]}
     def passed(stage):result["checks"].append(stage)
     root=Path(__file__).resolve().parents[1]
     require(sys.version_info>=(3,11),"Python 3.11 or newer")
-    sys.path.insert(0,str(root/".agents/skills/persian-youtube-agent/scripts"))
+    sys.path.insert(0,str(root/".agents/skills/ultimate-channel-agent/scripts"))
     sys.dont_write_bytecode=True
-    with tempfile.TemporaryDirectory(prefix="uca portable ") as temp,patch.dict(os.environ,{"PYA_HOME":temp}):
-        from pya import app,base,metrics,market,maintenance,server,google,vault,local_models,VERSION
+    with tempfile.TemporaryDirectory(prefix="uca portable ") as temp,patch.dict(os.environ,{"UCA_HOME":temp}):
+        from ultimate_channel_agent import app,base,metrics,market,maintenance,server,google,vault,local_models,VERSION
         result["version"]=VERSION
         require(base.HOME==Path(temp).resolve() and not base.profiles(),"isolated home")
         passed("isolated-home")

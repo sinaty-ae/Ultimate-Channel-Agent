@@ -2,7 +2,7 @@ from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import group_lab as gl,app,revisions,base
+from ultimate_channel_agent import group_lab as gl,app,revisions,base
 
 
 def sample(views=500,gained=1,first=240):

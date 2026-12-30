@@ -2,7 +2,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 from test_production import kit
-from pya import upload_pair,sources
+from ultimate_channel_agent import upload_pair,sources
 
 
 class Pair(TestCase):

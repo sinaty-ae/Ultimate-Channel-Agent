@@ -4,8 +4,8 @@ import sys
 import json
 from pathlib import Path
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/persian-youtube-agent/scripts"))
-from pya import app,base,metrics,market,google,assistant_lab as lab,vault,local_models,maintenance
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/".agents/skills/ultimate-channel-agent/scripts"))
+from ultimate_channel_agent import app,base,metrics,market,google,assistant_lab as lab,vault,local_models,maintenance
 
 def smoke(slug,term,embedding=False):
     forbidden=AssertionError("unexpected external action or write")

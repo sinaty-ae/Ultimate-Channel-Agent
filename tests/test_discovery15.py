@@ -4,7 +4,7 @@ from unittest.mock import patch
 from pathlib import Path
 import tempfile
 from test_radar import ME,DIRECT,OTHER,DAY,NOW,fixture,candidate,Network
-from pya import app,base,rivals,google,radar,peer_review as review
+from ultimate_channel_agent import app,base,rivals,google,radar,peer_review as review
 
 
 class Discovery15(unittest.TestCase):

@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 import test_discovery16 as v16
-from pya import horizons as hz, rivals, benchmark, pathways, discovery, base
+from ultimate_channel_agent import horizons as hz, rivals, benchmark, pathways, discovery, base
 
 
 class Horizons(unittest.TestCase):

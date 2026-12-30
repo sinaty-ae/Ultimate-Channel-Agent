@@ -3,7 +3,7 @@ from time import perf_counter
 from unittest import TestCase
 import json
 import test_agent
-from pya import channel_lab,assistant_lab as lab,craft
+from ultimate_channel_agent import channel_lab,assistant_lab as lab,craft
 
 
 def sample(size):

@@ -5,7 +5,7 @@ import wave
 from pathlib import Path
 from unittest.mock import patch
 import test_connection
-from pya import content_studio, studio_voice, studio_media, voice_worker, director
+from ultimate_channel_agent import content_studio, studio_voice, studio_media, voice_worker, director
 
 
 def project(**kw):

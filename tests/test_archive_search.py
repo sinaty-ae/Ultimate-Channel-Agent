@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import archive_search as shelf, sources, release_kit, base
+from ultimate_channel_agent import archive_search as shelf, sources, release_kit, base
 
 
 class LibraryTest(TestCase):
@@ -113,7 +113,7 @@ class LibraryTest(TestCase):
         self.assertEqual(result["fields"]["title"],"Question here?")
 
     def test_generic_channel_avoids_poker_examples(self):
-        from pya import decisions
+        from ultimate_channel_agent import decisions
         item=dict(name="موقعیت دوربین",key="position",title="زاویه دید")
         self.assertNotIn("فلاپ",str(decisions.package(item,True,poker=False)))
         self.assertIn("فلاپ",str(decisions.package(item,True,poker=True)))

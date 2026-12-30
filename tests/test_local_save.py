@@ -56,7 +56,7 @@ class Save(TestCase):
         self.assertEqual(dest.read_bytes(),sample)
 
     def test_rehearsal_never_creates_new_export(self):
-        from pya import rehearsal
+        from ultimate_channel_agent import rehearsal
         token=rehearsal.ACTIVE.set({})
         try:
             with self.assertRaises(ValueError):base.create_bytes(self.file.with_suffix(".zip"),b"zip")

@@ -1,7 +1,7 @@
 // Standalone loopback-only browser regression suite. Two server processes share one scratch profile.
 const {chromium}=require("playwright"),assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
-const scratch=fs.mkdtempSync(path.join(os.tmpdir(),"pya-ui-"));
+const scratch=fs.mkdtempSync(path.join(os.tmpdir(),"uca-ui-"));
 const prepare=String.raw`
 p=base.set_profile("lab",dict(name="Channel lab",channel_id=CID,zone="UTC"),True)
 with patch.object(connection,"session",return_value=("only-an-example",dict(id=CID,statistics=dict(subscriberCount="26",viewCount="820",videoCount="3")))),patch.object(google,"request",Fixture()),patch.object(sync_service.thumbnails,"enqueue"):
@@ -16,11 +16,11 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,"tests")
 from test_connection import CID,VID,Fixture
-from pya import app,base,google,connection,server,revisions,sync_service,metrics,rivals
+from ultimate_channel_agent import app,base,google,connection,server,revisions,sync_service,metrics,rivals
 def deny(*a,**kw):raise AssertionError("offline")
 rivals.get_reader=google.request=deny
 base.HOME=app.HOME=Path(sys.argv[1]).resolve()
-assert base.HOME.name.startswith("pya-ui-")
+assert base.HOME.name.startswith("uca-ui-")
 if not (base.HOME/"channels").exists():
     app.seed()
 ${prepare.trim().split('\n').map(l=>'    '+l).join('\n')}
@@ -136,5 +136,5 @@ async function shutdown(){
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(async()=>{
  if(browser)await browser.close();
  await shutdown();
- if(path.dirname(scratch)===path.resolve(os.tmpdir())&&path.basename(scratch).startsWith("pya-ui-"))fs.rmSync(scratch,{recursive:true,force:true})
+ if(path.dirname(scratch)===path.resolve(os.tmpdir())&&path.basename(scratch).startsWith("uca-ui-"))fs.rmSync(scratch,{recursive:true,force:true})
 })

@@ -1,7 +1,7 @@
 """Comparisons must be based on continuous, uncorrected matched readings."""
 from unittest import TestCase
 import test_production
-from pya import ledger,monitor_trend
+from ultimate_channel_agent import ledger,monitor_trend
 
 
 class Trend(TestCase):

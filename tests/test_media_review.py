@@ -1,7 +1,7 @@
 """Timing review is read only and accepts no media upload."""
 from unittest import TestCase
 import test_production as fixtures
-from pya import production
+from ultimate_channel_agent import production
 
 DATA="1\n00:00:00,000 --> 00:00:02,456\nFirst cue.\n\n2\n00:00:03,000 --> 00:00:05,123\nSecond cue.\n"
 

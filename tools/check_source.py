@@ -26,7 +26,7 @@ def expected():
         require(name and path.as_posix() == name and not path.is_absolute()
                 and ".." not in path.parts and not set("\\:\0").intersection(name),
                 "Invalid manifest path")
-    require({"LICENSE","PRIVACY.md","TERMS.md","SECURITY.md","THIRD_PARTY_NOTICES.md",
+    require({"LICENSE","docs/PRIVACY.md","docs/TERMS.md","docs/SECURITY.md","docs/THIRD_PARTY_NOTICES.md",
              "README.fa.md","README.md","Install-Local-OCR.cmd"} <= set(desktop),
             "Missing distribution documents or installer")
     require({"source-files.txt","release-files.txt",".gitignore","tools/check_source.py"} <= set(extra),

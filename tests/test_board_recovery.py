@@ -4,7 +4,7 @@ from unittest.mock import patch
 from copy import deepcopy
 from pathlib import Path
 import test_production as fixtures
-from pya import production,board_recovery,base,revisions
+from ultimate_channel_agent import production,board_recovery,base,revisions
 
 
 class Restore(TestCase):

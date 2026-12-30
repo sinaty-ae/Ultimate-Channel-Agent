@@ -4,7 +4,7 @@ from unittest.mock import patch
 from pathlib import Path
 import tempfile
 from test_radar import ME,NOW,DAY,fixture,candidate
-from pya import app,base,rivals,google,intent,radar,discovery
+from ultimate_channel_agent import app,base,rivals,google,intent,radar,discovery
 import test_discovery16 as previous
 
 

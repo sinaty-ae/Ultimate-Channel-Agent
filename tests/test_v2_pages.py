@@ -3,7 +3,7 @@ import io
 from unittest import TestCase
 from unittest.mock import patch
 import test_agent
-from pya import paging, google, sync_service
+from ultimate_channel_agent import paging, google, sync_service
 
 
 class Acquisition(TestCase):
@@ -53,7 +53,7 @@ class Acquisition(TestCase):
         self.assertEqual(report["calls"],3)
 
     def test_public_read_transport(self):
-        with patch("pya.comment_access.load",return_value="fixture"),patch.object(google,"build_opener") as client:
+        with patch("ultimate_channel_agent.comment_access.load",return_value="fixture"),patch.object(google,"build_opener") as client:
             client.return_value.open.return_value.__enter__.return_value=io.BytesIO(b'{}')
             google.request(google.DATA+"comments",dict(parentId="p",pageToken="x",fields="author"),"token")
             req=client.return_value.open.call_args.args[0]

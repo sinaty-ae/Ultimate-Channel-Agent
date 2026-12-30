@@ -4,14 +4,14 @@ const program=String.raw`
 import sys
 sys.path.insert(0,"tests")
 from test_discovery16 import Search16
-from pya import app,base,rivals,server,connection,google
+from ultimate_channel_agent import app,base,rivals,server,connection,google
 lab=Search16()
 lab.setUp()
 
 app.HOME=base.HOME
 app.seed()
 connection.status=lambda p:dict(connected=True,interval=0,days=28,window="")
-from pya import thumbnails
+from ultimate_channel_agent import thumbnails
 b=lab.call("radar_plan",fa="آموزش پوکر",budget=1)
 step=next(x for x in b["steps"] if x["mode"]=="relevance")
 h=lab.call("radar_scout",fa="آموزش پوکر",budget=1,step=[step["id"]],plan_id=b["planId"],online=True)

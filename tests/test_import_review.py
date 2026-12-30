@@ -1,7 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 import test_production as fixtures
-from pya import metrics,base
+from ultimate_channel_agent import metrics,base
 
 
 class Review(TestCase):

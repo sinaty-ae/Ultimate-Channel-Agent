@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from datetime import datetime,timezone
 import test_discovery16 as v16
-from pya import app,rivals,base,google,pathways as pw,peer_review,discovery
+from ultimate_channel_agent import app,rivals,base,google,pathways as pw,peer_review,discovery
 
 
 class Routes(unittest.TestCase):

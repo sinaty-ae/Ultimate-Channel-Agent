@@ -2,7 +2,7 @@
 import unittest
 from math import comb
 import test_production
-from pya import base,copy_review,lesson_briefs,lesson_hands,production
+from ultimate_channel_agent import base,copy_review,lesson_briefs,lesson_hands,production
 
 
 class Narration(unittest.TestCase):

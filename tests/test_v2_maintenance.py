@@ -2,7 +2,7 @@ from unittest import TestCase,skipUnless
 from unittest.mock import patch
 import os,io,zipfile,base64
 import test_v2_assistant as helper
-from pya import maintenance as ops,base,vault,metrics,assistant_lab as assistant
+from ultimate_channel_agent import maintenance as ops,base,vault,metrics,assistant_lab as assistant
 
 
 class Operations(TestCase):
@@ -63,7 +63,7 @@ class Operations(TestCase):
         self.assertIn("partial",rpt["alerts"])
 
     def test_resume_requires_online(self):
-        from pya import sync_service as service,connection
+        from ultimate_channel_agent import sync_service as service,connection
         with patch.object(connection,"status",return_value=dict(connected=True)),patch.object(service,"_refresh",side_effect=OSError("interrupted")):
             with self.assertRaises(OSError):service.refresh(self.p,days=7,compare=True)
         ticket=ops.status(self.p,self.window)["pending"]

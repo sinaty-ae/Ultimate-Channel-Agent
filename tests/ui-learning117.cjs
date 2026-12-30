@@ -4,14 +4,14 @@ const program=String.raw`
 import sys
 sys.path.insert(0,"tests")
 from test_hub115 import DataCenter
-from pya import app,base,rivals,server,connection,google
+from ultimate_channel_agent import app,base,rivals,server,connection,google
 lab=DataCenter()
 lab.setUp()
 
 app.HOME=base.HOME
 app.seed()
 connection.status=lambda p:dict(connected=True,interval=0,days=28,window="")
-from pya import thumbnails
+from ultimate_channel_agent import thumbnails
 google.request=lambda *args,**kw:lab.fail("Unexpected network access")
 
 thumbnails.download=lambda v:None

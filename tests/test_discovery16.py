@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from test_radar import ME,DIRECT,NOW,DAY,candidate,fixture
-from pya import app,base,rivals,google,intent,discovery
+from ultimate_channel_agent import app,base,rivals,google,intent,discovery
 
 
 class Search16(unittest.TestCase):
@@ -129,7 +129,7 @@ class Search16(unittest.TestCase):
         rivals.save(self.p,s)
         self.call("radar_feedback",peer=self.ids[0],choice="ignored")
         s=rivals.state(self.p)
-        from pya import peer_review
+        from ultimate_channel_agent import peer_review
         ratings=peer_review.assessments(self.p,s,NOW)
         item=peer_review.shortlist(s,ratings)[0]
         self.assertEqual(item["review"]["priority"],0)

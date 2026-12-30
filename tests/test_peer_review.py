@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import test_rivals as old
-from pya import app,base,rivals,peer_review as review,rival_analysis as analysis,google
+from ultimate_channel_agent import app,base,rivals,peer_review as review,rival_analysis as analysis,google
 
 
 def channel(i):

@@ -4,7 +4,7 @@ from unittest import TestCase
 from datetime import datetime,timezone,timedelta
 from unittest.mock import patch
 import test_production as fixtures
-from pya import agenda,base,production
+from ultimate_channel_agent import agenda,base,production
 
 
 class CalendarSelection(TestCase):

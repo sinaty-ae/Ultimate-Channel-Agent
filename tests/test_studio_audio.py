@@ -8,7 +8,7 @@ import struct
 import unittest
 from unittest.mock import patch
 import test_connection
-from pya import base, content_studio as studio, studio_audio as audio
+from ultimate_channel_agent import base, content_studio as studio, studio_audio as audio
 
 
 class StudioAudio(unittest.TestCase):

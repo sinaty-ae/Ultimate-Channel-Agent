@@ -10,7 +10,7 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parent
 PROJECT="Ultimate-Channel-Agent"
-SRC=ROOT/".agents/skills/persian-youtube-agent/scripts/pya"
+SRC=ROOT/".agents/skills/ultimate-channel-agent/scripts/ultimate_channel_agent"
 VERSION=re.search(r'^VERSION = "([\d.]+)"', (SRC/"__init__.py").read_text(encoding="utf-8"),re.M)[1]
 MANIFEST="release-files.txt"
 OCR_HELPER=SRC/"vision-ocr.cjs"

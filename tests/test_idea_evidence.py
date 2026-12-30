@@ -3,7 +3,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from copy import deepcopy
 import test_production as fixtures
-from pya import idea_evidence as signals,production
+from ultimate_channel_agent import idea_evidence as signals,production
 
 
 class Evidence(TestCase):

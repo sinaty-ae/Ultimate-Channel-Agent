@@ -3,7 +3,7 @@ from unittest.mock import patch
 import unittest
 from copy import deepcopy
 import test_horizons110 as prior
-from pya import peer_intel as pi, peer_lab, rivals, pathways, scout_policy as policy, base, thumbnails
+from ultimate_channel_agent import peer_intel as pi, peer_lab, rivals, pathways, scout_policy as policy, base, thumbnails
 
 DAY=86400
 
@@ -213,7 +213,7 @@ class Intelligence(unittest.TestCase):
         self.assertEqual(r["events"][0]["type"],"search")
 
     def test_profiles_launcher_has_no_scheduler(self):
-        from pya import server
+        from ultimate_channel_agent import server
         with patch.object(server,"build") as build,patch.object(server.webbrowser,"open") as start,patch.object(
                 server.threading.Thread,"start") as worker:
             srv=build.return_value.__enter__.return_value
