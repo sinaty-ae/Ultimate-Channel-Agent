@@ -1,0 +1,100 @@
+#contentStudio{--cs:var(--green);--wash:color-mix(in srgb,var(--text) 4%,transparent);width:min(1070px,96vw);height:min(880px,94dvh);max-width:96vw;max-height:94dvh;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:23px;background:var(--bg);color:var(--text);box-shadow:0 28px 100px #0007;font-size:14px}
+#contentStudio[open]{display:flex;flex-direction:column}
+#contentStudio .csVoice{background:linear-gradient(125deg,#a68bfa16,transparent 70%),var(--bg);border:1px solid #aa96ed42;border-radius:16px;box-shadow:none;padding:15px;display:grid;gap:12px}
+#contentStudio .csVoice .csWrap:first-child{justify-content:space-between}
+#contentStudio .csVoice h3,#contentStudio .csVoiceRate bdi{color:var(--cs)}
+#contentStudio .csVoice h3{display:flex;align-items:center;gap:7px}
+#contentStudio .csVoiceRate{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+#contentStudio .csVoiceRate label:first-child{flex:1;min-width:110px}
+#contentStudio .csVoiceRate input[type=range]{accent-color:var(--cs);padding:0;height:18px;border:0;cursor:pointer}
+#contentStudio .csVoice audio{flex:1;min-width:170px;height:36px;width:100%;color-scheme:dark}
+#contentStudio .csVoice [hidden]{display:none}
+#contentStudio .csVoice select{min-width:0;max-width:100%;text-overflow:ellipsis}
+#contentStudio .csVoice button{color:var(--cs);border:1px solid color-mix(in srgb,var(--cs) 28%,transparent);background:color-mix(in srgb,var(--cs) 7%,transparent)}
+#contentStudio::backdrop{background:#050613aa;backdrop-filter:blur(6px)}
+#contentStudio :is(header,footer,.csWrap,.csActions,h2,.csSteps,.csSteps button,header>div:last-child){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#contentStudio :is(header,footer){justify-content:space-between;padding:15px 24px;flex:none;background:var(--panel);margin:0;border:0}
+#contentStudio header{background:linear-gradient(110deg,#8970ef22,transparent),var(--panel)}
+#contentStudio :is(h2,h3,p){margin:0}
+#contentStudio h2{font-size:19px}
+#contentStudio h2 svg{color:var(--cs)}
+#contentStudio h3{font-size:16px}
+#contentStudio :is(small,label){color:var(--dim);line-height:1.75;font-size:13px}
+#contentStudio :is(label,section,aside){display:flex;flex-direction:column;min-width:0;gap:13px}
+#contentStudio label{gap:4px}
+#contentStudio :is(input,textarea,select){font:inherit;font-size:14px;display:block;width:100%;height:auto;min-width:0;min-height:42px;padding:8px 11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text)}
+#contentStudio :is(button,.csFile){font:inherit;font-size:13px;cursor:pointer;color:var(--text);background:var(--wash);border:1px solid var(--line);border-radius:11px;padding:8px 14px;min-height:38px;line-height:1.65;box-shadow:none}
+#contentStudio .csFile{display:inline-flex;position:relative;align-self:start;overflow:hidden}
+#contentStudio .csFile input{opacity:0;position:absolute;inset:0;cursor:pointer}
+#contentStudio :is(button,.csFile):hover{background:color-mix(in srgb,var(--cs) 9%,transparent);border-color:var(--cs)}
+#contentStudio .csFile:focus-within,#contentStudio :focus-visible{outline:2px solid var(--cs);outline-offset:1px}
+#contentStudio button.csMain{background:#bdaeff;color:#191333;font-weight:800;border-color:transparent;padding-inline:22px}
+#contentStudio button.csMain:hover{background:#d3c8ff}
+#contentStudio .csSteps{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 24px;border-bottom:1px solid var(--line)}
+#contentStudio .csSteps button{background:transparent;color:var(--dim);justify-content:center;border-color:transparent;gap:7px;padding:7px}
+#contentStudio .csSteps b{border-radius:50%;background:var(--wash);display:inline-grid;place-items:center;min-width:24px;height:24px}
+#contentStudio .csSteps button[aria-current],#contentStudio button.csOn{background:color-mix(in srgb,var(--cs) 10%,transparent);color:var(--cs);font-weight:bold}
+#contentStudio button:disabled{opacity:.5;cursor:default}
+#contentStudio main{overflow:auto;flex:1;padding:20px 24px;width:100%;margin:0;max-width:none;display:block;overscroll-behavior:contain}
+#contentStudio .csSplit,#contentStudio .csRow{display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}
+#contentStudio section{border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:17px;margin:0;overflow-wrap:anywhere}
+#contentStudio .csIdeas{background:linear-gradient(150deg,#55d9bc0e,transparent),var(--panel)}
+#contentStudio .csIdeas>button{display:grid;text-align:start;gap:6px;padding:14px}
+#contentStudio .csIdeas>button small{color:var(--cs)}
+#contentStudio .csFilm{margin-bottom:14px}
+#contentStudio :is(video,img){object-fit:contain;display:block;width:100%;max-height:49vh;border-radius:11px}
+#contentStudio video{background:#08090d;min-height:210px}
+#contentStudio .csPreview{align-items:center;position:sticky;top:0}
+#contentStudio aside .csPreview{position:static}
+#contentStudio .saPanel{background:linear-gradient(120deg,#ad94ff10,transparent 54%),var(--panel)}
+#contentStudio .saPanel h3{color:var(--cs)}
+#contentStudio .csDirector{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:15px 16px;border:1px solid #b39cff55;border-radius:15px;background:linear-gradient(125deg,#a488f31a,#59dab409)}
+#contentStudio .csDirector .csWrap{justify-content:space-between}
+#contentStudio .csDirector span{color:var(--cs);font-size:12px}
+#contentStudio .csDirector summary{font-size:13px;font-weight:600;cursor:pointer}
+#contentStudio .csDirector .csRow{align-items:end;margin-top:8px}
+#contentStudio .csDirector .csFile{align-self:end}
+#contentStudio .csDirNote{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--cs)}
+#contentStudio .saPanel button[data-remix]{display:block;width:100%}
+#contentStudio .saScene{border-top:1px solid var(--line);padding-top:10px}
+#contentStudio .saScene summary{color:var(--cs);cursor:pointer;padding:4px 0}
+#contentStudio .saScene .csRow{gap:9px}
+#contentStudio .saToggle{display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer;color:var(--text)}
+#contentStudio .saToggle input{min-height:17px;width:17px;height:17px;accent-color:var(--cs);cursor:pointer}
+#contentStudio .saLevel input{min-height:16px;padding:0;cursor:pointer;accent-color:var(--cs)}
+#contentStudio .saLevel span{display:flex;justify-content:space-between}
+#contentStudio .saLevel output{color:var(--cs);font-variant-numeric:tabular-nums}
+#contentStudio .saListen{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#contentStudio .saListen audio{width:100%;height:40px}
+#contentStudio .moPreview canvas{max-width:100%;max-height:42dvh;object-fit:contain;display:block;border-radius:12px;background:#071923}
+#contentStudio .moPreview input{accent-color:var(--cs);min-height:18px;padding:0;cursor:pointer}
+#contentStudio .csSplit:has(.moStack[open]) canvas{cursor:grab;touch-action:none}
+#contentStudio .csSplit:has(.moStack[open]) canvas:active{cursor:grabbing}
+#contentStudio .moPreview output{font-size:12px;font-variant-numeric:tabular-nums}
+#contentStudio .moEdit{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#contentStudio .moMode{border-block-start:1px solid var(--line);padding-block-start:14px}
+#contentStudio .moMode button{flex:1}
+#contentStudio .moEdit .csRow{gap:9px}
+#contentStudio .moStack{padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--wash);min-width:0}
+#contentStudio .moStack summary{cursor:pointer;color:var(--cs);font-weight:bold;padding:4px}
+#contentStudio .moStack .csWrap{margin:9px 0;align-items:end;gap:6px}
+#contentStudio .moStack .csFile{align-self:end}
+#contentStudio .moStack .csWrap label:first-child{flex:1;min-width:104px}
+#contentStudio .moStack button{padding:6px 10px}
+@media(max-width:740px){#contentStudio .moPreview{grid-row:1;position:static}#contentStudio .moPreview canvas{max-height:32dvh}}
+#contentStudio footer{border-top:1px solid var(--line)}
+#contentStudio [role=status]{flex:1;min-width:100px;font-size:13px;color:var(--cs);overflow-wrap:anywhere}
+#contentStudio [role=status].csError{color:var(--danger)}
+#contentStudio[aria-busy] button{pointer-events:none;opacity:.63}
+@media(max-width:740px){
+ #contentStudio{width:100%;height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0}
+ #contentStudio .csSplit{grid-template-columns:1fr}
+ #contentStudio :is(header,footer,.csSteps,main){padding:10px 12px;gap:5px}
+ #contentStudio header small,#contentStudio .csSteps b,#contentStudio [role=status]:empty{display:none}
+ #contentStudio .csSteps button{font-size:12px;padding:4px;line-height:1.4}
+ #contentStudio section{padding:12px}
+ #contentStudio h2{font-size:15px}
+ #contentStudio .csPreview{position:static}
+ #contentStudio :is(button,.csFile){padding:7px 10px}
+ #contentStudio .csRow{gap:8px}
+}

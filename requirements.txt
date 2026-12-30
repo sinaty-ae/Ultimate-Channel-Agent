@@ -1,0 +1,2 @@
+# Python 3.11+. On Windows use an IANA database for zoneinfo.
+tzdata>=2025.2; platform_system == "Windows"

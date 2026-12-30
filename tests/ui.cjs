@@ -1,0 +1,76 @@
+// Pass TEST_URL to an isolated local test instance. This creates a disposable channel.
+const {chromium}=require("playwright"),assert=require("node:assert/strict")
+;(async()=>{
+ let url=process.env.TEST_URL, service=null
+ if(!url){
+    const home=require("node:fs").mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"pya-ui-"))
+    service=require("node:child_process").spawn("python",["-B","agent.py","serve","--no-browser"],{env:{...process.env,PYA_HOME:home},windowsHide:true,stdio:["ignore","pipe","inherit"]})
+    url=await new Promise((resolve,reject)=>{
+       service.stdout.on("data",b=>{const m=b.toString().match(/http:\/\/127\.0\.0\.1:\d+/);if(m)resolve(m[0])})
+       service.on("exit",()=>reject(Error("Local test server stopped")))
+    })
+ }
+ assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(url))
+ const browser=await chromium.launch({executablePath:process.env.CHROME||undefined,headless:true})
+ try{
+ const page=await browser.newPage({viewport:{width:1380,height:950}})
+ page.setDefaultTimeout(5000)
+ let errors=[]
+ page.on("pageerror",e=>errors.push(String(e)))
+ page.on("console",m=>{if(m.type()==="error")console.log(m.text())})
+ await page.route("**/*",route=>route.request().url().startsWith(url+"/")?route.continue():route.abort())
+ const click=id=>page.locator("#"+id).click()
+ const wait=async q=>{await page.waitForSelector(q);assert.equal(await page.textContent("#notice"),"")}
+ const file=async (id,name,body)=>page.setInputFiles("#"+id,{name,mimeType:"text/plain",buffer:Buffer.from(body)})
+ await page.goto(url)
+ await wait(".stats")
+ if(await page.locator("#firstDraft[open]").count())await page.click('#firstDraft [data-do="exit"]')
+ if(process.env.SHOTS)await page.screenshot({path:"../work/overview.png"})
+ await click("filtershort");await wait(".active#filtershort");await click("export");await wait("#result pre")
+ await click("nav1");await page.fill("#topic","دوربین");
+ await click("theme")
+ await wait('html[data-theme=light] #topic')
+ assert.equal(await page.inputValue("#topic"),"دوربین")
+ await page.fill("#title","انتخاب دوربین");await page.fill("#thumb","دوربین");await click("draft");await wait("#result table")
+ await page.reload()
+ await wait('html[data-theme=light] #nav2')
+ await click("nav2")
+ const sr=Array.from({length:6},(_,i)=>i+1+"\n00:00:"+String(i*6).padStart(2,"0")+",000 --> 00:00:"+String(i*6+5).padStart(2,"0")+",000\nیک نمونه برای بررسی؟\n").join("\n")
+ await file("srt","lesson.srt",sr)
+ await click("cuts");await wait("#result details")
+ await file("csv","r.csv","seconds,retention\n0,100\n15,85\n30,70\n35,61")
+ await click("curve");await wait("#result svg")
+ await click("nav3");await file("peers","p.csv","channel,title,views\nX,A,10\nX,B,10\nX,C,12\nX,D,70")
+ await click("find");await wait("#result td")
+ await page.fill("#comments","چرا؟\n<script>hello</script>");await click("sort");await wait("#result tbody tr:nth-child(2)")
+ await click("nav4");await click("build");await wait("#result tr")
+ await click("lang");await wait("html[lang=en] #ideas")
+ await click("nav5");await click("new");await page.fill("#slug","test"+Date.now());await page.fill("#name","Trial");await page.fill("#zone","UTC");await click("save");await wait("#metrics")
+ await file("metrics","rows.csv","title,views,hours,format\nTest,4000,14.4,long")
+ await click("import");await wait("#importReview[open]");await click("impApply");await wait(".stats");assert((await page.textContent(".stats")).includes("14.4"))
+ await page.setViewportSize({width:390,height:840})
+ await click("pick-channel")
+ const search=page.locator(".choiceSearch input")
+ await search.fill("demo")
+ await search.press("Enter")
+ assert.equal(await page.inputValue("#channel"),"demo")
+ await wait("#filtershort")
+ if(process.env.SHOTS)await page.screenshot({path:"../work/mobile.png"})
+ for(const id of [0,1,2,3,4,5]){
+  if(id!==0)await click("navMore")
+  await click("nav"+id)
+  assert.equal(await page.getAttribute("html","data-theme"),"light")
+  assert.equal(await page.locator("select:visible").count(),0)
+  await click("pick-channel")
+  await search.fill("trial")
+  assert.equal(await page.locator("#choiceList [role=option]").count(),1)
+  await page.locator(".choiceVeil").click({position:{x:12,y:12}})
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"scrolling on page "+id)
+ }
+ await click("theme")
+ await wait("html[data-theme=dark]")
+ assert.deepEqual(errors,[])
+ console.log("OK · desktop, mobile, 6 pages, locale, channel, snapshot, export, content, subtitles, retention, competitors, comments, plan")
+ if(process.env.STOP_TEST){page.on("dialog",d=>d.accept());await click("stop")}
+ } finally {await browser.close();if(service)service.kill()}
+})().catch(err=>{console.error(err);process.exitCode=1})

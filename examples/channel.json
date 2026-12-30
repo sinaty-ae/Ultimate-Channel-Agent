@@ -1,0 +1,17 @@
+{
+  "name": "Lens Lab",
+  "lang": "en",
+  "zone": "UTC",
+  "voice": "Practical and friendly. Ask a question, then demonstrate.",
+  "audience": "New photographers",
+  "brand": "Natural light",
+  "avoid": "Unverified product claims",
+  "wpm": 140,
+  "topics": [
+    "Window light",
+    "Backlighting at sunset",
+    "Motion blur",
+    "Portraits without a flash",
+    "Depth of field"
+  ]
+}

@@ -1,0 +1,127 @@
+.axBoard{display:grid;gap:15px;--ax-good:color-mix(in srgb,var(--green) 15%,var(--panel));--ax-warm:color-mix(in srgb,var(--accent) 10%,var(--panel));--ax-alt:color-mix(in srgb,var(--violet) 13%,var(--panel))}
+.axHeadline,.axMetric,.axActions,.axLegend,.axKeyLine,.axAccess summary,.axPriorLine{display:flex;align-items:center;gap:12px}
+.axHeadline{justify-content:space-between;flex-wrap:wrap;align-items:end}
+.axHeadline h2{font-size:21px}
+.axHeadline .pickField{width:205px}
+.axHeadline p,.axMatrix p,.axLedger p,.axBoard small,.axAccess,.axErrors{color:var(--dim);font-size:13px}
+.axHeadline p{margin:4px 0}
+.axMeters,.axGrid,.axEvidence,.axHeading,.axRow{display:grid;gap:14px}
+.axMeters{grid-template-columns:1.15fr 1fr 1fr}
+.axMetric{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:17px 20px;gap:16px}
+.axMetric>svg{color:var(--violet);background:var(--ax-alt);border-radius:14px;width:47px;height:47px;padding:12px}
+.axMetric:last-child>svg{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--panel))}
+.axMetric strong{font-size:19px;font-weight:780;display:block}
+.axMetric strong small{font-weight:500;margin-inline-start:6px}
+.axLead{background:radial-gradient(circle at 85% 50%,var(--ax-good),transparent 82%),var(--panel);border-color:color-mix(in srgb,var(--green) 20%,var(--line))}
+.axLead strong{font-size:16px}
+.axDial{display:grid;place-items:center;flex:none;width:65px;aspect-ratio:1;border-radius:100%;background:conic-gradient(var(--green) var(--pct),var(--line) 0)}
+.axDial b{display:grid;place-items:center;border-radius:50%;width:55px;aspect-ratio:1;background:var(--panel);font-weight:850;font-size:16px}
+.axGrid{grid-template-columns:minmax(0,1.95fr) minmax(295px,1fr)}
+.axGrid .icCard{padding:clamp(15px,1.4vw,25px)}
+.axScroll{overflow:auto;scrollbar-width:thin;padding:0 2px}
+.axTable{min-width:calc(145px + var(--cols)*78px)}
+.axRow,.axHeading{grid-template-columns:minmax(140px,1.65fr) repeat(var(--cols),minmax(0,1fr));gap:7px;align-items:center;width:100%;padding:5px 7px;border:1px solid transparent}
+.axRow{background:transparent;color:var(--text);margin-bottom:3px;letter-spacing:0;font-size:13px;text-align:start;border-radius:11px;transition:background .15s}
+.axHeading span{color:var(--dim);font-size:11.5px;text-align:center;line-height:1.45;overflow-wrap:anywhere}
+.axHeading span:first-child{text-align:start;padding-inline-start:5px}
+.axRow>span{display:flex;align-items:center;gap:9px;font-weight:700;line-height:1.5}
+.axRow>span>b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;color:var(--dim);background:var(--faint);font-weight:700}
+.axRow:hover{background:var(--faint);color:var(--text)}
+.axRow[aria-pressed=true]{border-color:color-mix(in srgb,var(--green) 40%,transparent);background:color-mix(in srgb,var(--green) 5%,var(--panel));color:var(--green)}
+.axRow[aria-pressed=true] span b{background:var(--green);color:var(--bg)}
+.axCell{display:grid;place-items:center;font-size:15px;line-height:38px;border-radius:8px;font-weight:720}
+.axCell.same{color:var(--green);background:var(--ax-good)}
+.axCell.inside{color:var(--violet);background:var(--ax-alt)}
+.axCell.out{color:var(--accent);background:var(--ax-warm)}
+.axLegend{flex-wrap:wrap;font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:12px;gap:6px 19px}
+.axLegend span:before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);margin-inline-end:6px;border-radius:3px}
+.axLegend span:nth-child(2):before{background:var(--violet)}
+.axLegend span:nth-child(3):before{background:var(--accent)}
+.axDetail{display:flex;flex-direction:column;background:radial-gradient(ellipse at 10% 0%,var(--ax-alt),transparent 54%),var(--panel)}
+.axDetail h3{margin:14px 0 2px;font-size:23px}
+.axDetail p,.axTitle{font-size:14px;line-height:1.9;margin:3px 0 6px}
+.axTitle{color:var(--dim)}
+.axDetail .axPrior{font-size:12px;line-height:1.7;overflow-wrap:anywhere;margin-bottom:8px}
+.axEvidence{grid-template-columns:1fr 1fr 1.4fr;border-block:1px solid var(--line);padding:12px 0;text-align:center;gap:6px;margin:9px 0}
+.axEvidence>div{display:grid;color:var(--dim);font-size:11.5px}
+.axEvidence>div+div{border-inline-start:1px solid var(--line)}
+.axEvidence b{font-size:17px;color:var(--text)}
+.axStays{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);padding:4px 0}
+.axStays svg{color:var(--violet)}
+.axStays b{color:var(--text);margin-inline-start:.5em}
+.axExpectation{padding:10px 0}
+.axExpectation strong{display:block;color:var(--green);font-size:15px}
+.axActions{gap:7px;flex-wrap:wrap}
+.axActions .act{flex:auto;justify-content:center;white-space:nowrap;gap:7px;font-size:13px;padding:10px}
+.axLedger .axRules,.axAccess{border-top:1px solid var(--line);margin-top:11px;padding-top:7px}
+.axLedger>.icTag{margin:6px 0}
+.axAccess summary b{font-weight:640;color:var(--accent);font-size:12px;margin-inline-start:auto}
+.axAccess summary svg{color:var(--green)}
+.axKeyLine{flex-wrap:wrap;align-items:end}
+.axKeyLine>div{flex:1;min-width:170px}
+.axErrors div{padding:9px 0;border-top:1px solid var(--line)}
+.axErrors small{display:block;overflow-wrap:anywhere}
+.axErrors summary{color:var(--accent)!important}
+.axPriorLine{flex-wrap:wrap;gap:5px 9px;margin-block:7px 12px}
+.axPriorLine a{font-size:12px}
+#axSetup{height:44px;color:var(--blue);justify-content:center;font-size:13px;padding:6px}
+@media(min-width:1050px) and (max-width:1320px){
+ #icNav:has([data-ic=accuracy]) button{gap:5px;font-size:12px;padding-inline:6px}
+ .axMetric{padding:13px;gap:11px}
+}
+@media(max-width:1190px){
+ .axGrid{grid-template-columns:minmax(0,1.75fr) minmax(245px,1fr)}
+ .axTable{min-width:calc(135px + var(--cols)*68px)}
+ .axMetric strong{font-size:16px}
+ .axMetric small{font-size:12px}
+ .axMetric{padding:12px;gap:10px}
+ .axLead strong{font-size:14px}
+ .axDial{width:54px}.axDial b{width:44px;font-size:14px}
+ #icNav:has([data-ic=accuracy]) button svg{display:none}
+}
+@media(max-width:1030px){
+ .axGrid{grid-template-columns:1fr}
+ .axMeters{gap:8px}
+ .axMetric>svg{display:none}
+ .axEvidence>div{font-size:13px}
+ .axExpectation{padding:6px 0}
+ .axDetail{scroll-margin-block:25px 105px}
+}
+@media(max-width:740px){
+ .axHeadline{align-items:center;gap:8px}
+ .axHeadline h2{font-size:18px}
+ .axHeadline .pickField{width:152px}
+ .axHeadline p{display:none}
+ .axMetric{border-radius:13px}
+ .axHeadline .pickField>label{display:none}
+ .axBoard{gap:11px}
+ .axMeters{grid-template-columns:1fr 1fr}
+ .axLead{grid-column:1/-1}
+ .axLead strong{font-size:16px}
+ .axDial{width:50px}.axDial b{width:42px}
+ .axMatrix .icRow h2{font-size:15px}
+ .axTable{min-width:calc(106px + var(--cols)*46px)}
+ .axMatrix.icCard{padding:12px 8px}
+ .axMatrix h2,.axMatrix p{margin-inline:6px}
+ .axMatrix p{font-size:11.5px}
+ .axRow,.axHeading{grid-template-columns:102px repeat(var(--cols),minmax(0,1fr));padding:4px;gap:4px}
+ .axRow>span>b{width:17px;height:21px;font-size:11px}
+ .axRow>span{gap:4px;font-size:11px}
+ .axHeading span{font-size:9.5px}
+ .axCell{font-size:13px;line-height:34px}
+ .axLegend{font-size:10px;justify-content:center;gap:7px}
+ .axLegend span:before{margin-inline-end:4px}
+ .axKeyLine .act,#axSetup{white-space:normal;font-size:11px}
+ .axAccess summary{gap:6px}
+ .axLedger .act{font-size:12px}
+ #icNav:has([data-ic=accuracy]){display:grid;grid-template-columns:repeat(4,1fr)}
+ #icNav:has([data-ic=accuracy]) button{font-size:11px;white-space:normal;line-height:1.5;min-height:40px;padding:3px 1px}
+}
+@media(max-width:385px){
+ .axMetric strong{font-size:13px}
+ .axMetric small{font-size:11px}
+ .axHeadline .pickField{width:125px}
+ .axHeadline h2{font-size:14px}
+ .axHeading,.axRow{grid-template-columns:82px repeat(var(--cols),minmax(0,1fr))}
+ .axTable{min-width:calc(88px + var(--cols)*40px)}
+}

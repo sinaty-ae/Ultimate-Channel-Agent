@@ -1,0 +1,141 @@
+/* Data health and lesson evidence */
+#icNav:has([data-ic=health]){display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#icNav:has([data-ic=health]) button{gap:6px;min-width:0;padding:9px 2px;white-space:normal;font-size:12px;line-height:1.55}
+.lh{display:grid;gap:17px}
+.lh *{min-width:0}
+.lh button{overflow-wrap:anywhere;white-space:normal}
+.lh .i{flex:none}
+.lh header,.lhHeader,.lhHeader>div+div,.lhMeter span,.lhMeter div,.lhPoint div,.lhSuggest summary,.lhTasks,.lhTarget,.lhText,.lhConsent{display:flex;align-items:center;gap:9px}
+.lh header,.lhHeader,.lhMeter div{justify-content:space-between}
+.lhHeader>div+div,.lhPoint div,.lhTasks,.lh header,.lhHeader{flex-wrap:wrap}
+.lhHeader h2{font-size:21px}
+.lhHeader p,.lhTopics p,.lhInfo,.lhHelp p,.lhPoint p,.lh #lhProof p,.lhNext p{color:var(--dim);font-size:13px;line-height:1.9;margin-top:3px}
+.lhMeters,.lhLayout,.lhStack,.lhInputs{display:grid;gap:14px}
+.lhMeters{grid-template-columns:repeat(4,1fr)}
+.lhMeter{--lc:var(--green);display:grid;gap:11px;text-align:start;padding:17px 18px;background:linear-gradient(130deg,color-mix(in srgb,var(--lc) 6%,transparent),transparent 80%),var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.lhC1{--lc:var(--violet)}.lhC2{--lc:var(--blue)}.lhC3{--lc:var(--accent)}
+.lhMeter:hover{border-color:var(--lc);background-color:var(--panel)}
+.lhMeter span{font-size:13px;line-height:1.45;font-weight:600;color:var(--dim)}
+.lhMeter .i{background:color-mix(in srgb,var(--lc) 12%,transparent);color:var(--lc);padding:6px;border-radius:9px;width:30px;height:30px}
+.lhMeter strong{font-size:23px;font-weight:790;color:var(--text);line-height:1.4}
+.lhMeter small{font-weight:500;line-height:1.5;font-size:12px}
+.lhMeter i{background:var(--faint);height:5px;border-radius:4px}
+.lhMeter i b{background:var(--lc);display:block;height:100%;border-radius:4px}
+.lhLayout{grid-template-columns:1.87fr 1fr;align-items:start}
+.lhStack{gap:14px}
+.lh .icCard{padding:21px}
+.lh h2 .i{color:var(--green)}
+.lhTabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--bg);border-radius:11px;padding:4px}
+.lhTabs button{background:transparent;color:var(--dim);border:1px solid transparent;padding:6px 13px;font-size:13px;border-radius:8px}
+.lhTabs button[aria-pressed=true]{color:var(--green);background:var(--tint);border-color:color-mix(in srgb,var(--green) 26%,transparent)}
+.lhVideos{display:grid;gap:8px;margin:12px 0 16px;max-height:min(480px,54vh);overflow-y:auto;scrollbar-width:thin}
+.lhVideos:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.lhVideos .videoThumb.portrait{width:39px;height:61px}
+.lhPoint .lhAt{margin-inline-start:auto;direction:ltr;display:inline-flex;align-items:center;gap:5px;font-weight:650;color:var(--blue)}
+.lhPoint.lhMatched{padding:10px 12px;border:1px solid color-mix(in srgb,var(--green) 32%,transparent);border-radius:11px;background:var(--tint)}
+.lhPoint.lhMatched p{color:var(--text)}
+.lh .lhTopics[hidden]{display:none}
+.lhMeter span{line-height:1.55}
+.lhVideos button,.lhTarget{display:flex;gap:13px;align-items:center;padding:11px;text-align:start;border:1px solid var(--line);border-radius:13px;background:var(--faint);width:100%;font-size:13px;line-height:1.7;color:var(--text)}
+.lhVideos button[aria-pressed=true],.lhVideos button:hover{border-color:var(--green);background:var(--tint)}
+.lhVideos button span:nth-child(2){flex:1}
+.lhVideos .videoThumb,.lhTarget .videoThumb{width:93px;height:53px;flex:none;border-radius:9px}
+.lhVideos small{display:block;color:var(--dim);font-weight:480;font-size:12px;margin-bottom:3px}
+.lhVideos button>.i{color:var(--dim)}
+.lhTopics h3{margin-top:5px;font-size:15px}
+.lhBand{display:grid;grid-template-columns:129px 1fr;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);--lc:var(--green)}
+.lhBand1{--lc:var(--accent)}.lhBand2{--lc:var(--dim)}
+.lhBand strong{font-size:12px;color:var(--lc)}
+.lhBand>div{display:flex;flex-wrap:wrap;gap:6px}
+.lhBand button,.lhBand span{font-weight:550;padding:4px 9px;border-radius:7px;line-height:1.6;font-size:12px;display:inline-flex;align-items:center;gap:4px;color:var(--lc);border:1px solid color-mix(in srgb,var(--lc) 13%,transparent);background:color-mix(in srgb,var(--lc) 8%,transparent)}
+.lhBand button:hover{border-color:var(--lc)}
+.lhTopics p{margin:12px 0 0;font-size:12px}
+.lhVoice article{border-bottom:1px solid var(--line);padding:16px 0}
+.lhVoice article p{margin:5px 0 10px;font-size:14px;line-height:1.95}
+.lhVoice article h3{font-size:14px;color:var(--text)}
+.lhText,.lhText:hover{padding:0;gap:6px;background:none;border:none;color:var(--green);font-size:13px;box-shadow:none}
+.lhText:hover{text-decoration:underline}
+#lhNeeds{margin-top:15px;color:var(--blue)}
+.lhNext.icCard{background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--violet) 14%,transparent),transparent 74%),var(--panel)}
+.lhNext h2 .i{color:var(--violet)}
+.lhTarget{margin:10px 0;background:transparent;padding:0;border:none}
+.lhTarget .videoThumb{width:72px;height:46px}
+.lhTarget .portrait{width:40px;height:60px}
+.lhNext .act{justify-content:center;width:100%;margin-top:6px}
+.lhAdvice header{margin-bottom:10px}
+.lhAdvice .pickField{width:180px}
+.lhSuggest{border-top:1px solid var(--line);padding:7px 0}
+.lhSuggest summary,.lhHelp summary{cursor:pointer;list-style:none;padding:6px 0;color:var(--text);font-weight:650;font-size:14px}
+.lhSuggest summary small{margin-inline-start:auto;white-space:nowrap;font-size:12px}
+.lhSuggest[open] summary .i{transform:rotate(180deg)}
+.lhTasks{margin:9px 0}
+.lhTasks button{padding:8px 13px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+#lhProof,#lhEdit,#lhResult{scroll-margin-block:22px 110px}
+#lhProof,.lhReview,.lhLock{padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin:10px 0 14px;background:var(--faint)}
+#lhProof header{flex-wrap:nowrap}
+#lhProof header bdi{font-size:14px;font-weight:700}
+.lhPoint{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px}
+.lhPoint bdi{margin-inline-start:auto;color:var(--blue)}
+.lhPoint small{font-size:12px}
+#lhClose,#lhCloseProof{width:33px;height:33px;flex:none;justify-content:center;padding:0}
+#lhClose span,#lhCloseProof span{display:none}
+.lhInputs{grid-template-columns:minmax(180px,1fr) 2fr;margin:12px 0}
+.lhInputs label,.lhConsent{font-size:13px}
+.lh #lhText{margin-top:10px}
+#lhFile[hidden],#lhProof[hidden],#lhEdit[hidden]{display:none}
+#lhName{overflow-wrap:anywhere}
+#lhResult{color:var(--accent);font-size:13px}
+#lhResult .lhReview{color:var(--text);background:var(--tint)}
+.lhReview .act{margin-top:10px}
+.lh [inert]{opacity:.72}
+.lh .icCard [dir=auto]{text-align:start}
+@media(max-width:1300px){
+ #icNav:has([data-ic=health]) button svg{display:none}
+ .lh header h2{font-size:16px}
+ .lhMeter{padding:14px}
+}
+@media(max-width:1080px){
+ .lhLayout{grid-template-columns:1.58fr 1fr}
+ .lhMeters,.lhStack,.lhLayout{gap:10px}
+ .lh .icCard{padding:15px}
+ .lhMeter strong{font-size:20px}
+ .lhBand{grid-template-columns:1fr;gap:5px}
+ .lhMeter span{font-size:12px}
+ .lhMeter small{font-size:11px}
+}
+@media(max-width:920px){
+ .lhLayout,.lhInputs{grid-template-columns:1fr}
+ .lhStack{grid-template-columns:repeat(2,1fr);align-items:start}
+ .lhMeters{grid-template-columns:repeat(2,1fr)}
+ .lhInputs{gap:7px}
+}
+@media(max-width:760px){
+ #icNav:has([data-ic=health]){grid-template-columns:repeat(2,1fr)}
+ #icNav:has([data-ic=health]) button{font-size:12px;padding:5px 0;min-height:36px}
+ .lhHeader>div+div{width:100%;gap:7px}
+ .lhHeader .act{flex:1;justify-content:center;font-size:12px;padding:10px 4px;gap:5px}
+ .lhHeader h2{font-size:19px}
+ .lhHeader p,.lhInfo{font-size:12px}
+ .lh,.lhHeader{gap:12px}
+ .lh .icCard{padding:14px}
+ .lhStack{grid-template-columns:1fr}
+ .lhVideos .videoThumb{width:68px;height:41px}
+ .lhVideos button{gap:9px;font-size:12px;padding:9px}
+ .lhTabs button{font-size:12px;padding:5px 9px}
+ .lhMeter{padding:11px;gap:8px;border-radius:13px}
+ .lhMeter span{gap:6px;font-size:11.5px}
+ .lhMeter .i{width:23px;height:23px;padding:4px}
+ .lhMeter strong{font-size:18px}
+ .lhMeter small{font-size:10px}
+ .lhMeter div{gap:3px}
+ .lhAdvice .pickField{width:100%}
+ .lhTasks{gap:7px}
+ .lhTasks button{font-size:12px}
+}
+@media(max-width:370px){
+ .lhMeter span .i{display:none}
+ .lhMeter strong{font-size:16px}
+ .lhMeter small{font-size:9px}
+ .lhMeter{padding:10px 8px}
+ .lh .icCard{padding:11px}
+}

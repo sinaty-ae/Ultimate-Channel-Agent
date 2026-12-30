@@ -1,0 +1,90 @@
+/* Shared between the device dialog and the per-request approval. */
+dialog.ahDialog{
+ --ah-v:var(--sh-link);--ah-muted:var(--dim);--ah-fill:var(--sh-soft);
+ width:min(820px,96vw);max-width:96vw;max-height:91dvh;margin:auto;padding:0;
+ background:var(--panel);color:var(--text);border:1px solid var(--sh-edge);border-radius:22px;
+ box-shadow:0 24px 100px #0005;font-size:15px;line-height:1.75;overscroll-behavior:contain
+}
+.ahDialog::backdrop{background:#070812a8;backdrop-filter:blur(4px)}
+.ahDialog :is(h2,h3,p,pre){margin:0;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+.ahDialog :is(header,footer,.ahRow,nav,.ahChecks,.ahCheck,h2){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ahDialog header{justify-content:space-between;padding:20px 24px 14px;background:linear-gradient(140deg,var(--ah-fill),transparent)}
+.ahDialog header>div{flex:1}
+.ahDialog h2{color:var(--text);font-size:21px;font-weight:800}
+.ahDialog h2 svg{color:var(--ah-v)}
+.ahDialog h3{font-size:16px;line-height:1.6}
+.ahDialog small,.ahDialog p{display:block;color:var(--ah-muted);font-size:14px;overflow-wrap:anywhere}
+.ahDialog :is(button,input,select){min-height:40px;padding:7px 14px;border:1px solid var(--sh-edge);border-radius:11px;background:var(--sh-raised);color:var(--text);font:inherit;font-size:14px;line-height:1.6;box-shadow:none}
+.ahDialog :is(button,summary){cursor:pointer;font-weight:600}
+.ahDialog :is(button,summary):hover{color:var(--ah-v)}
+.ahDialog button.ahPrimary{background:var(--sh-accent);color:#fff;border-color:transparent}
+:root[data-theme=dark] .ahDialog button.ahPrimary{background:#bcaaff;color:#191331}
+.ahDialog :is(input,select,button,summary):focus-visible{outline:2px solid var(--ah-v);outline-offset:2px}
+#aiHub nav{padding:0 24px;gap:22px;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto}
+#aiHub[dir=rtl] .ahRow :is(h3,small),#aiHub[dir=rtl] .ahCard>small,#aiHub[dir=rtl] .ahGrid b[dir=ltr]{text-align:right}
+#aiHub .ahChecks .ahCheck{flex:0 1 auto;width:auto;gap:8px;min-height:38px;padding-inline:8px}
+#aiHub .ahChecks .ahCheck input{margin:0;padding:0}
+#aiHub nav .ahTab{border:0;border-radius:0;border-bottom:3px solid transparent;padding:9px 2px;background:transparent;color:var(--ah-muted);white-space:nowrap;flex-shrink:0}
+#aiHub nav .ahTab:is(:hover,[aria-pressed=true]){color:var(--green)}
+#aiHub nav .ahTab[aria-pressed=true]{border-bottom-color:currentColor}
+.ahDialog .ahContent{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 24px 24px}
+.ahDialog .ahCard{min-width:0;padding:16px;border:1px solid var(--sh-edge);background:var(--bg);border-radius:16px}
+.ahDialog .ahLocal{background:linear-gradient(135deg,var(--ah-fill),var(--bg))}
+.ahDialog .ahRow>div{min-width:0;flex:1}
+.ahDialog .ahMark{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--ah-fill);color:var(--ah-v)}
+
+.ahDialog .ahMark.openai{color:#edeaf7;background:#151619;box-shadow:inset 0 0 0 1px #ffffff18}
+
+.ahDialog .ahMark.local{color:#55519b;background:#eff1ff}
+.ahDialog .ahMark.anthropic{background:#dc79551c}
+.ahDialog .ahMark.gemini{background:#5490fc1a}
+.ahDialog .ahRow>div :is(h3,small){text-align:start}
+.ahDialog .ahRow bdi{direction:ltr}
+#aiHub #ahCustom[hidden]{display:none}
+#aiHub #ahPreset{direction:ltr}
+#aiHub #ahHint bdi{display:inline-block;margin-inline-start:6px;user-select:text}
+.ahDialog .ahState{font-size:13px;color:var(--ah-muted)}
+.ahDialog .ahState.ok{color:var(--green)}
+.ahDialog .ahForm{padding-top:14px;margin-top:16px;border-top:1px solid var(--line);display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ahDialog :is(.ahPair,.ahGrid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ahDialog label{min-width:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.ahDialog label.ahCheck{display:flex;gap:7px;cursor:pointer}
+.ahDialog input[type=checkbox]{width:17px;min-height:17px;height:17px;accent-color:var(--ah-v)}
+.ahDialog label:has(input:disabled){opacity:.6}
+.ahDialog input:not([type=checkbox]),.ahDialog select{width:100%;min-width:0}
+.ahDialog details summary{color:var(--ah-v);font-size:14px}
+.ahDialog details[open] summary{margin-bottom:10px}
+.ahDialog .ahGrid :is(h3,p,b,small){overflow-wrap:anywhere}
+.ahDialog .ahGrid b{display:block;margin-top:9px}
+.ahDialog .ahGrid p{color:var(--text);margin-top:12px}
+.ahDialog .ahCard>.ahGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ahDialog #ahStatus:not(:empty){position:sticky;top:0;z-index:2;background:var(--panel);padding:11px 24px;color:var(--green);border-bottom:1px solid var(--line)}
+.ahDialog #ahStatus.ahError:not(:empty){color:var(--orange,#e88e58)}
+dialog.ahReview{width:min(680px,95vw);padding:22px;display:flex;flex-direction:column;gap:14px}
+.ahDialog .ahPayload{min-height:70px;overflow:auto;overscroll-behavior:contain}
+.ahDialog .ahPayload section{padding:13px;border:1px solid var(--line);border-radius:13px;margin:6px 0}
+.ahDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;background:var(--bg);padding:12px;margin:10px 0;border-radius:9px;user-select:text}
+.ahDialog footer{justify-content:flex-end}
+@media(max-width:620px){
+ .ahDialog header,.ahDialog .ahContent,dialog.ahReview{padding:14px}
+ #aiHub nav{gap:12px;padding-inline:14px}
+ #aiHub nav .ahTab{font-size:13px}
+ #aiHub .ahChecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .ahDialog .ahRow{gap:8px}
+ .ahDialog .ahRow>div{flex:1 1 60%}
+ .ahDialog .ahRow button{margin-inline-start:auto}
+ #aiHub .ahContent>.ahCard:not(.ahLocal)>.ahRow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 10px}
+ #aiHub .ahRow:has(>[data-ah^="edit-"]) .ahMark{grid-area:1/1/3/2}
+ #aiHub .ahRow:has(>[data-ah^="edit-"]) .ahState{grid-area:2/2;color:var(--ah-muted);font-size:12px}
+ #aiHub .ahRow:has(>[data-ah^="edit-"]) .ahState.ok{color:var(--green)}
+ #aiHub .ahRow>[data-ah^="edit-"]{grid-area:1/3/3/4;padding-inline:12px}
+ .ahDialog :is(.ahPair,.ahGrid){grid-template-columns:minmax(0,1fr);gap:12px}
+ .ahDialog .ahCard>.ahGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ahDialog small,.ahDialog p{font-size:13px}
+}
+@media(max-width:385px){
+ #aiHub nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-inline:10px}
+ #aiHub nav .ahTab{padding-inline:0;white-space:normal;line-height:1.55;align-self:stretch;font-size:12px}
+ #aiHub[dir=ltr] nav{grid-template-columns:1.4fr 1fr 1fr .8fr}
+ #aiHub .ahCard{padding:12px}
+}

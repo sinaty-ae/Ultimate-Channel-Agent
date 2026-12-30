@@ -1,0 +1,295 @@
+/* Shared shell and overview. State colors (positive, warning, error) stay semantic. */
+:root{--sh-accent:#6846da;--sh-link:#5942bb;--sh-edge:var(--line);--sh-soft:#ece7ff;--sh-raised:#f7f6fc;--sh-gap:18px;--sh-pad:22px}
+:root[data-theme=dark]{
+ --bg:#0c0d12;--panel:#15161e;--line:#262833;--text:#f4f4f9;--dim:#a1a3b6;--muted:#898da3;
+ --green:#54ddb6;--accent:#ffbf7f;--blue:#80bcff;
+ --rail-bg:#111218;--rail-text:#a1a3b6;--rail-caption:#898da3;--rail-border:#262833;
+ --rail-hover:#1e1f29;--rail-sub:#15161e;--rail-violet:#cbbaff;--rail-blue:#80bcff;--rail-mint:#54ddb6;
+ --sh-accent:#ad95ff;--sh-link:#cbbaff;--sh-edge:#323543;--sh-raised:#1e1f29;--sh-soft:#29243c
+}
+:root[data-theme=dark] #rail{background:var(--rail-bg)}
+:root[data-theme=dark] ::selection{background:#ad95ff4a;color:white}
+:root[data-theme=dark] :focus-visible{outline-color:var(--sh-accent)}
+/* Keep generic button fills and borders off section tabs and compact tab groups. */
+:root[data-theme=dark] :is(button,input,textarea,select):not(:where(.sectionTabs,.rdModes,.lhTabs,.pcTabs,#ixTabs,#iqTabs) > *){border-color:var(--sh-edge)}
+:root[data-theme=dark] :is(input,textarea,select){background-color:#101117}
+:root[data-theme=dark] button:where(:not([class]),.act):not(:where(.sectionTabs,.rdModes,.lhTabs,.pcTabs,#ixTabs,#iqTabs) > *){background-color:var(--sh-raised)}
+:root[data-theme=dark] button.primary{background:#bca9ff;color:#201538;border-color:transparent}
+:root[data-theme=dark] button.primary:hover{background:#d1c4ff;color:#19122d;box-shadow:none}
+:root[data-theme=dark] .periodPicker{background:transparent;color:var(--text);border-color:var(--sh-edge)}
+:root[data-theme=dark] #avatar{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--sh-edge);background:var(--sh-soft);color:var(--sh-link)}
+:root[data-theme=dark] #rail #quickOpen{background:var(--panel);color:var(--dim)}
+:root[data-theme=dark] #rail #quickOpen:hover{background:var(--sh-raised)}
+:root[data-theme=dark] #rail #sections .route{--tone:var(--sh-link)}
+:root[data-theme=dark] #rail #sections .route:not(.active) .i{color:var(--dim)}
+:root[data-theme=dark] #rail #sections #shAssistant .i{color:var(--sh-accent)}
+:root[data-theme=dark] #rail #sections .active{color:var(--sh-link);background:var(--sh-soft);border-color:#493f65}
+:root[data-theme=dark] #rail #sections .active:after,:root[data-theme=dark] #rail #sections .active:before{background:var(--sh-accent)}
+:root[data-theme=dark] #rail #sections .route:hover{background:var(--rail-hover);color:var(--text)}
+#rail #shAssistant{--tone:var(--rail-sand)}
+@media(min-width:901px){
+ :root:not(.compactRail) #rail:has(#shTools){
+  --nav-row:clamp(29px,4vh,46px);--nav-gap:clamp(1px,.23vh,4px);
+  --group-gap:clamp(6px,1.15vh,18px);--group-title:clamp(16px,2.1vh,23px);
+  --tile-height:clamp(50px,7.2vh,83px);--tile-inner:clamp(3px,.7vh,8px)
+ }
+ :root:not(.compactRail) #rail:has(#shTools) .route:not(.shortcuts .route){font-size:clamp(13px,1.55vh,14.5px);padding-block:3px}
+ :root:not(.compactRail) #rail #sections .shortcuts .route{padding-block:5px}
+ #rail #nav8{--tone:var(--rail-blue)}
+}
+main:has(.shHome) .channelBar{min-height:71px;margin-bottom:13px;padding-block:10px}
+#syncSpot{margin-inline-start:auto}
+#shNew{background:var(--sh-raised);border-color:var(--sh-edge);color:var(--text);font-weight:700}
+#shNew:hover,.shWide:hover{background:var(--sh-soft);border-color:var(--sh-accent)}
+#view #periodPanel:has(.shHome){margin-top:0}
+.shHome{container:shHome / inline-size}
+.shHeading,.shTitle,.shVideo,.shStage,.shSteps,.shKicker,.shActions,.shCardName,.shRange .shTimes,.shHeading h1,.shTitle h2,.shLink,.shWide,.shSteps span,.shStage>span,.shActions button{display:flex;align-items:center;gap:9px}
+.shHeading,.shTitle,.shStage,.shSteps,.shActions,.shTimes{justify-content:space-between}
+.shHeading{margin:0 0 14px;min-height:38px;flex-wrap:wrap}
+.shHeading h1{font-size:24px;line-height:1.55}
+.shGrid{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(312px,1fr);gap:var(--sh-gap);align-items:stretch}
+.shPanel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px var(--sh-pad) 18px;display:flex;flex-direction:column;box-shadow:var(--lift,none)}
+.shTitle{min-height:31px;flex-wrap:wrap;gap:4px}
+.shTitle h2{font-size:18px;gap:8px}
+.shTitle h2 .i,.shLink,.shHome .shTitle .act{color:var(--sh-link)}
+.shLink,.shHome .shTitle .act{font-weight:500;gap:5px;border-color:transparent;background:transparent;padding:4px 6px;font-size:13px;height:auto;line-height:1.55}
+.shLink .i,.shWide .i{transform:scaleX(-1)}
+[dir=ltr] .shLink .i,[dir=ltr] .shWide .i{transform:none}
+.shHome button.shLink,.shHome .shVideos .choiceButton{border-color:transparent;background:transparent}
+.shHome .shTitle .act:hover,.shHome .shLink:hover,.shHome .shVideos .choiceButton:hover{background:var(--sh-soft)}
+.shReport .stats{margin:11px 0 0;gap:10px}
+.shReport .stat{min-width:0;padding:9px 10px;gap:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.shReport .stat .statLabel{gap:6px;min-height:21px;font-size:13px;line-height:1.45;color:var(--dim)}
+.shReport .stat .statLabel .i{width:16px;color:var(--dim)}
+.shReport .stat .statNumber b{font-size:25px;line-height:1.38}
+.shReport .statNumber{gap:6px}.shReport .spark{width:34%;height:25px}
+.shReport :is(.color0,[data-key=views]){--tint:var(--sh-accent)}
+.shReport :is(.color1,[data-key=hours]){--tint:var(--blue)}
+.shReport :is(.color2,[data-key=net],[data-key=gained]){--tint:var(--green)}
+.shReport :is(.color3,[data-key=likes]){--tint:var(--accent)}
+.shReport .stat[aria-pressed=true]{background:color-mix(in srgb,var(--tint) 8%,var(--panel));border-color:color-mix(in srgb,var(--tint) 44%,var(--panel))}
+.shReport .stat[aria-pressed=true]:after{box-shadow:none}
+.shReport .stat[aria-pressed=true] .statLabel{color:var(--text)}
+.shReport .stat[aria-pressed=true] .i{color:var(--tint)}
+.shReport button.stat:hover{background:var(--sh-raised)}
+.shReport .card.trend{background:transparent;border:0;padding:0;box-shadow:none;flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:9px 0 0}
+.shReport .trend>.row{order:2;margin:8px 0 0;gap:5px}
+.shReport .trend h3,.shReport .trend .small{font-size:12px;color:var(--dim);font-weight:500;line-height:1.5}
+.shReport .trend h3 .i{color:var(--sh-accent);width:16px}
+.shReport #dailyChart{height:clamp(161px,19vh,213px);margin:0;order:1}
+.shReport #dailyChart svg{font-size:11px}
+.shReport .when{margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px;font-size:11px;gap:7px;line-height:1.5}
+.shReport .when :is(.src,.lag,time,.since,.small,.muted){font-size:11px}
+.shReport .when :is(.through,.observed){color:var(--dim)}
+.shReport .when .observed{margin-inline-start:auto}.shReport .when .observed:before{display:none}
+.shReport .ranking{margin:8px 0;flex:1}
+.shReport>p{margin-top:16px}
+@container(max-width:130px){.shReport .stat .statLabel{font-size:12px;gap:4px}.shReport .stat .statNumber b{font-size:22px}.shReport .spark{display:none}}
+@container(max-width:114px){.shReport .stat .statLabel{font-size:11px}.shReport .stat .statLabel .i{width:13px}}
+@container(max-width:99px){.shReport .stat .statLabel .i{display:none}.shReport .stat .statNumber b{font-size:19px}}
+.shIdea{isolation:isolate;position:relative;overflow:hidden;padding-block:21px;background:linear-gradient(156deg,#322547,#1d192f 69%,#211b34);border-color:#433660;color:#f8f6ff}
+.shIdea:before,.shArt{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.shIdea:before{content:"";background:radial-gradient(ellipse at 91% -8%,#8158bf40,transparent 58%),linear-gradient(180deg,transparent 23%,#1e1932b3 52%,#1e193200 89%)}
+.shArt{z-index:-2;mask-image:linear-gradient(90deg,black 28%,transparent 59%),linear-gradient(180deg,black 18%,transparent 52%);mask-composite:intersect}
+[dir=ltr] .shArt{mask-image:linear-gradient(270deg,black 23%,transparent 44%),linear-gradient(180deg,black 18%,transparent 52%)}
+.shArt .videoThumb{position:absolute;inset:0;display:block;width:100%;height:59%;border:0;border-radius:0;background:transparent}
+.shArt .videoThumb:after,.shArt .videoThumb .i{display:none}
+.shArt .videoThumb img{object-fit:cover;object-position:0 29%;transform:scale(1.28);transform-origin:22% 54%}
+[dir=ltr] .shArt .videoThumb img{object-position:0 29%;transform:translateX(44%) scale(1.28)}
+.shKicker{font-size:13px;color:#dacbff;font-weight:700}
+.shIdea h2{margin-block:17px 12px;max-width:65%;font-size:clamp(21px,1.72vw,28px);line-height:1.57;text-shadow:0 2px 9px #23193a;font-weight:800;overflow-wrap:anywhere}
+.shIdea p{color:#ded9f3;font-size:14px;line-height:1.95;text-shadow:0 1px 5px #0f0b20;overflow-wrap:anywhere}
+.shRange{width:100%;background:transparent;padding:4px 0;border:0;margin:auto 0 12px;color:#d9ceff;direction:ltr}
+.shIdea .shRange:hover,.shIdea button.shLink:hover{background:#ffffff09}
+.shBars{display:flex;align-items:center;height:45px;gap:5px;padding:0 6px;border-inline:2px solid #c9afff;border-radius:5px;background:#9773ff20}
+.shBars span{height:100%;display:flex;align-items:center;gap:2px;min-width:0;overflow:hidden}
+.shBars i{background:#c9b8ff;border-radius:5px;flex:1;min-width:2px;max-width:6px}
+.shTimes{margin-top:6px;font-size:12px;line-height:1.4}.shTimes small{font-size:11px;color:#d9ceff}
+.shActions{margin-top:auto;flex-wrap:wrap}.shRange+.shActions{margin-top:0}
+.shActions .primary{padding:9px 15px;font-size:14px;background:#bca9ff;color:#201538;border-color:transparent}
+.shIdea .shLink{color:#e2d9ff}
+#shWhy{font-size:13px;color:#ded9f3;margin-top:12px}
+#shWhy blockquote{margin:6px 0 0;padding-inline-start:10px;border-inline-start:2px solid #bca9ff;overflow-wrap:anywhere}
+:root[data-theme=light] .shIdea{background:linear-gradient(180deg,#f3f1fc,white 75%);color:var(--text);border-color:#c7c1ee}
+:root[data-theme=light] .shIdea:before{background:linear-gradient(180deg,transparent 12%,#f8f7ffe6 44%,#fff0 76%)}
+:root[data-theme=light] .shIdea :is(h2,p,#shWhy){text-shadow:none;color:var(--text)}
+:root[data-theme=light] .shIdea :is(.shKicker,.shLink,.shTimes,.shTimes small){color:var(--sh-link)}
+:root[data-theme=light] .shBars i{background:var(--sh-accent)}
+
+
+.shVideos{padding-bottom:8px}
+.shVideos .shTitle select,.shVideos .shTitle .choiceButton{min-height:32px;width:auto;max-width:45%;font-size:12px;padding:4px 10px;color:var(--dim);height:32px}
+.shRow{width:100%;display:grid;align-items:center;text-align:center;grid-template-columns:minmax(0,1fr) 12% 10% 16% 11%;gap:5px;font-size:13px;border:0;border-radius:0;background:transparent;padding:6px 0}
+.shLabels{font-size:11.5px;color:var(--dim);padding:10px 0 6px}
+.shLabels span:first-child{text-align:start}
+.shUpload{border-top:1px solid var(--line);font-weight:500;line-height:1.55}
+.shUpload:hover{background:var(--sh-raised);box-shadow:0 0 0 4px var(--sh-raised)}
+.shVideo{gap:11px;min-width:0;text-align:start}
+.shVideo .videoThumb{width:92px;height:auto;aspect-ratio:16/9;flex:none;border-radius:8px}
+.shVideo>span:last-child{min-width:0}
+.shVideo bdi,.shCardName h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:650;overflow-wrap:anywhere}
+.shVideo small{display:block;color:var(--muted);margin-top:3px;font-size:11px}
+#shAll{margin:auto 0 0;align-self:start;font-size:12px;min-height:24px;padding-block:1px}
+.shCardName{gap:14px;margin:21px 0 18px}
+.shCardName>span{display:grid;place-items:center;flex:none;width:30%;height:72px;border-radius:11px;color:var(--sh-link);background:var(--sh-soft);border:1px solid var(--sh-edge)}
+.shCardName h3{font-size:16px;margin-top:3px}
+.shStage{font-size:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;color:var(--dim)}
+.shStage b{color:var(--accent)}
+.shSteps{margin:18px 0;gap:6px}
+.shSteps span{flex:1;justify-content:center;gap:5px;font-size:12px;border-top:3px solid var(--line);color:var(--dim);padding-top:7px}
+.shSteps .shDone{border-color:var(--green)}.shSteps .shDone .i{color:var(--green)}
+.shWide{justify-content:center;width:100%;margin-top:auto;min-height:41px;background:var(--sh-raised);font-size:14px}
+.shProject p{margin-block:13px}
+.shDetails{margin-top:var(--gap)}
+.shDetails>:is(.mainDesk,.charts,.subscriberRow,.analysisControls){margin-bottom:0}
+.shDetails .charts.solo>.traffic{width:100%}
+.shDetails>#currentPanel{margin-top:var(--gap)}
+.shDetails .when{margin-bottom:0}
+.shHome .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:901px) and (max-width:1360px){
+ main:has(.shHome){padding-inline:clamp(18px,2.1vw,30px)}
+ .shHome{--sh-pad:17px;--sh-gap:15px}
+}
+@media(min-width:901px) and (max-height:840px){
+ main:has(.shHome) .channelBar{min-height:70px;margin-bottom:10px;padding-block:10px}
+ .shHeading{margin-bottom:10px}.shHeading h1{font-size:22px}
+ .shPanel{padding-block:11px}.shReport .stats{margin-top:8px}
+ .shReport .stat{padding-block:7px}.shReport .stat .statNumber b{font-size:22px}
+ .shReport #dailyChart{height:157px}.shReport .trend>.row{margin-top:3px}
+ .shReport .when{margin-top:6px;padding-top:6px}
+ .shIdea h2{margin-block:10px 7px}.shBars{height:36px}.shRange{margin-bottom:6px}
+ .shRow{padding-block:7px}.shVideo .videoThumb{width:80px}
+ .shCardName{margin:13px 0}.shSteps{margin:12px 0}.shVideos{padding-bottom:5px}
+}
+@container shHome (max-width:1020px){
+ .shGrid{grid-template-columns:minmax(0,1.87fr) minmax(295px,1fr)}
+ .shReport .stats{gap:7px}.shReport .stat{padding-inline:8px}
+ .shIdea h2{font-size:21px}.shIdea p{font-size:13px}
+ .shRow{grid-template-columns:minmax(0,1fr) 13% 11% 18%}
+ .shRow>:last-child{display:none}.shVideo .videoThumb{width:77px}
+ .shStage>span,.shStage b,.shSteps span{font-size:11px}
+ .shTitle h2{font-size:16px}
+}
+@container shHome (max-width:815px){
+ .shGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .shIdea{min-height:303px}
+ .shArt .videoThumb{width:61%;height:88%;inset:0 auto auto 0}
+ [dir=ltr] .shArt .videoThumb{inset:0 0 auto auto}
+ .shIdea h2{margin-block:11px 6px;font-size:23px}
+ .shIdea p{margin-inline-end:25%}
+ .shRow{grid-template-columns:minmax(0,1fr) 13% 11% 17% 12%}
+ .shRow>:last-child{display:block}
+}
+@media(max-width:900px){
+ main:has(.shHome) .channelBar{min-height:64px;margin-bottom:10px;padding-block:9px}
+ .shHome{--sh-pad:16px}
+ :root[data-theme=dark] #rail #sections .route:not(.active){border-color:transparent;background:transparent}
+}
+@container shHome (max-width:610px){
+ .shHeading{gap:7px;margin:0 0 10px}
+ .shHeading h1{font-size:19px}.shHeading .periodActions{gap:6px;max-width:100%}
+ .shHeading .periodPicker,.shHeading .periodActions .act{height:34px;font-size:11.5px;max-width:100%}
+ .shHeading .periodActions .square{width:34px}
+ .shGrid{gap:12px}.shPanel{padding:12px 13px;border-radius:15px}
+ .shTitle h2{font-size:15px;gap:5px}.shTitle h2 svg{width:16px}
+ .shReport .shTitle .act,.shLink{font-size:12px;gap:4px;padding-inline:3px}
+ .shReport .stats{margin:8px 0 0;gap:5px}
+ .shReport .stat{padding:7px 2px 6px;gap:2px;align-items:center;border-radius:10px}
+ .shReport .stat .statLabel{min-height:20px;text-align:center;font-size:11px;line-height:1.35}
+ .shReport .stat .statLabel .i,.shReport .stat .spark{display:none}
+ .shReport .stat .statNumber{justify-content:center;gap:2px}
+ .shReport .stat .statNumber b{font-size:18px}
+ .shReport .stat .statNumber .change{font-size:10px}
+ .shReport #dailyChart{height:152px}.shReport #dailyChart svg{font-size:10px}
+ .shReport .card.trend{margin-top:2px}.shReport .trend>.row{margin-top:4px}
+ .shReport .trend h3,.shReport .trend .small{font-size:11px}
+ .shReport .when{gap:5px;margin-top:6px;padding-top:6px}
+ .shReport .when :is(.src,.lag,time,.since),.shReport .when{font-size:10px}
+ .shReport .when .observed{margin:0}.shReport .when .observed:before{display:none}
+ .shIdea{min-height:267px;padding-inline:15px}
+ .shIdea h2{font-size:20px;margin-block:7px 4px}
+ .shIdea p{font-size:13px;margin:4px 0 6px;line-height:1.8}
+ .shArt .videoThumb{width:100%;height:62%}
+ .shBars{height:30px}.shRange{margin-bottom:6px}.shTimes{margin-top:3px}
+ .shActions .primary{padding:7px 11px;font-size:13px}
+ .shRow{font-size:12px;grid-template-columns:minmax(0,1fr) 15% 13%;gap:6px}
+ .shRow>:nth-child(4),.shRow>:nth-child(5){display:none}
+ .shVideo{gap:8px}.shVideo .videoThumb{width:68px}.shCardName h3{font-size:15px}
+ .shVideos .shTitle .choiceButton,.shVideos .shTitle select{font-size:11px;max-width:43%;padding-inline:6px}
+}
+@container shHome (max-width:345px){
+ .shReport .stat .statNumber b{font-size:15px}.shReport .stat .statLabel{font-size:10px}
+ .shReport .stat .statNumber bdi{font-size:inherit}.shReport .stat{padding-inline:1px}
+ .shVideo .videoThumb{width:55px}.shRow,.shTitle .shLink{font-size:11px}
+ .shTitle h2{font-size:14px}.shHeading .periodPicker .choiceButton{font-size:11px}
+}
+@media(max-width:620px){
+ #shNew{padding:6px 9px;min-height:34px;height:auto;font-size:12px;gap:4px}#shNew .i{width:16px}
+ .channelBar:has(#shNew) #syncSpot:empty,.channelBar:has(#shNew) #syncSpot:has(.ytPanel:empty){display:none}
+ .channelBar:has(#shNew) #syncSpot:not(:empty){order:4;flex-basis:100%}
+}
+.uxSettings{gap:12px;flex-wrap:wrap}
+.uxSettings>div{flex:1 1 270px}
+.uxVoice{margin-block:14px;padding-block:12px;border-block:1px solid var(--line)}
+.uxVoice summary,.shFold summary{cursor:pointer;color:var(--sh-link);font-weight:600}
+.shGrid .shDaily{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;padding:12px 19px;background:var(--panel);border-radius:16px;margin:0}
+.shGrid .shDaily h2{color:var(--sh-link);font-size:15px;margin:0;grid-row:1/3;align-self:stretch;display:flex;align-items:center;padding-inline-end:18px;border-inline-end:1px solid var(--line)}
+.shGrid .shDaily .row{gap:10px;margin:0;flex-wrap:wrap}
+.shGrid .shDaily .row strong{flex:1 1 180px}
+.shGrid .shDaily p{grid-column:2;margin:0;font-size:12px}
+.shGrid .shDaily button{background:var(--sh-soft);color:var(--sh-link);border-color:transparent;min-height:37px}
+.shFold{margin-block:12px;min-width:0}
+.shFold:not(.card)>summary{padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.shFold[open]>summary{margin-bottom:14px}
+@container shHome (max-width:815px){
+ .shGrid .shProject{grid-row:1}
+ .shGrid .shDaily{grid-row:1;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 14px}
+ .shGrid:has(.shDaily) .shProject{grid-row:2}
+ .shGrid .shDaily h2{grid-row:1;grid-column:1;border:0;padding:0}
+ .shGrid .shDaily .row{display:contents}
+ .shGrid .shDaily button{min-height:42px}
+ .shGrid .shDaily p{line-height:1.65}
+ .shGrid .shDaily .row strong,.shGrid .shDaily p{grid-column:1/-1}
+ .shGrid .shDaily .row button{grid-row:1;grid-column:2;font-size:12px;padding:6px 12px}
+ .shGrid .shWhy h2 span:last-child{display:none}
+ .shGrid:has(.shWhy) .shIdea{min-height:0;gap:8px}
+ .shGrid:has(.shWhy) .shIdea h2{display:none}
+ .shGrid .shProject .shStage{padding-top:7px}
+ .shGrid .shProject .shSteps{margin:8px 0}
+ .shGrid .shProject .shCardName{margin:7px 0}
+ .shGrid .shProject .shCardName>span{width:50px;height:50px}
+}
+@media(max-width:900px){
+ #rail{padding-block:6px}
+ main .channelBar,main:has(.monitor) .channelBar,main:has(.shHome) .channelBar{min-height:0;padding-block:8px;margin-bottom:12px;gap:7px}
+ .channelBar:has(#shNew) #shNew{min-height:41px}
+ #morePanel #moreList button.route{height:auto;white-space:normal;line-height:1.6}
+}
+@media(max-width:520px){
+ .shProject .shCardName{margin:10px 0}
+ .shProject .shCardName>span{height:56px}
+ .shProject .shSteps{margin:11px 0}
+ .shGrid .shIdea{min-height:245px}
+}
+.shTitle .shContinue{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;color:var(--sh-link);background:var(--sh-soft);border-color:transparent;font-size:13px;font-weight:650}
+.shTitle .shContinue:hover,.shGrid .shDaily button:hover{border-color:var(--sh-accent)}
+@container shHome (width > 815px){
+ .shGrid .shWhy{grid-template-columns:auto minmax(0,1fr) auto}
+ .shGrid .shWhy h2 span:first-child,.shGrid .shWhy .row strong{display:none}
+ .shGrid .shWhy .row{grid-column:3;grid-row:1}
+ .shGrid .shWhy p:first-of-type{grid-row:1}
+}
+@container shHome (max-width:815px){
+ .shGrid .shProject .shTitle{gap:4px}
+ .shTitle .shContinue{font-size:12px;min-height:42px}
+}
+.shLocal.shPanel[hidden]{display:none}
+.shLocal .shCardName{margin-block:10px}
+.shLocal .shCardName>span{width:60px;height:52px}
+.shLocal .shSteps{margin-block:10px}
+@media(min-width:781px){
+ .shLocal.shPanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:8px 26px}
+ .shLocal .shTitle{grid-column:1/-1}
+ .shLocal .shStage{border-top:none;padding:0}
+ .shLocal .shWide{width:auto;justify-self:end;margin:0}
+}

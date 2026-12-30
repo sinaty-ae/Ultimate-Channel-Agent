@@ -1,0 +1,4 @@
+id,title,format,views,impressions,ctr,gained,lost,hours,avg_pct,published,first24
+example1,Choosing your lens,long,1000,2000,3.0,12,1,86.2,46,2026-11-18T18:00:00Z,130
+example2,Exposure basics,long,2000,8000,6.0,4,0,124.5,53,2026-11-25T18:00:00Z,235
+example3,One window trick,short,3800,780,3.9,8,1,24.7,83,2026-11-19T15:00:00Z,560
