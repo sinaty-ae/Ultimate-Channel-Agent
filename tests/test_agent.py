@@ -23,7 +23,7 @@ class Offline(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        home=patch.object(base,"HOME",Path(tmp.name))
+        home=patch.object(base,"HOME",Path(tmp.name).resolve())
         home.start()
         self.addCleanup(home.stop)
         self.p=base.set_profile("alpha",dict(zone="UTC",name="نمونه",channel_id=CID,topics=["نور صبح","نور عصر","دوربین دستی"]),True)

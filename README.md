@@ -34,8 +34,8 @@ The default private data folder is `pya-private` beside the project. Copies shar
 Which upload drew the most views? The northern lights tutorial led Frame Atlas with **50,438 views**. Check the original report and compare the video with others in the same format.
 
 <p align="center">
-  <a href="docs/showcase/dashboard.webp"><img width="412" src="docs/showcase/dashboard.webp" alt="Channel overview with daily views, watch hours, net subscribers and a suggested clip"></a> &ensp;
-  <a href="docs/showcase/analytics.webp"><img width="412" src="docs/showcase/analytics.webp" alt="Video insights compare the northern lights tutorial with similar uploads"></a>
+  <a href="docs/showcase/dashboard.webp"><img width="404" src="docs/showcase/dashboard.webp" alt="Channel overview with daily views, watch hours, net subscribers and a suggested clip"></a> &ensp;
+  <a href="docs/showcase/analytics.webp"><img width="404" src="docs/showcase/analytics.webp" alt="Video insights compare the northern lights tutorial with similar uploads"></a>
 </p>
 
 <details>
@@ -50,8 +50,8 @@ Which upload drew the most views? The northern lights tutorial led Frame Atlas w
 The six channels in Trend radar posted **18 videos about night photography**, up from six in the previous period. Save the topic, then use [AI Hub](AI-HUB.md) to compare ideas from different models.
 
 <p align="center">
-  <a href="docs/showcase/competitors.webp"><img width="412" src="docs/showcase/competitors.webp" alt="Trend radar compares night photography across two periods and six channels"></a> &ensp;
-  <a href="docs/showcase/ai-hub.webp"><img width="412" src="docs/showcase/ai-hub.webp" alt="AI Hub lets you choose local Qwen or connect GPT, Claude and Gemini with your own API keys"></a>
+  <a href="docs/showcase/competitors.webp"><img width="404" src="docs/showcase/competitors.webp" alt="Trend radar compares night photography across two periods and six channels"></a> &ensp;
+  <a href="docs/showcase/ai-hub.webp"><img width="404" src="docs/showcase/ai-hub.webp" alt="AI Hub lets you choose local Qwen or connect GPT, Claude and Gemini with your own API keys"></a>
 </p>
 
 <details>
@@ -66,8 +66,8 @@ The six channels in Trend radar posted **18 videos about night photography**, up
 How long should you expose a shot of the northern lights? Follow the two-second tip from the brief to the finished scene. Adjust narration and music in [AI Voice Studio](CONTENT-STUDIO.md) before rendering on your computer.
 
 <p align="center">
-  <a href="docs/showcase/studio.webp"><img width="412" src="docs/showcase/studio.webp" alt="Northern lights storyboard, scene preview and video thumbnail in Content Studio"></a> &ensp;
-  <a href="docs/showcase/voice.webp"><img width="412" src="docs/showcase/voice.webp" alt="AI Voice Studio controls for pacing, narration and lowering music during speech"></a>
+  <a href="docs/showcase/studio.webp"><img width="404" src="docs/showcase/studio.webp" alt="Northern lights storyboard, scene preview and video thumbnail in Content Studio"></a> &ensp;
+  <a href="docs/showcase/voice.webp"><img width="404" src="docs/showcase/voice.webp" alt="AI Voice Studio controls for pacing, narration and lowering music during speech"></a>
 </p>
 
 <details>
@@ -82,8 +82,8 @@ How long should you expose a shot of the northern lights? Follow the two-second 
 Choose the [interface language](LANGUAGES.md) independently of your script. Keep profiles on your device and make an [encrypted Windows backup](LOCAL-GUIDE.md).
 
 <p align="center">
-  <a href="docs/showcase/languages.webp"><img width="412" src="docs/showcase/languages.webp" alt="Language picker with 13 interface languages and examples of right-to-left and left-to-right layouts"></a> &ensp;
-  <a href="docs/showcase/privacy.webp"><img width="412" src="docs/showcase/privacy.webp" alt="Local processing and encrypted Windows backups for profiles, reports and notes"></a>
+  <a href="docs/showcase/languages.webp"><img width="404" src="docs/showcase/languages.webp" alt="Language picker with 13 interface languages and examples of right-to-left and left-to-right layouts"></a> &ensp;
+  <a href="docs/showcase/privacy.webp"><img width="404" src="docs/showcase/privacy.webp" alt="Local processing and encrypted Windows backups for profiles, reports and notes"></a>
 </p>
 
 ## User guide

@@ -80,7 +80,7 @@ class Practice(TestCase):
     def test_fresh_home_practice_can_write_in_memory_only(self):
         from tempfile import TemporaryDirectory
         from pathlib import Path
-        with TemporaryDirectory() as root,patch.object(base,"HOME",Path(root)),patch.object(app,"HOME",Path(root)):
+        with TemporaryDirectory() as root,patch.object(base,"HOME",Path(root).resolve()),patch.object(app,"HOME",Path(root).resolve()):
             session=rehearsal.Session()
             a=session.call(app.run,"demo","list",{})[0]
             key=a["slug"]
