@@ -19,7 +19,9 @@
 
 1. Download and extract the complete source or clone the repository. Keep the hidden `.agents` folder. Install Python 3.11 or later with the `python` command available.
 2. In the project folder run `python -m pip install -r requirements.txt` to install Windows time zone data.
-3. Open [Start-Demo.cmd](Start-Demo.cmd) for a temporary offline session. Use [Start.cmd](Start.cmd) when you want to keep your work.
+3. Double-click **[Start.cmd](Start.cmd)**. Use the sidebar or **All tools** to open any page. You can start before connecting a channel.
+
+Want to try the app with sample data? [Start-Demo.cmd](Start-Demo.cmd) opens an optional offline session. Work from the demo is discarded when it ends.
 
 The default private data folder is `pya-private` beside the project. Copies sharing a parent directory can share this data. To isolate a copy, set `PYA_HOME` to a separate absolute directory outside the source before launch.
 
@@ -144,20 +146,19 @@ Collapse the desktop sidebar with the button by the logo. Hover or tab to a comp
 
 The mobile bar offers Home, Create, Insights, Assistant and More. Open More for the other sections. Rehearsal shows only the tools available for practice.
 
-The app is now Ultimate Channel Agent. Existing folders, internal identifiers and launchers still work.
+Ultimate Channel Agent keeps the original internal skill name and folder for compatibility.
 
 ## Choose where to start
 
-With Python 3.11 or later on Windows, run one launcher from this folder. Keep the console open and use the local address it prints if the browser does not open automatically.
+Use **[Start.cmd](Start.cmd)** for everyday work. Your saved projects stay on this device. Keep the console open and use the local address it prints if the browser does not open automatically.
 
-| Goal | Launcher | First stop |
-| --- | --- | --- |
-| Explore without editing the saved queue | [Start-Review.cmd](Start-Review.cmd) | Guided review or a temporary writing desk if there are no profiles |
-| Select a channel or inspect performance | [Start.cmd](Start.cmd) | Overview and channel data |
-| Decide what to make today | [Start-Today.cmd](Start-Today.cmd) | Goal and recommendation evidence |
-| Write, prepare captions or assess results | [Start-Production.cmd](Start-Production.cmd) | Ideas, projects, calendar and outcomes |
-| Inspect peers and publication patterns | [Start-Radar.cmd](Start-Radar.cmd) | Topics and peer comparisons |
-| Inspect coverage or recommendation quality | [Start-Intelligence.cmd](Start-Intelligence.cmd) | Data center and accuracy |
+| Optional mode | When to use it |
+| --- | --- |
+| [Start-Demo.cmd](Start-Demo.cmd) | Explore a temporary offline sample channel. |
+| [Start-Review.cmd](Start-Review.cmd) | Practice with saved observations on a separate board. Changes last only until the review server stops. |
+| [Start-Local-Models.cmd](Start-Local-Models.cmd) | Use compatible models already installed on this computer with session-specific paths. |
+
+If you used a shortcut to open a specific page, see [direct startup commands](LOCAL-GUIDE.md#direct-start).
 
 ## Production with a practice tab
 

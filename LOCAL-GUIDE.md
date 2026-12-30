@@ -1,4 +1,4 @@
-# Ultimate Channel Agent · راهنمای نسخهٔ محلی ۱٫۱۱۲
+# Ultimate Channel Agent · راهنمای نسخهٔ محلی
 
 ## شروع سریع
 
@@ -7,6 +7,30 @@
 `Start-Demo.cmd` یک پروفایل عکاسی موقت و مستقل می‌سازد. از این حالت برای تمرین استفاده کن. داده‌های نمونه با خروج عادی حذف می‌شوند. `Start-Review.cmd` همان میز تمرینی محدود قبلی است. دستیار جدید از میز اصلی و دمو باز می‌شود.
 
 در کارگاه محتوا، زیرنویس، نظرات و تقویم می‌توانی از نوار بالای صفحه یک کپی از ورودی‌ها را به ابزار مرتبط بفرستی. این کار مقدارهای صفحهٔ اصلی را تغییر نمی‌دهد. اگر در دستیار ورودی دیگری وجود داشته باشد، جایگزینی به انتخاب خودت انجام می‌شود.
+
+## Direct start
+
+برای استفادهٔ معمولی روی `Start.cmd` دوبار کلیک کن. اگر در یک پیام یا راهنمای قدیمی نام فایلی مثل `Start-Radar.cmd` را دیدی، از داخل پنل به «پایش رقبا» و سپس «رادار ترند» برو. برای ورود مستقیم با همان تنظیمات قبلی، دستور ردیف Radar را در PowerShell از پوشهٔ پروژه اجرا کن.
+
+Double-click `Start.cmd` for normal use. If an older message or guide mentions a shortcut such as `Start-Radar.cmd`, open **Competitors → Trend radar** in the app. For the same direct launch and scheduling behavior, run the matching command below in PowerShell from the project folder. Any extra arguments go after the page option.
+
+| Former shortcut | PowerShell | صفحه |
+| --- | --- | --- |
+| Performance | `.\Start.cmd --performance-page` | عملکرد ویدیو |
+| Radar | `.\Start.cmd --radar-page` | رادار ترند |
+| Profiles | `.\Start.cmd --profiles-page` | پروندهٔ رقبا |
+| Strategy | `.\Start.cmd --strategy-page` | استراتژی محتوا |
+| Today | `.\Start.cmd --today-page` | تصمیم امروز |
+| Intelligence | `.\Start.cmd --hub-page` | مرکز داده |
+| Accuracy | `.\Start.cmd --accuracy-page` | سنجش دقت |
+| Health | `.\Start.cmd --health-page` | سلامت داده‌ها |
+| Growth | `.\Start.cmd --growth-page` | رشد کانال |
+| Pulse | `.\Start.cmd --pulse-page` | یادگیری |
+| Production | `.\Start.cmd --production-page` | میز تولید |
+
+These options affect only the server you start. Performance and Radar use normal scheduling. Profiles, Strategy and Today skip the scheduler. Intelligence, Accuracy and Health skip scheduled sync and competitor checks. Growth, Pulse and Production also skip scheduled evidence checks. An independent monitor keeps its own schedule.
+
+این گزینه‌ها فقط روی سروری که باز می‌کنی اثر دارند. عملکرد و رادار زمان‌بندی عادی دارند. پروندهٔ رقبا، استراتژی و تصمیم امروز زمان‌بندی را اجرا نمی‌کنند. مرکز داده، سنجش دقت و سلامت داده‌ها همگام‌سازی و پایش خودکار رقبا را اجرا نمی‌کنند. رشد، یادگیری و تولید علاوه بر این دو، بررسی زمان‌بندی‌شدهٔ شواهد را هم اجرا نمی‌کنند. پایشگر مستقل طبق تنظیم خودش ادامه می‌دهد.
 
 <a id="assistant-brief"></a>
 ## از آمار تا سناریو
